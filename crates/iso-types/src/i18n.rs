@@ -124,6 +124,13 @@ macro_rules! metadata_message {
         }
     };
 }
+#[cfg(any(
+    feature = "3166-2",
+    feature = "language-relations",
+    feature = "numbering-systems",
+    feature = "regions",
+    feature = "units",
+))]
 pub(crate) use metadata_message;
 
 metadata_message!(crate::LabelSource, "label-source", {

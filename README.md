@@ -47,6 +47,11 @@ uncommon entries are excluded from catalogs and locale lookup.
 | [`iso-types-locations`][locations] | Separately packaged UN/LOCODE directory with typed countries and preserved alternative listings. |
 | [`iso-types-macros`][macros] | Macro implementation, normally consumed through iso-types. |
 
+## Agent skill
+
+The project skill covers feature selection, catalog subsets, regional lookups,
+and locale switching with es-fluent. [use-iso-types](skills/use-iso-types/SKILL.md)
+
 ## Example
 
 The default features include country and currency catalogs and the subset macro:
