@@ -53,11 +53,11 @@ pub(crate) fn Demo() -> Element {
             if let Some(area) = subdivision() {
                 div { class: "identity-grid", aria_live: "polite",
                     Identity::<Country> { value: country(), caption: i18n.localize_message(&Ui::Country) }
-                    Identity::<Subdivision> { value: area, caption: format!("{} · {}", country().english_name(), area.kind().into_str()) }
+                    Identity::<Subdivision> { value: area, caption: format!("{} · {}", i18n.localize_message(&country()), i18n.localize_message(&area.kind())) }
                 }
                 dl { class: "fact-grid", aria_live: "polite",
                     Fact { label: Ui::Code, value: area.code().to_owned() }
-                    Fact { label: Ui::Kind, value: area.kind().into_str().to_owned() }
+                    Fact { label: Ui::Kind, value: i18n.localize_message(&area.kind()) }
                     CatalogFact::<Subdivision> { label: Ui::Parent, values: area.parent().into_iter().collect() }
                     CatalogFact::<Subdivision> { label: Ui::Children, values: area.children().to_vec() }
                 }

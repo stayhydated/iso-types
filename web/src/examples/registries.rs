@@ -41,7 +41,7 @@ pub(crate) fn Demo() -> Element {
                 if let Ok(account) = account {
                     dl { class: "fact-grid", aria_live: "polite",
                         Fact { label: Ui::Code, value: account.print_format() }
-                        Fact { label: Ui::Country, value: account.country().english_name().to_owned() }
+                        Fact { label: Ui::Country, value: i18n.localize_message(&account.country()) }
                         Fact { label: Ui::BankIdentifier, value: account.bank_identifier().unwrap_or("—").to_owned() }
                         Fact { label: Ui::BranchIdentifier, value: account.branch_identifier().unwrap_or("—").to_owned() }
                     }
@@ -65,7 +65,7 @@ pub(crate) fn Demo() -> Element {
                         tbody { for (index, record) in location.records().enumerate() {
                             tr { key: "{index}",
                                 td { "{record.name}" }
-                                td { "{record.subdivision().map_or(record.subdivision_code.unwrap_or(\"—\"), |value| value.english_name())}" }
+                                td { "{record.subdivision().map_or_else(|| record.subdivision_code.unwrap_or(\"—\").to_owned(), |value| i18n.localize_message(&value))}" }
                                 td { code { "{record.function_code}" } }
                                 td { "{record.status.map_or(\"—\", |value| value.code())}" }
                                 td { "{record.coordinate_text.unwrap_or(\"—\")}" }
@@ -94,9 +94,9 @@ pub(crate) fn Demo() -> Element {
                 if let Some(record) = market {
                     dl { class: "fact-grid", aria_live: "polite",
                         Fact { label: Ui::MarketName, value: record.name().to_owned() }
-                        Fact { label: Ui::Country, value: record.country.english_name().to_owned() }
+                        Fact { label: Ui::Country, value: i18n.localize_message(&record.country) }
                         Fact { label: Ui::OperatingMic, value: record.operating_mic.to_string() }
-                        Fact { label: Ui::Status, value: record.field("STATUS").unwrap_or("—").to_owned() }
+                        Fact { label: Ui::Status, value: i18n.localize_message(&record.reported_status) }
                     }
                 } else if matches!(markets, Some(Ok(_))) { p { role: "status", "{i18n.localize_message(&Ui::UnknownCode)}" } }
             }

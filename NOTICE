@@ -18,7 +18,7 @@ SPDX expression covering original code and data. In that expression, OR offers
 a choice for the original code; AND preserves the additional data licenses.
 The source attributions below identify the materials covered by each license.
 
-iso-types contains the selected catalogs, English Fluent resources, and regional
+iso-types contains the selected catalogs, English and French Fluent resources, and regional
 metadata. iso-types-macros contains the catalog selection index and locale scope
 derived from the same inputs. iso-types-locations contains the selected UNECE
 directory and uses iso-types for country and subdivision types.
@@ -60,10 +60,9 @@ The source revision and SHA-256 checksums are recorded in data/iso/provenance.js
 The original source data, editable FTL, and generator are provided in this
 repository. The LGPL license text accompanies the public Cargo packages.
 
-English ICU-owned names and currency formatting metadata in data/icu/english.json
-and generated catalog tables derive from ICU4X compiled data. Provider versions
-and the English display locale are recorded in data/icu/english.json; Cargo.lock
-pins provider data packages and checksums.
+ICU-owned names and currency formatting metadata derive from ICU4X compiled data.
+Provider versions and display locales are recorded in data/icu/english.json and
+data/icu/fr-FR.json. Cargo.lock pins provider data packages and checksums.
 https://github.com/unicode-org/icu4x
 Copyright Unicode, Inc.
 SPDX-License-Identifier: Unicode-3.0
@@ -79,6 +78,9 @@ from CLDR validity data and the English locale. The complete pinned upstream inp
 and checksums are provided under data/current; generated Cargo packages contain
 the selected catalog. ICU4X compiled conversion data supplies conversion factors,
 temperature offsets, and reciprocal rules when unit-conversion is enabled.
+
+French subdivision, measurement unit, and numbering system names derive from
+the pinned CLDR French locale data under Unicode-3.0.
 
 Regional preferences, language/script relationships, and ranked/mixed-unit
 preferences derive from pinned CLDR supplemental data under Unicode-3.0.
@@ -114,8 +116,8 @@ https://www.iana.org/assignments/language-subtag-registry/
 https://www.iana.org/assignments/ipp-registrations/
 https://www.iana.org/help/licensing-terms
 
-ISO 639-5 language group codes, English labels, and hierarchy published by the
-Library of Congress, the registration authority. These published cataloging facts
+ISO 639-5 language group codes, English and French labels, and hierarchy published
+by the Library of Congress, the registration authority. These published cataloging facts
 are reproduced with source attribution.
 https://www.loc.gov/standards/iso639-5/
 
@@ -135,6 +137,13 @@ package counts use the Rec 20 X prefix. A project-owned explicit crosswalk links
 selected Rec 20 codes to physically equivalent CLDR identifiers. These derived
 selections and crosswalks are changes to the sources, not publisher endorsements.
 The Creative Commons Attribution 4.0 text accompanies the public Cargo packages.
+
+French packaging labels use Annex 2 of Council Decision 2013/524/EU, published
+in the Official Journal of the European Union (OJ L 282, 24 October 2013).
+https://eur-lex.europa.eu/eli/dec/2013/524/oj
+The generator matches entries with unchanged English names to the pinned UNECE
+revision and supplies project-authored French labels for the remaining codes.
+The source documents, their terms, and checksums appear in the registry provenance.
 
 Registered national IBAN format information derives from the Swift IBAN Registry,
 release 103 (September 2026). The ISO 13616 registration procedures, section 5.2,

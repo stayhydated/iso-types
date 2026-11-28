@@ -96,6 +96,22 @@
       "sha256": "6df7e9dd7f94741c2533793a458ffbdec87cf6b49fa3113ab91a23f1effadcd6",
       "authority": "iso-types maintainers",
       "license": "MIT OR Apache-2.0"
+    },
+    "oj-2013-524-en.xhtml": {
+      "url": "https://publications.europa.eu/resource/cellar/77b7e515-3c99-11e3-a247-01aa75ed71a1.0006.03/DOC_1",
+      "sha256": "ea8247b55950e3de18913baefbb151cb4715be079726243ffd18aecff4a44592",
+      "retrieved": "2026-11-28",
+      "authority": "Official Journal of the European Union",
+      "release": "Council Decision 2013/524/EU, Annex 2, UN/ECE Rec 21 rev. 8.1",
+      "terms": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en"
+    },
+    "oj-2013-524-fr.xhtml": {
+      "url": "https://publications.europa.eu/resource/cellar/77b7e515-3c99-11e3-a247-01aa75ed71a1.0010.03/DOC_1",
+      "sha256": "46c06ccddacc941e66477540785bd81bd09d184bd4844e0ad91f52ca466d4d06",
+      "retrieved": "2026-11-28",
+      "authority": "Official Journal of the European Union",
+      "release": "Council Decision 2013/524/EU, Annex 2, UN/ECE Rec 21 rev. 8.1",
+      "terms": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en"
     }
   }
 }

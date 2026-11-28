@@ -4,7 +4,7 @@
 [![Book][book-image]][book]
 
 Typed ISO, geographic, and measurement catalogs for Rust applications, with authoritative
-English names and optional es-fluent messages. Choose maintained catalogs or
+English names and optional French labels through es-fluent. Choose maintained catalogs or
 declare an application-specific subset with `#[iso_enum]`. Use `#[iso_locale]`
 to generate a language picker from
 an es-fluent package's configured locales.
@@ -26,7 +26,7 @@ and removals in a consumer that has no other es-fluent macros. CI also runs
 ## Data and labels
 
 [Interactive Dioxus examples][examples] cover every catalog and regional data
-area, with reactive English/French messages through es-fluent-manager-dioxus.
+area, with reactive English and French labels through es-fluent-manager-dioxus.
 
 ICU4X owns language, country, script, currency, month, weekday, and composite
 locale names. ICU-owned catalogs include assigned codes with an ICU4X English

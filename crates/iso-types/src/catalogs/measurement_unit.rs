@@ -66,6 +66,32 @@ pub enum UnitCategory {
     Volume,
 }
 
+#[cfg(feature = "fluent")]
+crate::i18n::metadata_message!(UnitCategory, "unit-category", {
+    Acceleration => "acceleration",
+    Angle => "angle",
+    Area => "area",
+    Concentr => "concentr",
+    Consumption => "consumption",
+    Digital => "digital",
+    Duration => "duration",
+    Electric => "electric",
+    Energy => "energy",
+    Force => "force",
+    Frequency => "frequency",
+    Graphics => "graphics",
+    Length => "length",
+    Light => "light",
+    Magnetic => "magnetic",
+    Mass => "mass",
+    Power => "power",
+    Pressure => "pressure",
+    Speed => "speed",
+    Temperature => "temperature",
+    Torque => "torque",
+    Volume => "volume",
+});
+
 /// Common CLDR core unit identifiers; English display names are owned by CLDR.
 /// `from_repr()` accepts a zero-based catalog ordinal; parse external codes as strings.
 #[derive(

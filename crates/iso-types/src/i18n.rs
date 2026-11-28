@@ -1,4 +1,5 @@
-//! English Fluent catalogs registered as a runtime utility module.
+//! Catalog and locale labels for es-fluent managers.
+use es_fluent::unic_langid::{LanguageIdentifier, langid};
 use es_fluent_manager_core::{
     FluentArgumentMap, I18nModule, I18nModuleDescriptor, I18nModuleRegistration, LocalizationError,
     Localizer, ModuleData, ModuleDomain, StaticFluentMessageKey,
@@ -6,7 +7,9 @@ use es_fluent_manager_core::{
 use fluent_bundle::{FluentResource, concurrent::FluentBundle};
 use std::sync::OnceLock;
 
+mod french;
 mod resources;
+use french::FRENCH_RESOURCES;
 use resources::{ENGLISH_RESOURCES, catalog_english_name};
 
 static DATA: ModuleData = ModuleData {
@@ -31,31 +34,42 @@ impl I18nModuleDescriptor for IsoModule {
 impl I18nModule for IsoModule {
     fn create_localizer(
         &self,
-        _: &es_fluent::unic_langid::LanguageIdentifier,
+        locale: &LanguageIdentifier,
     ) -> Result<Box<dyn Localizer>, LocalizationError> {
-        Ok(Box::new(EnglishLocalizer))
+        Ok(Box::new(CatalogLocalizer {
+            french: locale.language.as_str() == "fr"
+                && locale.region.is_none_or(|region| region.as_str() == "FR"),
+        }))
     }
     fn contributes_to_language_selection(&self) -> bool {
         false
     }
 }
-struct EnglishLocalizer;
-fn bundle() -> &'static FluentBundle<FluentResource> {
-    static BUNDLE: OnceLock<FluentBundle<FluentResource>> = OnceLock::new();
-    BUNDLE.get_or_init(|| {
-        let mut bundle = FluentBundle::new_concurrent(vec!["en".parse().expect("English locale")]);
-        bundle.set_use_isolating(false);
-        for source in ENGLISH_RESOURCES {
-            let resource =
-                FluentResource::try_new((*source).to_owned()).expect("validated ISO English FTL");
-            bundle
-                .add_resource(resource)
-                .expect("unique ISO catalog message IDs");
-        }
-        bundle
-    })
+struct CatalogLocalizer {
+    french: bool,
 }
-impl Localizer for EnglishLocalizer {
+
+fn bundle(locale: LanguageIdentifier, resources: &[&str]) -> FluentBundle<FluentResource> {
+    let mut bundle = FluentBundle::new_concurrent(vec![locale]);
+    bundle.set_use_isolating(false);
+    for source in resources {
+        let resource =
+            FluentResource::try_new((*source).to_owned()).expect("valid ISO catalog FTL");
+        bundle
+            .add_resource(resource)
+            .expect("unique ISO catalog message IDs");
+    }
+    bundle
+}
+
+fn message(bundle: &FluentBundle<FluentResource>, id: &str) -> Option<String> {
+    let pattern = bundle.get_message(id)?.value()?;
+    let mut errors = Vec::new();
+    let text = bundle.format_pattern(pattern, None, &mut errors);
+    errors.is_empty().then(|| text.into_owned())
+}
+
+impl Localizer for CatalogLocalizer {
     fn localize<'a>(
         &self,
         key: StaticFluentMessageKey,
@@ -64,23 +78,87 @@ impl Localizer for EnglishLocalizer {
         if key.owner() != DATA.owner || !DATA.owns_domain(key.domain()) {
             return None;
         }
+        let id = key.id().as_str();
         #[cfg(feature = "locales")]
-        if let Some(locale) = key.id().as_str().strip_prefix("iso-locale-") {
-            return locale
-                .parse()
-                .ok()
-                .and_then(|locale| crate::locale_english_name(&locale).ok());
+        if let Some(locale) = id.strip_prefix("iso-locale-") {
+            let locale = locale.parse().ok()?;
+            if self.french
+                && let Ok(name) = crate::locale::locale_name(&locale, &icu_locale::locale!("fr-FR"))
+            {
+                return Some(name);
+            }
+            return crate::locale_english_name(&locale).ok();
         }
-        if let Some(label) = catalog_english_name(key.id().as_str()) {
+        if self.french {
+            static FRENCH: OnceLock<FluentBundle<FluentResource>> = OnceLock::new();
+            if let Some(name) = message(
+                FRENCH.get_or_init(|| bundle(langid!("fr-FR"), FRENCH_RESOURCES)),
+                id,
+            ) {
+                return Some(name);
+            }
+        }
+        if let Some(label) = catalog_english_name(id) {
             return Some(label.to_owned());
         }
-        let bundle = bundle();
-        let pattern = bundle.get_message(key.id().as_str())?.value()?;
-        let mut errors = Vec::new();
-        let text = bundle.format_pattern(pattern, None, &mut errors);
-        errors.is_empty().then(|| text.into_owned())
+        static ENGLISH: OnceLock<FluentBundle<FluentResource>> = OnceLock::new();
+        message(
+            ENGLISH.get_or_init(|| bundle(langid!("en"), ENGLISH_RESOURCES)),
+            id,
+        )
+        .or_else(|| key.fallback().map(str::to_owned))
     }
 }
+
+macro_rules! metadata_message {
+    ($kind:path, $category:literal, {$($variant:ident => $label:literal),+ $(,)?}) => {
+        impl es_fluent::FluentMessage for $kind {
+            fn to_fluent_string_with(&self, lookup: &mut es_fluent::FluentMessageLookup<'_>) -> String {
+                use es_fluent::registry::{StaticFluentMessageKey, __macro::{static_domain, static_entry_id}};
+                let (id, label) = match self {
+                    $(Self::$variant => (static_entry_id(concat!("iso-meta-", $category, "-", stringify!($variant))), $label),)+
+                };
+                let owner = static_domain("iso-types");
+                lookup(StaticFluentMessageKey::with_fallback(owner, owner, id, label), None)
+            }
+        }
+    };
+}
+pub(crate) use metadata_message;
+
+metadata_message!(crate::LabelSource, "label-source", {
+    Icu4x => "ICU4X",
+    Fluent => "Fluent",
+    Cldr => "CLDR",
+    LibraryOfCongress => "Library of Congress",
+    Unece => "UNECE",
+});
+
+#[cfg(feature = "regional-preferences")]
+metadata_message!(crate::PaperSize, "paper-size", {
+    A4 => "A4",
+    UsLetter => "US-Letter",
+});
+
+#[cfg(feature = "13616")]
+metadata_message!(crate::BbanCharacterKind, "bban-character-kind", {
+    Numeric => "Numeric",
+    Alphabetic => "Alphabetic",
+    Alphanumeric => "Alphanumeric",
+});
+
+#[cfg(feature = "10383")]
+metadata_message!(crate::MicKind, "mic-kind", {
+    Operating => "Operating",
+    Segment => "Segment",
+});
+
+#[cfg(feature = "10383")]
+metadata_message!(crate::MicStatus, "mic-status", {
+    Active => "Active",
+    Expired => "Expired",
+    Updated => "Updated",
+});
 
 /// Keep the catalog's inventory registration linked in optimized applications.
 #[inline(never)]

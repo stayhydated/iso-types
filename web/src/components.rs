@@ -1,4 +1,5 @@
 use dioxus::prelude::*;
+use es_fluent::{FluentLocalizer, FluentLocalizerExt as _, FluentMessage};
 use es_fluent_manager_dioxus::use_i18n;
 use iso_types::{IntoEnumIterator as _, Iso3166_1, IsoCode};
 use stayhydated_dioxus::{
@@ -54,7 +55,7 @@ pub(crate) fn ExampleShell(
                     h2 { "{heading}" } p { "{description}" }
                 }
                 {children}
-                p { class: "data-note", "{i18n.localize_message(&Ui::EnglishLabels)}" }
+                p { class: "data-note", "{i18n.localize_message(&Ui::CatalogLabels)}" }
             }
         }
     }
@@ -77,7 +78,7 @@ pub(crate) fn DemoFrame(
 }
 
 #[component]
-pub(crate) fn CatalogSelect<T: IsoCode + 'static>(
+pub(crate) fn CatalogSelect<T: IsoCode + FluentMessage + 'static>(
     label: Ui,
     value: ReadSignal<T>,
     values: Vec<T>,
@@ -88,7 +89,7 @@ pub(crate) fn CatalogSelect<T: IsoCode + 'static>(
     let items = values
         .into_iter()
         .map(|v| {
-            SelectItem::new(v, format!("{} · {}", v.code(), v.english_name()))
+            SelectItem::new(v, format!("{} · {}", v.code(), i18n.localize_message(&v)))
                 .with_icon(visuals::for_value(v))
         })
         .collect();
@@ -125,27 +126,32 @@ pub(crate) fn Fact(
 }
 
 #[component]
-pub(crate) fn Identity<T: IsoCode + 'static>(value: T, caption: String) -> Element {
+pub(crate) fn Identity<T: IsoCode + FluentMessage + 'static>(value: T, caption: String) -> Element {
+    let i18n = use_i18n()?;
     rsx! {
         div { class: "catalog-identity",
             img { src: visuals::for_value(value), alt: "", aria_hidden: "true", width: 56, height: 56 }
-            div { small { "{caption}" } strong { "{value.english_name()}" } code { "{value.code()}" } }
+            div { small { "{caption}" } strong { "{i18n.localize_message(&value)}" } code { "{value.code()}" } }
         }
     }
 }
 
 #[component]
-pub(crate) fn CatalogChips<T: IsoCode + 'static>(values: Vec<T>) -> Element {
+pub(crate) fn CatalogChips<T: IsoCode + FluentMessage + 'static>(values: Vec<T>) -> Element {
+    let i18n = use_i18n()?;
     rsx! { ul { class: "catalog-chips",
         for value in values { li { key: "{value.code()}",
             img { src: visuals::for_value(value), alt: "", aria_hidden: "true", width: 24, height: 24, loading: "lazy", decoding: "async" }
-            span { "{value.english_name()}" } code { "{value.code()}" }
+            span { "{i18n.localize_message(&value)}" } code { "{value.code()}" }
         } }
     } }
 }
 
 #[component]
-pub(crate) fn CatalogFact<T: IsoCode + 'static>(label: Ui, values: Vec<T>) -> Element {
+pub(crate) fn CatalogFact<T: IsoCode + FluentMessage + 'static>(
+    label: Ui,
+    values: Vec<T>,
+) -> Element {
     let i18n = use_i18n()?;
     let wide = values.len() > 2;
     rsx! { div { class: if wide { "catalog-fact catalog-list-fact" } else { "catalog-fact" }, dt {
@@ -157,10 +163,13 @@ pub(crate) fn CatalogFact<T: IsoCode + 'static>(label: Ui, values: Vec<T>) -> El
     } } }
 }
 
-pub(crate) fn names<T: IsoCode>(values: &[T]) -> String {
+pub(crate) fn names<T: IsoCode + FluentMessage>(
+    values: &[T],
+    i18n: &impl FluentLocalizer,
+) -> String {
     values
         .iter()
-        .map(|v| format!("{} · {}", v.code(), v.english_name()))
+        .map(|v| format!("{} · {}", v.code(), i18n.localize_message(v)))
         .collect::<Vec<_>>()
         .join(", ")
 }

@@ -29,6 +29,7 @@ pub(crate) fn site() -> ProjectSite {
 
 #[component]
 pub fn App() -> Element {
+    let _ = iso_types::i18n::force_link();
     rsx! {
         DioxusAssetI18nProvider {
             initial_language: DemoLanguage::default().into(),

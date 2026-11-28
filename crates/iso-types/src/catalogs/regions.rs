@@ -30,6 +30,14 @@ pub enum GeographicRegionLevel {
     Subregion,
 }
 
+#[cfg(feature = "fluent")]
+crate::i18n::metadata_message!(GeographicRegionLevel, "region-level", {
+    Global => "global",
+    Intermediate => "intermediate",
+    Region => "region",
+    Subregion => "subregion",
+});
+
 /// UN M49 geographic region identifiers; English names are extracted from ICU4X.
 /// `from_repr()` accepts a zero-based catalog ordinal; parse external codes as strings.
 #[derive(

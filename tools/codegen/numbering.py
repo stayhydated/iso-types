@@ -93,7 +93,7 @@ def render(data, policy, catalog):
     systems, preferences = records(data, policy)
     kinds = {"numeric": "Numeric", "algorithmic": "Algorithmic"}
     result = GENERATED + "use crate::{NumberingSystem, NumberingPreferences};\n"
-    result += metadata_enum("NumberingSystemKind", kinds, "CLDR's distinction between decimal digits and rule-based numerals.")
+    result += metadata_enum("NumberingSystemKind", kinds, "CLDR's distinction between decimal digits and rule-based numerals.", "numbering-system-kind")
     result += "impl NumberingSystem {\n"
     result += value_table("kind", "NumberingSystemKind", [f"NumberingSystemKind::{kinds[systems[e.code][1]['type']]}" for e in catalog.entries])
     result += "    /// Ten decimal digits in value order; algorithmic systems use rules instead.\n"

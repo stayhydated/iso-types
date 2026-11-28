@@ -19,7 +19,7 @@ from . import render_supplemental
 from .preferences import render_regional
 from .unit_preferences import build_usage_catalog, render as render_unit_preferences
 from .language_relations import render as render_language_relations
-from . import contacts
+from . import contacts, localization
 from . import numbering, registries, paper, language_groups, locations, trade, iban
 
 DATA = ROOT / "data"
@@ -58,6 +58,7 @@ def generate(*, check: bool) -> None:
     extracted = subprocess.run(command, cwd=ROOT, check=True, capture_output=True, text=True,
                                input=json.dumps(name_requests(DATA)))
     snapshot = json.loads(extracted.stdout)
+    french = snapshot.pop("fr-FR")
     catalogs = build_catalogs(DATA, FTL, policy, snapshot["catalogs"])
     relations = build_relations(catalogs, policy)
     catalogs += (build_units(DATA, policy),)
@@ -71,7 +72,11 @@ def generate(*, check: bool) -> None:
     catalogs += (paper_catalog, group_catalog)
     catalogs += trade.build_catalogs(DATA)
     plan = OutputPlan()
-    plan.add(DATA / "icu/english.json", extracted.stdout)
+    plan.add(DATA / "icu/english.json", json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n")
+    plan.add(DATA / "icu/fr-FR.json", json.dumps({
+        "source": snapshot["source"], "display_locale": "fr-FR",
+        "versions": snapshot["versions"], "catalogs": french,
+    }, ensure_ascii=False, indent=2) + "\n")
     plan.add(TYPES / "src/catalogs.rs", format_rust(render.catalog_modules(catalogs)))
     for catalog in catalogs:
         plan.add(TYPES / "src/catalogs" / f"{catalog.spec.module}.rs", format_rust(render.catalog_rust(catalog, snapshot["currency_fractions"])))
@@ -79,6 +84,12 @@ def generate(*, check: bool) -> None:
             plan.add(FTL / f"{catalog.spec.standard}.ftl", render.fluent_resource(catalog))
     plan.add(MACROS / "src/catalog/data.json", render.macro_data(catalogs))
     plan.add(TYPES / "src/i18n/resources.rs", format_rust(render.fluent_registration(catalogs)))
+    localized = localization.build(DATA, catalogs, french, relations.kinds)
+    plan.add(TYPES / "src/i18n/french.rs", format_rust(localization.render_registration(localized)))
+    for standard, (_, labels) in localized.items():
+        if labels:
+            path = TYPES / "i18n/fr-FR/iso-types" / f"{standard}.ftl"
+            plan.add(path, localization.render_resource(labels))
     plan.add(TYPES / "src/geography.rs", format_rust(render.geography(relations)))
     plan.add(TYPES / "src/supplemental.rs", format_rust(render_supplemental.render(DATA, catalogs)))
     plan.add(TYPES / "src/regional/data.rs", format_rust(render_regional(DATA, relations.countries)))

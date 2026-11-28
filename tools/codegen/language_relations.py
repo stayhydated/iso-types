@@ -83,7 +83,7 @@ def render(data, policy, catalogs):
             records.append((language, raw.replace("_", "-"), percent, usage.get("officialStatus")))
         population[row.get("type")] = records
     status_names = {s:variant_name(s) for s in ["de_facto_official", "official", "official_minority", "official_regional"]}
-    output = GENERATED + metadata_enum("LanguageStatus", status_names, "CLDR's functional language status, distinct from a complete registry of legal designations.")
+    output = GENERATED + metadata_enum("LanguageStatus", status_names, "CLDR's functional language status, distinct from a complete registry of legal designations.", "language-status")
     output += '''
 /// An estimated CLDR language association for a territory.
 #[derive(Clone, Copy, Debug, PartialEq)]

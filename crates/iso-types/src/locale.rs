@@ -59,10 +59,17 @@ pub fn canonicalize_language_identifier(
 
 /// Format an English locale name from ICU4X, requiring names for every component.
 pub fn icu_locale_english_name(locale: &IcuLanguageIdentifier) -> Result<String, LocaleNameError> {
+    icu_locale_name(locale, &locale!("en"))
+}
+
+fn icu_locale_name(
+    locale: &IcuLanguageIdentifier,
+    display_locale: &Locale,
+) -> Result<String, LocaleNameError> {
     let target = current_identifier(locale.clone())
         .map_err(|_| LocaleNameError::OutOfScope(locale.clone()))?;
     let name = LanguageIdentifierDisplayName::try_new_heavy(
-        locale!("en").into(),
+        display_locale.into(),
         target.clone(),
         LanguageIdentifierDisplayNameOptions::default(),
     )
@@ -75,11 +82,18 @@ pub fn icu_locale_english_name(locale: &IcuLanguageIdentifier) -> Result<String,
 
 /// Format a Fluent-facing language identifier with ICU4X's English name data.
 pub fn locale_english_name(locale: &LanguageIdentifier) -> Result<String, LocaleNameError> {
+    locale_name(locale, &locale!("en"))
+}
+
+pub(crate) fn locale_name(
+    locale: &LanguageIdentifier,
+    display_locale: &Locale,
+) -> Result<String, LocaleNameError> {
     let id = locale
         .to_string()
         .parse()
         .expect("Fluent identifier has valid ICU syntax");
-    icu_locale_english_name(&id)
+    icu_locale_name(&id, display_locale)
 }
 
 /// Name data failures and incomplete component names remain explicit.

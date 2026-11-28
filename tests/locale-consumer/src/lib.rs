@@ -1,4 +1,10 @@
 //! Real consumer coverage for renamed dependencies and configured locale enums.
+#[cfg(test)]
+es_fluent_manager_embedded::define_i18n_module!();
+
+#[cfg(test)]
+mod locale_switching;
+
 #[codes::iso_locale]
 pub enum Languages {}
 
@@ -173,7 +179,7 @@ mod tests {
         let module = inventory::iter::<&'static dyn I18nModuleRegistration>()
             .find(|m| m.data().owner == "iso-types")
             .unwrap();
-        let localizer = module.create_localizer(&codes::langid!("fr-FR")).unwrap();
+        let localizer = module.create_localizer(&codes::langid!("en-US")).unwrap();
         for locale in Languages::VARIANTS {
             let actual =
                 locale.to_fluent_string_with(&mut |key, _| localizer.localize(key, None).unwrap());

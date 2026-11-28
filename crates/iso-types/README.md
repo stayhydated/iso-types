@@ -5,8 +5,8 @@ subsets, and configured locale enums. Every catalog supplies constant enumeratio
 iteration, variant counts, canonical `code()`,
 `english_name()`, parsing, and applicable metadata. ICU4X owns English names for
 languages, countries, scripts, currencies, months, weekdays, and locales.
-Current subdivisions and sex codes use English FTL. Fluent output and English
-display share each catalog's authority. Common measurement units use CLDR
+Current subdivisions and sex codes use English FTL. The `fluent` feature
+adds French labels for catalogs, metadata, and configured locales. Common measurement units use CLDR
 identifiers and English display names, with optional ICU4X conversions.
 
 Requires Rust 1.99 or newer. Fluent integration uses es-fluent's 0.22 API.
@@ -20,7 +20,7 @@ The ICU integration pins ICU4X 2.4; its locale-name APIs are upstream unstable.
 | `macros` | Yes | Re-export `iso_enum`. |
 | `icu` | Yes | ICU locale/calendar re-exports and typed ISO conversions. |
 | `locales` | No | ICU locale parsing and naming; re-export `iso_locale` and Fluent-facing `LanguageIdentifier`/`langid`. |
-| `fluent` | No | `FluentMessage` and English utility registration using ICU names or owned FTL. |
+| `fluent` | No | `FluentMessage` and bundled catalog labels for French (`fr-FR` and `fr`) with English fallback. |
 | `full` | No | Enable all catalogs and regional relationships, including Jiff zone rules and local MIC imports; integration adapters remain separate. |
 | `639-1` | Yes | `Iso6391`: current languages with two-letter identifiers. |
 | `639-2` | No | `Iso6392`: current languages with three-letter identifiers. |
@@ -65,8 +65,14 @@ pinned to a dated snapshot and checked during generation.
 
 `english_name()` returns `&'static str`. ICU-owned catalogs include only codes
 with an authoritative English name. Excluded codes return `ParseIsoCodeError`
-and remain absent from Fluent lookup. `Display` and declared subsets always have
-an English label.
+and remain absent from Fluent lookup. `Display` and `english_name()` use each
+catalog’s English label.
+
+Use your es-fluent manager’s `localize_message(&value)` for catalog enums,
+metadata, and `#[iso_enum]` subsets. When the application selects `fr-FR`,
+`Iso3166_1::Us` displays as `États-Unis`. Labels fall back to English where
+French is unavailable, including some subdivisions and specialized trade units.
+Calling prefixes and ISO 216 paper sizes display their codes.
 
 ## Example
 
@@ -233,8 +239,9 @@ With `locales` and `fluent`, use `#[iso_locale]` on an empty enum in a package
 with `i18n.toml` and canonical locale directories. The fallback locale becomes
 `Default`. `Languages::VARIANTS` and `Languages::iter()` list supported locales;
 `Languages::COUNT` gives their count. Variants convert into
-`LanguageIdentifier` for manager selection. `Display` and built-in Fluent
-labels remain English, including script and region qualifiers.
+`LanguageIdentifier` for manager selection. `Display` uses the English name.
+Built-in Fluent labels use ICU4X French names when the application selects
+`fr-FR` or `fr`, including script and region qualifiers.
 
 Call `es_fluent_build::track_i18n_assets()` from the package's `build.rs`, with
 `es-fluent-build` in its build dependencies. The macro uses that build manifest

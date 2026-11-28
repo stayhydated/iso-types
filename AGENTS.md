@@ -24,11 +24,11 @@ Python 3.10 or newer and the pinned Rust toolchain.
 | IBAN and MIC | Registered IBAN generation in `tools/codegen/iban.py`; validation in `src/iban.rs`; application-supplied MIC CSV import in `src/markets.rs`. |
 | UN/LOCODE directory | `tools/codegen/locations.py`; separately packaged `crates/iso-types-locations`. |
 | Locale parsing and English names | `crates/iso-types/src/locale.rs`. |
-| English Fluent utility | `crates/iso-types/src/i18n.rs`; owned resources under `i18n/en/iso-types/`. |
+| Catalog and locale labels | `crates/iso-types/src/i18n.rs`; English and French resources under `i18n/`. |
 | Macro input conventions | `crates/iso-types-macros/src/enum_input.rs`. |
 | Catalog subset expansion | `crates/iso-types-macros/src/catalog/`: cached data, validated model, and token emission. |
 | Configured locale expansion | `crates/iso-types-macros/src/locale/`: validated model and token emission. |
-| Real consumer tests | `tests/locale-consumer`: renamed dependency, custom inventory, conversions, and macro hygiene. |
+| Real consumer tests | `tests/locale-consumer`: renamed dependency, custom inventory, locale switching, conversions, and macro hygiene. |
 | ICU snapshot extraction | `tools/icu-data`: pinned compiled providers. |
 | Data selection and generation | `tools/codegen`: catalogs, current policy, Rust rendering, and output verification. |
 | Interactive Dioxus examples | `web/src/examples/`; shared controls in `web/src/components.rs`; messages and assets owned by `web/`. |
@@ -38,7 +38,7 @@ Paths in a crate's row are relative to that crate where the prefix is omitted.
 Generated `src/locale/scope.rs` files carry the same selection policy into both
 public packages. The macro crate's `src/catalog/data.json` is a generated selection
 index; labels and metadata remain owned by the facade's catalog tables.
-`src/i18n/resources.rs` is generated registration glue.
+`src/i18n/resources.rs` and `src/i18n/french.rs` register generated resources.
 
 Catalog filters are validated against the generated selection index: `country`
 for subdivisions, and `category` for units and unit preferences. Filters intersect
@@ -59,6 +59,7 @@ Pinned ISO snapshots and their checksums live in `data/iso`. CLDR/SIX selection
 metadata, checksums, retrieval dates, and the snapshot's `as_of` date live in
 `data/current`. `data/icu/english.json` records names extracted from the locked
 ICU4X providers, including currency formatting precision and cash rounding.
+`data/icu/fr-FR.json` records the French names from the same providers.
 Complete upstream inputs stay at repository scope; published
 crates contain their generated tables and selection index.
 
@@ -66,7 +67,10 @@ ICU4X owns English names for languages, countries, scripts, currencies, months,
 and weekdays. Exclude codes whose ICU English name is absent; do not substitute
 ISO labels or codes. Current subdivisions and sex-code labels are owned by the
 single-line literal English FTL resources. Duplicate FTL keys and dynamic values
-are errors. Fluent lookup and `Display` share the same label authority.
+are errors. `Display` uses the English label. The es-fluent runtime utility
+uses French resources for `fr-FR` and `fr` and falls back to English.
+`tools/codegen/localization.py` selects French labels from ICU4X, pinned CLDR,
+registry tables, and `data/localization/fr-FR.json`.
 Measurement-unit display names come directly from pinned CLDR English data.
 `units.py` selects common regular CLDR core identifiers and requires every name.
 The `units` feature supplies the catalog; `unit-conversion` delegates conversion
@@ -133,8 +137,8 @@ Use the narrowest relevant validation while editing:
 
 The featureless `web` package demonstrates every catalog/data area with Dioxus,
 es-fluent, and es-fluent-manager-dioxus. Keep messages reachable from its library
-target and maintain both `en-US` and `fr-FR` resources. Catalog names retain the
-facade's English label authority. `#[iso_locale]` owns the locale choices.
+target and maintain both `en-US` and `fr-FR` resources. Render catalog names
+with the facade’s Fluent labels. `#[iso_locale]` owns the locale choices.
 
 `just web-i18n` validates registration and translations. Use
 `cargo test -p web --lib --locked` for the example behavior and route manifest,

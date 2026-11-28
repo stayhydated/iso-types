@@ -1700,6 +1700,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "es-fluent-manager-embedded"
+version = "0.22.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5ee2a5183418f3c49ac13a9f7418f58f87c702ec58cb90b859030925413a0eb2"
+dependencies = [
+ "es-fluent",
+ "es-fluent-manager-core",
+ "es-fluent-manager-macros",
+ "tracing",
+ "unic-langid",
+]
+
+[[package]]
 name = "es-fluent-manager-macros"
 version = "0.22.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2793,6 +2806,7 @@ dependencies = [
  "es-fluent",
  "es-fluent-build",
  "es-fluent-manager-core",
+ "es-fluent-manager-embedded",
  "inventory",
  "iso-types",
 ]
