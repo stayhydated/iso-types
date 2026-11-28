@@ -39,6 +39,8 @@ impl I18nModule for IsoModule {
         Ok(Box::new(CatalogLocalizer {
             french: locale.language.as_str() == "fr"
                 && locale.region.is_none_or(|region| region.as_str() == "FR"),
+            #[cfg(feature = "locales")]
+            display_locale: locale.to_string().parse().ok(),
         }))
     }
     fn contributes_to_language_selection(&self) -> bool {
@@ -47,6 +49,8 @@ impl I18nModule for IsoModule {
 }
 struct CatalogLocalizer {
     french: bool,
+    #[cfg(feature = "locales")]
+    display_locale: Option<icu_locale::Locale>,
 }
 
 fn bundle(locale: LanguageIdentifier, resources: &[&str]) -> FluentBundle<FluentResource> {
@@ -82,8 +86,8 @@ impl Localizer for CatalogLocalizer {
         #[cfg(feature = "locales")]
         if let Some(locale) = id.strip_prefix("iso-locale-") {
             let locale = locale.parse().ok()?;
-            if self.french
-                && let Ok(name) = crate::locale::locale_name(&locale, &icu_locale::locale!("fr-FR"))
+            if let Some(display_locale) = &self.display_locale
+                && let Ok(name) = crate::locale::locale_name(&locale, display_locale)
             {
                 return Some(name);
             }
@@ -167,7 +171,7 @@ metadata_message!(crate::MicStatus, "mic-status", {
     Updated => "Updated",
 });
 
-/// Keep the catalog's inventory registration linked in optimized applications.
+/// Keep the catalog and locale label module linked in optimized applications.
 #[inline(never)]
 pub fn force_link() -> usize {
     let module: &'static dyn I18nModuleRegistration = &MODULE;

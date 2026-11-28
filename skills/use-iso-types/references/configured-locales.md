@@ -2,7 +2,7 @@
 
 Check the resolved `iso-types` version and features for the consuming package. These examples use the es-fluent 0.22 integration and the bundled French resources from the same repository revision as this skill.
 
-## Build the enum in the package that owns the translations
+## Build the enum in the package that owns the locale configuration
 
 1. Enable `locales` for `#[iso_locale]` and `fluent` for typed labels. Import `iso_locale` through the facade, including through a dependency alias. Use compatible releases of es-fluent, its manager, and `es-fluent-build`.
 2. Set `fallback_language` and `assets_dir` in the owning package's `i18n.toml`. With `fallback_language = "en-US"` and `assets_dir = "i18n"`, place the resources in `i18n/en-US/` and `i18n/fr-FR/`. Use ICU-canonical locale tags within the package's current catalog scope, with complete ICU English names. The fallback becomes the enum's `Default`.
@@ -43,7 +43,8 @@ Pass a picker value directly to manager selection. For APIs that need an identif
 | Picker requirement | Setup |
 | --- | --- |
 | Show the stable English name | Call `english_name()` or use `Display`. Maintained catalog `Display` is behind `fmt`. |
-| Show the bundled localized label | Enable `fluent` and call the active manager's `localize_message` for a catalog value, a subset, or a built-in locale label. `fr-FR` and `fr` use French where available. Other locales and entries without a French label use English. |
+| Localize a catalog value or subset | Enable `fluent` and call the active manager's `localize_message`. The bundled catalog labels cover `fr-FR` and `fr`, with English fallback. |
+| Localize a built-in `#[iso_locale]` picker label | Enable `locales` and `fluent` and call the active manager's `localize_message`. ICU4X supplies the name in the selected language, such as `法文（法國）` for `fr-FR` in a `zh-Hant-TW` UI. Names that ICU4X cannot supply fall back to English. |
 | Let translators choose the names | Enable `locales` and `fluent`, declare `#[iso_locale(custom)]`, and supply exact locale-tag keys such as `fr-FR` in the declaring package's FTL domain. Render through that package's registered manager module. |
 
 The macro supplies `FluentMessage` when enabled. Test localization by switching the language on the same manager and checking a translated value, a fallback value, and the original canonical code. If an optimized application drops the iso-types runtime registration, call `iso_types::i18n::force_link()` before initializing the manager.

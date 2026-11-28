@@ -188,8 +188,10 @@ mod tests {
     }
 
     #[test]
-    fn custom_locale_inventory_belongs_to_the_consumer_and_uses_exact_locale_keys() {
-        let info = inventory::iter::<es_fluent::registry::RegisteredFtlType>()
+    fn only_custom_locale_labels_register_application_ftl_keys() {
+        let registered = inventory::iter::<es_fluent::registry::RegisteredFtlType>;
+        assert!(!registered().any(|entry| entry.0.type_name() == "Languages"));
+        let info = registered()
             .find(|entry| entry.0.type_name() == "CustomLabels")
             .unwrap()
             .0;

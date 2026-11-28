@@ -185,6 +185,13 @@ fn every_catalog_and_metadata_value_follows_repeated_language_switches() {
         i18n.select_language(locale).unwrap();
         assert_eq!(verify_catalogs(&i18n, french), 9_420);
         verify_metadata(&i18n, french);
+        for target in Languages::VARIANTS {
+            let label = i18n.try_localize_message(target);
+            assert!(
+                label.is_some_and(|label| !label.is_empty()),
+                "{locale}: {target}"
+            );
+        }
     }
 }
 
@@ -231,6 +238,6 @@ fn catalog_subsets_and_application_locale_labels_follow_the_same_manager() {
 
     i18n.select_language(Languages::ZhHantTw).unwrap();
     assert_eq!(i18n.localize_message(&CustomLabels::FrFr), "法文");
-    assert_eq!(i18n.localize_message(&Languages::FrFr), "French (France)");
+    assert_eq!(i18n.localize_message(&Languages::FrFr), "法文（法國）");
     assert_eq!(i18n.localize_message(&DeliveryAreas::UsCa), "California");
 }

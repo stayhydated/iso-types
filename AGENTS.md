@@ -71,6 +71,9 @@ are errors. `Display` uses the English label. The es-fluent runtime utility
 uses French resources for `fr-FR` and `fr` and falls back to English.
 `tools/codegen/localization.py` selects French labels from ICU4X, pinned CLDR,
 registry tables, and `data/localization/fr-FR.json`.
+The runtime formats built-in `#[iso_locale]` labels using ICU4X in the manager's
+selected language, with English fallback. `#[iso_locale(custom)]` registers
+application-owned Fluent keys.
 Measurement-unit display names come directly from pinned CLDR English data.
 `units.py` selects common regular CLDR core identifiers and requires every name.
 The `units` feature supplies the catalog; `unit-conversion` delegates conversion

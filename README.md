@@ -23,6 +23,9 @@ Configured locale macros use the manifest written by
 and removals in a consumer that has no other es-fluent macros. CI also runs
 `python3 tools/check_locale_tracking.py --sccache` to cover cached builds.
 
+ICU4X supplies built-in `#[iso_locale]` labels in the manager’s selected language,
+with English fallback. Use `#[iso_locale(custom)]` for application-owned FTL labels.
+
 ## Data and labels
 
 [Interactive Dioxus examples][examples] cover every catalog and regional data

@@ -6,8 +6,9 @@ iteration, variant counts, canonical `code()`,
 `english_name()`, parsing, and applicable metadata. ICU4X owns English names for
 languages, countries, scripts, currencies, months, weekdays, and locales.
 Current subdivisions and sex codes use English FTL. The `fluent` feature
-adds French labels for catalogs, metadata, and configured locales. Common measurement units use CLDR
-identifiers and English display names, with optional ICU4X conversions.
+adds French catalog and metadata labels and ICU4X locale names. Common
+measurement units use CLDR identifiers and English display names, with optional
+ICU4X conversions.
 
 Requires Rust 1.99 or newer. Fluent integration uses es-fluent's 0.22 API.
 The ICU integration pins ICU4X 2.4; its locale-name APIs are upstream unstable.
@@ -240,8 +241,8 @@ with `i18n.toml` and canonical locale directories. The fallback locale becomes
 `Default`. `Languages::VARIANTS` and `Languages::iter()` list supported locales;
 `Languages::COUNT` gives their count. Variants convert into
 `LanguageIdentifier` for manager selection. `Display` uses the English name.
-Built-in Fluent labels use ICU4X French names when the application selects
-`fr-FR` or `fr`, including script and region qualifiers.
+ICU4X supplies the built-in Fluent labels in the manager’s selected language,
+including script and region qualifiers. Missing ICU4X names fall back to English.
 
 Call `es_fluent_build::track_i18n_assets()` from the package's `build.rs`, with
 `es-fluent-build` in its build dependencies. The macro uses that build manifest
