@@ -176,7 +176,7 @@ fn fluent_catalogs_match_every_english_display_label_and_keep_owner_scoping() {
         .unwrap();
     assert!(!registration.contributes_to_language_selection());
     let localizer = registration
-        .create_localizer(&"fr-FR".parse().unwrap())
+        .create_localizer(&"en-US".parse().unwrap())
         .unwrap();
     macro_rules! check {
         ($feature:literal, $kind:ident) => {

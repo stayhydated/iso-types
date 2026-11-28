@@ -39,9 +39,11 @@ def slice_table(method: str, type_name: str, values: list[tuple]) -> str:
     ])
 
 
-def metadata_enum(name: str, values: dict[str, str], description: str) -> str:
+def metadata_enum(name: str, values: dict[str, str], description: str, kind: str, feature: str | None = None) -> str:
     variants = "".join(f"    #[strum(to_string = {literal(code)})]\n    {variant},\n"
                        for code, variant in values.items())
+    labels = "".join(f"    {variant} => {literal(code)},\n" for code, variant in values.items())
+    cfg = f'all(feature = "fluent", feature = "{feature}")' if feature else 'feature = "fluent"'
     return f"""/// {description}
 #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd,
     strum::VariantArray, strum::EnumIter, strum::EnumCount, strum::FromRepr,
@@ -51,6 +53,10 @@ def metadata_enum(name: str, values: dict[str, str], description: str) -> str:
 #[repr(u16)]
 pub enum {name} {{
 {variants}}}
+
+#[cfg({cfg})]
+crate::i18n::metadata_message!({name}, {literal(kind)}, {{
+{labels}}});
 """
 
 
@@ -103,13 +109,13 @@ def catalog_rust(catalog: Catalog, currency_fractions: dict) -> str:
     metadata = ""
     if spec.standard == "units":
         categories = {category: variant_name(category) for category in sorted({entry.metadata["category"] for entry in entries})}
-        metadata = metadata_enum("UnitCategory", categories, "The CLDR measurement category of a common unit.") + "\n"
+        metadata = metadata_enum("UnitCategory", categories, "The CLDR measurement category of a common unit.", "unit-category") + "\n"
         methods.append(value_table("category", "UnitCategory", [
             f"UnitCategory::{categories[entry.metadata['category']]}" for entry in entries
         ]))
     if spec.standard == "regions":
         levels = {level: variant_name(level) for level in sorted({entry.metadata["level"] for entry in entries})}
-        metadata = metadata_enum("GeographicRegionLevel", levels, "The level of a region in the UN M49 geographic hierarchy.") + "\n"
+        metadata = metadata_enum("GeographicRegionLevel", levels, "The level of a region in the UN M49 geographic hierarchy.", "region-level") + "\n"
         methods.append(value_table("level", "GeographicRegionLevel", [f"GeographicRegionLevel::{levels[entry.metadata['level']]}" for entry in entries]))
     if spec.standard == "unit-preferences":
         methods.append(value_table("category", "crate::UnitCategory", [f"crate::UnitCategory::{variant_name(entry.metadata['category'])}" for entry in entries]))
@@ -247,7 +253,7 @@ pub(super) fn catalog_english_name(id: &str) -> Option<&'static str> {{
 
 def geography(model: Relations) -> str:
     country, subdivision, currency = "crate::Iso3166_1", "crate::Iso3166_2", "crate::Iso4217"
-    enum = metadata_enum("SubdivisionKind", model.kinds, "An ISO subdivision category, preserving its source name.")
+    enum = metadata_enum("SubdivisionKind", model.kinds, "An ISO subdivision category, preserving its source name.", "subdivision-kind", "3166-2")
     subdivision_methods = value_table("country", country, [f"{country}::{entry.variant}" for entry in model.subdivision_countries])
     subdivision_methods += value_table("parent", f"Option<{subdivision}>", [
         f"Some({subdivision}::{entry.variant})" if entry else "None" for entry in model.parents

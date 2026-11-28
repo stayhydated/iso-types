@@ -86,6 +86,14 @@
     "backward": {
       "url": "https://raw.githubusercontent.com/eggert/tz/fbbd33b7e90c0872fe43277760f695039742baa7/backward",
       "sha256": "b8296b9ef1ece72d813878132c0f17e2c52b26af6004eeb9c37d049b64cd9401"
+    },
+    "units-fr.xml": {
+      "url": "https://raw.githubusercontent.com/unicode-org/cldr/11299982335beb974c1c63c45265184e759c0f41/common/main/fr.xml",
+      "sha256": "ebc67e303a56940609c892ededb3697e3b291466cf9622dd2c389ad48872e98f"
+    },
+    "subdivisions-fr.xml": {
+      "url": "https://raw.githubusercontent.com/unicode-org/cldr/11299982335beb974c1c63c45265184e759c0f41/common/subdivisions/fr.xml",
+      "sha256": "6b8127e03bff045e95517b77b2f74b5c9484761e4389693afe41eb477c45e765"
     }
   },
   "sources": [

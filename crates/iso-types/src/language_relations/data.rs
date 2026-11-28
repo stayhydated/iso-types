@@ -30,6 +30,14 @@ pub enum LanguageStatus {
     OfficialRegional,
 }
 
+#[cfg(feature = "fluent")]
+crate::i18n::metadata_message!(LanguageStatus, "language-status", {
+    DeFactoOfficial => "de_facto_official",
+    Official => "official",
+    OfficialMinority => "official_minority",
+    OfficialRegional => "official_regional",
+});
+
 /// An estimated CLDR language association for a territory.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct LanguageUsage {

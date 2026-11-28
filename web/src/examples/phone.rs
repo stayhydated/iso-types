@@ -68,7 +68,7 @@ pub(crate) fn Demo() -> Element {
                     div { class: "catalog-identity phone-result", aria_live: "polite",
                         img { src: parsed.country.map_or_else(|| visuals::icon(visuals::Icon::Globe), visuals::for_value), alt: "", aria_hidden: "true", width: 56, height: 56 }
                         div { small { "{i18n.localize_message(&Ui::Result)}" } strong { "{parsed.number}" }
-                            span { "{i18n.localize_message(&Ui::DetectedCountry)}: {parsed.country.map_or_else(|| i18n.localize_message(&Ui::GlobalCode), |country| country.english_name().to_owned())}" }
+                            span { "{i18n.localize_message(&Ui::DetectedCountry)}: {parsed.country.map_or_else(|| i18n.localize_message(&Ui::GlobalCode), |country| i18n.localize_message(&country))}" }
                         }
                     }
                 },

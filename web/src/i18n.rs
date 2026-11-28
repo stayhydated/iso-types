@@ -5,12 +5,27 @@ es_fluent_manager_dioxus::define_i18n_module!();
 #[iso_types::iso_locale]
 pub(crate) enum DemoLanguage {}
 
+#[cfg(test)]
+pub(crate) fn test_manager() -> es_fluent_manager_dioxus::DioxusAssetI18n {
+    use es_fluent_manager_dioxus::{DioxusAssetI18n, LanguageSelectionPolicy};
+    use std::task::{Context, Poll, Waker};
+
+    let mut load = std::pin::pin!(DioxusAssetI18n::load_discovered_modules(
+        DemoLanguage::EnUs,
+        LanguageSelectionPolicy::Strict,
+    ));
+    let Poll::Ready(result) = load.as_mut().poll(&mut Context::from_waker(Waker::noop())) else {
+        panic!("native Dioxus locale files load synchronously");
+    };
+    result.expect("load registered web Fluent assets")
+}
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq, EsFluent)]
 pub(crate) enum Ui {
     Examples,
     Intro,
     Language,
-    EnglishLabels,
+    CatalogLabels,
     Country,
     Subdivision,
     Kind,
@@ -89,7 +104,7 @@ pub(crate) enum Ui {
     CatalogsIntro,
     Catalog,
     Code,
-    EnglishName,
+    Name,
     ParseInput,
     UnknownCode,
     Filter,

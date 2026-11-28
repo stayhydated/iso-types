@@ -47,7 +47,7 @@ pub(crate) fn Demo() -> Element {
             div { class: "table-scroll", table {
                 thead { tr { th { "{i18n.localize_message(&Ui::LanguageCode)}" } th { "{i18n.localize_message(&Ui::Population)}" } th { "{i18n.localize_message(&Ui::Status)}" } } }
                 tbody { for usage in country().language_usage() {
-                    tr { key: "{usage.locale}", td { "{usage.locale} · {usage.language.english_name()}" } td { "{usage.population_percent}" } td { "{usage.status.map_or(\"—\", |status| status.into_str())}" } }
+                    tr { key: "{usage.locale}", td { "{usage.locale} · {i18n.localize_message(&usage.language)}" } td { "{usage.population_percent}" } td { "{usage.status.map_or_else(|| \"—\".to_owned(), |status| i18n.localize_message(&status))}" } }
                 } }
             } }
             p { class: "data-note", "{i18n.localize_message(&Ui::LanguageNote)}" }

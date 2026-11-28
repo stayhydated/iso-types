@@ -1,4 +1,5 @@
 use dioxus::prelude::*;
+use es_fluent::FluentMessage;
 use es_fluent_manager_dioxus::use_i18n;
 use iso_types::{
     AddressField, AddressFieldLabel, CallingCode, EnumCount as _, GeographicRegion, Iso216,
@@ -44,20 +45,34 @@ enum Catalog {
 #[derive(Debug, Eq, PartialEq)]
 struct Entry {
     code: &'static str,
-    name: &'static str,
+    name: String,
 }
 
-fn entry<T: IsoCode>(value: T) -> Entry {
-    Entry {
-        code: value.code(),
-        name: value.english_name(),
+impl Entry {
+    fn matches(&self, query: &str) -> bool {
+        self.code.to_lowercase().contains(query) || self.name.to_lowercase().contains(query)
     }
 }
-fn entries<T: IsoCode>() -> Vec<Entry> {
-    T::iter().map(entry).collect()
+
+fn entry<T: IsoCode + FluentMessage>(
+    value: T,
+    label: &impl Fn(&dyn FluentMessage, &str) -> String,
+) -> Entry {
+    Entry {
+        code: value.code(),
+        name: label(&value, value.english_name()),
+    }
 }
-fn parsed<T: IsoCode>(input: &str) -> Result<Entry, ParseIsoCodeError> {
-    input.parse::<T>().map(entry)
+fn entries<T: IsoCode + FluentMessage>(
+    label: &impl Fn(&dyn FluentMessage, &str) -> String,
+) -> Vec<Entry> {
+    T::iter().map(|value| entry(value, label)).collect()
+}
+fn parsed<T: IsoCode + FluentMessage>(
+    input: &str,
+    label: &impl Fn(&dyn FluentMessage, &str) -> String,
+) -> Result<Entry, ParseIsoCodeError> {
+    input.parse::<T>().map(|value| entry(value, label))
 }
 
 impl Catalog {
@@ -87,56 +102,60 @@ impl Catalog {
             Self::Paper => Iso216::STANDARD,
         }
     }
-    fn entries(self) -> Vec<Entry> {
+    fn entries(self, label: &impl Fn(&dyn FluentMessage, &str) -> String) -> Vec<Entry> {
         match self {
-            Self::Language1 => entries::<Iso6391>(),
-            Self::Language2 => entries::<Iso6392>(),
-            Self::Language3 => entries::<Iso6393>(),
-            Self::Countries => entries::<Iso3166_1>(),
-            Self::Subdivisions => entries::<Iso3166_2>(),
-            Self::Currencies => entries::<Iso4217>(),
-            Self::Scripts => entries::<Iso15924>(),
-            Self::SexCodes => entries::<Iso5218>(),
-            Self::Weekdays => entries::<Iso8601Weekday>(),
-            Self::Months => entries::<Iso8601Month>(),
-            Self::Units => entries::<MeasurementUnit>(),
-            Self::Regions => entries::<GeographicRegion>(),
-            Self::TimeZones => entries::<TimeZoneId>(),
-            Self::UnitUsages => entries::<UnitUsage>(),
-            Self::CallingCodes => entries::<CallingCode>(),
-            Self::AddressFields => entries::<AddressField>(),
-            Self::AddressLabels => entries::<AddressFieldLabel>(),
-            Self::Packaging => entries::<PackagingType>(),
-            Self::TradeUnits => entries::<TradeUnit>(),
-            Self::NumberingSystems => entries::<NumberingSystem>(),
-            Self::LanguageGroups => entries::<Iso6395>(),
-            Self::Paper => entries::<Iso216>(),
+            Self::Language1 => entries::<Iso6391>(label),
+            Self::Language2 => entries::<Iso6392>(label),
+            Self::Language3 => entries::<Iso6393>(label),
+            Self::Countries => entries::<Iso3166_1>(label),
+            Self::Subdivisions => entries::<Iso3166_2>(label),
+            Self::Currencies => entries::<Iso4217>(label),
+            Self::Scripts => entries::<Iso15924>(label),
+            Self::SexCodes => entries::<Iso5218>(label),
+            Self::Weekdays => entries::<Iso8601Weekday>(label),
+            Self::Months => entries::<Iso8601Month>(label),
+            Self::Units => entries::<MeasurementUnit>(label),
+            Self::Regions => entries::<GeographicRegion>(label),
+            Self::TimeZones => entries::<TimeZoneId>(label),
+            Self::UnitUsages => entries::<UnitUsage>(label),
+            Self::CallingCodes => entries::<CallingCode>(label),
+            Self::AddressFields => entries::<AddressField>(label),
+            Self::AddressLabels => entries::<AddressFieldLabel>(label),
+            Self::Packaging => entries::<PackagingType>(label),
+            Self::TradeUnits => entries::<TradeUnit>(label),
+            Self::NumberingSystems => entries::<NumberingSystem>(label),
+            Self::LanguageGroups => entries::<Iso6395>(label),
+            Self::Paper => entries::<Iso216>(label),
         }
     }
-    fn parse(self, input: &str) -> Result<Entry, ParseIsoCodeError> {
+    fn parse(
+        self,
+        input: &str,
+        label: &impl Fn(&dyn FluentMessage, &str) -> String,
+    ) -> Result<Entry, ParseIsoCodeError> {
         match self {
-            Self::Language1 => parsed::<Iso6391>(input),
-            Self::Language2 => parsed::<Iso6392>(input),
-            Self::Language3 => parsed::<Iso6393>(input),
-            Self::Countries => parsed::<Iso3166_1>(input),
-            Self::Subdivisions => parsed::<Iso3166_2>(input),
-            Self::Currencies => parsed::<Iso4217>(input),
-            Self::Scripts => parsed::<Iso15924>(input),
-            Self::SexCodes => parsed::<Iso5218>(input),
-            Self::Weekdays => parsed::<Iso8601Weekday>(input),
-            Self::Months => parsed::<Iso8601Month>(input),
-            Self::Units => parsed::<MeasurementUnit>(input),
-            Self::Regions => parsed::<GeographicRegion>(input),
-            Self::TimeZones => parsed::<TimeZoneId>(input),
-            Self::UnitUsages => parsed::<UnitUsage>(input),
-            Self::CallingCodes => parsed::<CallingCode>(input),
-            Self::AddressFields => parsed::<AddressField>(input),
-            Self::AddressLabels => parsed::<AddressFieldLabel>(input),
-            Self::Packaging => parsed::<PackagingType>(input),
-            Self::TradeUnits => parsed::<TradeUnit>(input),
-            Self::NumberingSystems => parsed::<NumberingSystem>(input),
-            Self::LanguageGroups => parsed::<Iso6395>(input),
-            Self::Paper => parsed::<Iso216>(input),
+            Self::Language1 => parsed::<Iso6391>(input, label),
+            Self::Language2 => parsed::<Iso6392>(input, label),
+            Self::Language3 => parsed::<Iso6393>(input, label),
+            Self::Countries => parsed::<Iso3166_1>(input, label),
+            Self::Subdivisions => parsed::<Iso3166_2>(input, label),
+            Self::Currencies => parsed::<Iso4217>(input, label),
+            Self::Scripts => parsed::<Iso15924>(input, label),
+            Self::SexCodes => parsed::<Iso5218>(input, label),
+            Self::Weekdays => parsed::<Iso8601Weekday>(input, label),
+            Self::Months => parsed::<Iso8601Month>(input, label),
+            Self::Units => parsed::<MeasurementUnit>(input, label),
+            Self::Regions => parsed::<GeographicRegion>(input, label),
+            Self::TimeZones => parsed::<TimeZoneId>(input, label),
+            Self::UnitUsages => parsed::<UnitUsage>(input, label),
+            Self::CallingCodes => parsed::<CallingCode>(input, label),
+            Self::AddressFields => parsed::<AddressField>(input, label),
+            Self::AddressLabels => parsed::<AddressFieldLabel>(input, label),
+            Self::Packaging => parsed::<PackagingType>(input, label),
+            Self::TradeUnits => parsed::<TradeUnit>(input, label),
+            Self::NumberingSystems => parsed::<NumberingSystem>(input, label),
+            Self::LanguageGroups => parsed::<Iso6395>(input, label),
+            Self::Paper => parsed::<Iso216>(input, label),
         }
     }
 }
@@ -160,19 +179,22 @@ pub(crate) fn Demo() -> Element {
     let mut filter = use_signal(String::new);
     let mut input = use_signal(|| "USA".to_owned());
     let query = filter().to_lowercase();
-    let entries = catalog().entries();
+    let label = |message: &dyn FluentMessage, _: &str| i18n.localize_message(message);
+    let entries = use_memo({
+        let i18n = i18n.clone();
+        move || catalog().entries(&|message, _| i18n.localize_message(message))
+    });
+    let entries = entries.read();
     let count = entries.len();
     let filtered = entries
-        .into_iter()
-        .filter(|v| {
-            v.code.to_lowercase().contains(&query) || v.name.to_lowercase().contains(&query)
-        })
+        .iter()
+        .filter(|entry| entry.matches(&query))
         .collect::<Vec<_>>();
     let count_label = i18n.localize_message(&CatalogCount {
         visible: filtered.len() as i64,
         total: count as i64,
     });
-    let parsed = catalog().parse(&input());
+    let parsed = catalog().parse(&input(), &label);
     let result_icon = parsed.as_ref().map_or_else(
         |_| visuals::icon(visuals::Icon::Unknown),
         |value| visuals::catalog_icon(catalog().standard(), value.code),
@@ -194,7 +216,7 @@ pub(crate) fn Demo() -> Element {
                 "{} · {} → {}",
                 v.code(),
                 i18n.localize_message(v),
-                names(v.catalog_value().currencies())
+                names(v.catalog_value().currencies(), &i18n)
             )
         })
         .collect::<Vec<_>>()
@@ -223,7 +245,7 @@ pub(crate) fn Demo() -> Element {
             }
             p { class: "catalog-count", aria_live: "polite", "{count_label}" }
             div { class: "table-scroll catalog-table", table {
-                thead { tr { th { "{i18n.localize_message(&Ui::Code)}" } th { "{i18n.localize_message(&Ui::EnglishName)}" } } }
+                thead { tr { th { "{i18n.localize_message(&Ui::Code)}" } th { "{i18n.localize_message(&Ui::Name)}" } } }
                 tbody { for value in filtered {
                     tr { key: "{value.code}", td { code { "{value.code}" } } td {
                         span { class: "catalog-entry-name",
@@ -244,6 +266,10 @@ pub(crate) fn Demo() -> Element {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn english(_: &dyn FluentMessage, label: &str) -> String {
+        label.to_owned()
+    }
     #[test]
     fn every_catalog_round_trips_and_subsets_keep_runtime_relationships() {
         assert_eq!(Catalog::VARIANTS.len(), 22);
@@ -252,10 +278,10 @@ mod tests {
                 visuals::standard_icon(catalog.standard()),
                 visuals::Icon::Catalog
             );
-            let entries = catalog.entries();
+            let entries = catalog.entries(&english);
             assert!(!entries.is_empty());
             for entry in entries {
-                assert_eq!(catalog.parse(entry.code).unwrap(), entry);
+                assert_eq!(catalog.parse(entry.code, &english).unwrap(), entry);
             }
         }
         assert_eq!(Market::Ca.catalog_value(), Iso3166_1::Ca);
@@ -272,7 +298,7 @@ mod tests {
     fn every_catalog_value_resolves_to_a_shipped_visual_asset() {
         let mut paths = std::collections::BTreeSet::new();
         for catalog in Catalog::VARIANTS {
-            for entry in catalog.entries() {
+            for entry in catalog.entries(&english) {
                 let path = visuals::catalog_icon(catalog.standard(), entry.code);
                 paths.insert(path);
             }
@@ -284,5 +310,41 @@ mod tests {
                 .join(relative);
             assert!(asset.is_file(), "{}", asset.display());
         }
+    }
+
+    #[test]
+    fn dioxus_manager_switches_catalog_search_and_parsed_labels() {
+        use crate::i18n::{DemoLanguage, test_manager};
+
+        let i18n = test_manager();
+        let label = |message: &dyn FluentMessage, _: &str| i18n.localize_message(message);
+        let countries = Catalog::Countries;
+        assert_eq!(
+            countries.parse("USA", &label).unwrap().name,
+            "United States"
+        );
+        assert_eq!(i18n.localize_message(&Ui::Name), "Name");
+
+        i18n.select_language(DemoLanguage::FrFr).unwrap();
+        assert_eq!(i18n.localize_message(&Ui::Name), "Nom");
+        assert_eq!(countries.parse("USA", &label).unwrap().name, "États-Unis");
+        assert!(
+            countries
+                .entries(&label)
+                .iter()
+                .any(|entry| entry.code == "US" && entry.matches("états-unis"))
+        );
+        for &catalog in Catalog::VARIANTS {
+            for entry in catalog.entries(&label) {
+                assert_eq!(catalog.parse(entry.code, &label).unwrap(), entry);
+            }
+        }
+
+        i18n.select_language(DemoLanguage::EnUs).unwrap();
+        assert_eq!(
+            countries.parse("USA", &label).unwrap().name,
+            "United States"
+        );
+        assert_eq!(i18n.localize_message(&Ui::Name), "Name");
     }
 }

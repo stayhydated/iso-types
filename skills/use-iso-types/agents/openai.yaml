@@ -1,0 +1,4 @@
+interface:
+  display_name: "Use iso-types"
+  short_description: "Use typed ISO catalogs and locales in Rust apps"
+  default_prompt: "Use $use-iso-types to add a typed currency picker that follows this Rust application's es-fluent locale."

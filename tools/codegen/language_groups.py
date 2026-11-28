@@ -36,14 +36,15 @@ class TableParser(HTMLParser):
             self.row = None
 
 
-def records(data):
+def source_rows(data):
     parser = TableParser()
     parser.feed((data / "registries/language-groups.html").read_text(encoding="utf-8"))
+    return [row for row in parser.rows if len(row) == 6 and re.fullmatch("[a-z]{3}", row[0])]
+
+
+def records(data):
     result = {}
-    for row in parser.rows:
-        if len(row) != 6 or not re.fullmatch("[a-z]{3}", row[0]):
-            continue
-        code, name, _, _, raw_hierarchy, _ = row
+    for code, name, _, _, raw_hierarchy, _ in source_rows(data):
         hierarchy = tuple(part.strip() for part in raw_hierarchy.split(":"))
         if code in result or not name or not hierarchy or hierarchy[-1] != code or len(set(hierarchy)) != len(hierarchy):
             raise ValueError(f"invalid language group: {code}")

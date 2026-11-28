@@ -3,7 +3,7 @@
 ui-Examples = Explorer les catalogues
 ui-Intro = Des données réelles, des choix typés. Modifiez une valeur pour explorer les relations.
 ui-Language = Langue de l’interface
-ui-EnglishLabels = Les noms des catalogues suivent leurs sources anglaises de référence. Les messages de l’interface changent de langue.
+ui-CatalogLabels = Les noms sans équivalent français s’affichent en anglais.
 ui-Country = Pays
 ui-Subdivision = État / province / territoire
 ui-Kind = Catégorie de subdivision
@@ -16,7 +16,7 @@ ui-Source = Source Rust
 ui-Search = Rechercher…
 ui-NoMatches = Aucun résultat
 ui-GeographyIntro = Choisissez un pays, puis une subdivision. Le Canada comprend les provinces et territoires ; les États-Unis comprennent les États et Washington.
-ui-AddressesIntro = Le pays détermine les champs d’adresse, leur caractère obligatoire et leurs libellés : State, Province, ZIP ou Eircode.
+ui-AddressesIntro = Le pays détermine les champs d’adresse, leur caractère obligatoire et leurs libellés : État, province, code ZIP ou Eircode.
 ui-Required = Obligatoire
 ui-Optional = Facultatif
 ui-Template = Modèle d’adresse
@@ -79,7 +79,7 @@ ui-CatalogsIntro = Parcourez tous les catalogues et analysez un code canonique o
 ui-Catalog = Catalogue
 # es-fluent: same-as-fallback
 ui-Code = Code
-ui-EnglishName = Nom anglais
+ui-Name = Nom
 ui-ParseInput = Code ou alias à analyser
 ui-UnknownCode = Code inconnu dans ce catalogue.
 ui-Filter = Filtrer les entrées
@@ -137,3 +137,30 @@ ui-AsOf = Date de référence
 ui-InvalidDate = Saisissez une date valide.
 ui-MarketName = Nom du marché
 ui-OperatingMic = MIC opérateur
+
+## PreferenceName
+
+preference_name-Clock12 = Horloge sur 12 heures
+preference_name-Clock12ZeroBased = Horloge sur 12 heures (0 à 11)
+preference_name-Clock24 = Horloge sur 24 heures
+preference_name-Buddhist = Calendrier bouddhiste
+preference_name-Chinese = Calendrier chinois
+preference_name-Coptic = Calendrier copte
+preference_name-Dangi = Calendrier dangi
+preference_name-Ethioaa = Calendrier éthiopien Amete Alem
+preference_name-Ethiopic = Calendrier éthiopien
+preference_name-Gregorian = Calendrier grégorien
+preference_name-Hebrew = Calendrier hébraïque
+preference_name-Indian = Calendrier national indien
+preference_name-Hijri = Calendrier hégirien
+preference_name-HijriCivil = Calendrier hégirien civil
+preference_name-HijriTabular = Calendrier hégirien tabulaire
+preference_name-HijriSighted = Calendrier hégirien par observation
+preference_name-HijriUmmAlQura = Calendrier d’Oumm al-Qoura
+preference_name-Iso8601 = Calendrier ISO 8601
+preference_name-Japanese = Calendrier japonais
+preference_name-Persian = Calendrier persan
+preference_name-RepublicOfChina = Calendrier de la République de Chine
+preference_name-Metric = Système métrique
+preference_name-UsCustomary = Système de mesure américain
+preference_name-BritishImperial = Système impérial britannique

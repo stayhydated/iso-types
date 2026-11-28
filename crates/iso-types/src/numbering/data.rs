@@ -26,6 +26,12 @@ pub enum NumberingSystemKind {
     #[strum(to_string = "algorithmic")]
     Algorithmic,
 }
+
+#[cfg(feature = "fluent")]
+crate::i18n::metadata_message!(NumberingSystemKind, "numbering-system-kind", {
+    Numeric => "numeric",
+    Algorithmic => "algorithmic",
+});
 impl NumberingSystem {
     pub const fn kind(self) -> NumberingSystemKind {
         const VALUES: &[NumberingSystemKind] = &[

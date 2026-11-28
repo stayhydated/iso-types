@@ -20,7 +20,7 @@ pub(crate) fn Demo() -> Element {
                 CountryPicker { value: country }
             }
             dl { class: "fact-grid", aria_live: "polite",
-                Fact { label: Ui::Level, value: format!("{:?}", region().level()) }
+                Fact { label: Ui::Level, value: i18n.localize_message(&region().level()) }
                 CatalogFact::<Region> { label: Ui::Parent, values: region().parent().into_iter().collect() }
                 CatalogFact::<Region> { label: Ui::Children, values: region().children().to_vec() }
                 CatalogFact::<Region> { label: Ui::Region, values: country().geographic_regions().to_vec() }

@@ -6,8 +6,10 @@ English and French interface text. Open **Rust source** on a page to read the
 component that produces its controls and results.
 
 Select **Interface language** and choose French. The interface changes without
-resetting your inputs. Catalog names retain their authoritative English labels;
-the time-zone example also demonstrates ICU's localized location names.
+resetting your inputs. In **All catalogs & subsets**, the country code `US`
+displays as **États-Unis**. Catalog labels use English where a French name is
+unavailable. The time-zone example also demonstrates ICU’s localized location
+names.
 
 To run the gallery from a checkout, use Rust 1.99, Dioxus CLI 0.7, `just`, and Bun
 for static preview. The WASM target must be installed for the Rust toolchain.
