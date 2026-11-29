@@ -47,9 +47,6 @@ pub enum Iso6393 {
     /// Azerbaijani (`azj`).
     #[strum(to_string = "azj")]
     Azj,
-    /// Bashkir (`bak`).
-    #[strum(to_string = "bak", serialize = "ba")]
-    Bak,
     /// Belarusian (`bel`).
     #[strum(to_string = "bel", serialize = "be")]
     Bel,
@@ -104,9 +101,6 @@ pub enum Iso6393 {
     /// Persian (`fas`).
     #[strum(to_string = "fas", serialize = "fa")]
     Fas,
-    /// Fanti (`fat`).
-    #[strum(to_string = "fat")]
-    Fat,
     /// Filipino (`fil`).
     #[strum(to_string = "fil")]
     Fil,
@@ -281,18 +275,12 @@ pub enum Iso6393 {
     /// Quechua (`quz`).
     #[strum(to_string = "quz")]
     Quz,
-    /// Romansh (`roh`).
-    #[strum(to_string = "roh", serialize = "rm")]
-    Roh,
     /// Romanian (`ron`).
     #[strum(to_string = "ron", serialize = "ro")]
     Ron,
     /// Russian (`rus`).
     #[strum(to_string = "rus", serialize = "ru")]
     Rus,
-    /// Shan (`shn`).
-    #[strum(to_string = "shn")]
-    Shn,
     /// Sinhala (`sin`).
     #[strum(to_string = "sin", serialize = "si")]
     Sin,
@@ -341,9 +329,6 @@ pub enum Iso6393 {
     /// Thai (`tha`).
     #[strum(to_string = "tha", serialize = "th")]
     Tha,
-    /// Tigrinya (`tir`).
-    #[strum(to_string = "tir", serialize = "ti")]
-    Tir,
     /// Turkmen (`tuk`).
     #[strum(to_string = "tuk", serialize = "tk")]
     Tuk,
@@ -408,7 +393,6 @@ impl Iso6393 {
             Some("as"),
             Some("az"),
             None,
-            Some("ba"),
             Some("be"),
             Some("bn"),
             Some("bs"),
@@ -427,7 +411,6 @@ impl Iso6393 {
             Some("et"),
             Some("eu"),
             Some("fa"),
-            None,
             None,
             Some("fi"),
             Some("fr"),
@@ -486,10 +469,8 @@ impl Iso6393 {
             Some("ps"),
             Some("qu"),
             None,
-            Some("rm"),
             Some("ro"),
             Some("ru"),
-            None,
             Some("si"),
             Some("sk"),
             Some("sl"),
@@ -506,7 +487,6 @@ impl Iso6393 {
             Some("te"),
             Some("tl"),
             Some("th"),
-            Some("ti"),
             Some("tk"),
             Some("tr"),
             Some("tw"),
@@ -535,12 +515,7 @@ impl Iso6393 {
             None,
             None,
             None,
-            None,
             Some("Bangla"),
-            None,
-            None,
-            None,
-            None,
             None,
             None,
             None,
@@ -675,11 +650,9 @@ impl Iso6393 {
             Some("I"),
             Some("I"),
             Some("I"),
-            Some("I"),
             Some("M"),
             Some("I"),
             Some("M"),
-            Some("I"),
             Some("I"),
             Some("I"),
             Some("I"),
@@ -746,12 +719,9 @@ impl Iso6393 {
             Some("I"),
             Some("I"),
             Some("I"),
-            Some("I"),
-            Some("I"),
             Some("M"),
             Some("I"),
             Some("M"),
-            Some("I"),
             Some("I"),
             Some("I"),
             Some("I"),
@@ -893,11 +863,6 @@ impl Iso6393 {
             Some("L"),
             Some("L"),
             Some("L"),
-            Some("L"),
-            Some("L"),
-            Some("L"),
-            Some("L"),
-            Some("L"),
         ];
         VALUES[self as usize]
     }
@@ -912,7 +877,6 @@ impl Iso6393 {
             "Assamese",
             "Azerbaijani",
             "Azerbaijani",
-            "Bashkir",
             "Belarusian",
             "Bangla",
             "Bosnian",
@@ -931,7 +895,6 @@ impl Iso6393 {
             "Estonian",
             "Basque",
             "Persian",
-            "Fanti",
             "Filipino",
             "Finnish",
             "French",
@@ -990,10 +953,8 @@ impl Iso6393 {
             "Pashto",
             "Quechua",
             "Quechua",
-            "Romansh",
             "Romanian",
             "Russian",
-            "Shan",
             "Sinhala",
             "Slovak",
             "Slovenian",
@@ -1010,7 +971,6 @@ impl Iso6393 {
             "Telugu",
             "Filipino",
             "Thai",
-            "Tigrinya",
             "Turkmen",
             "Turkish",
             "Akan",
@@ -1038,7 +998,6 @@ impl Iso6393 {
             "iso-639-3-asm",
             "iso-639-3-aze",
             "iso-639-3-azj",
-            "iso-639-3-bak",
             "iso-639-3-bel",
             "iso-639-3-ben",
             "iso-639-3-bos",
@@ -1057,7 +1016,6 @@ impl Iso6393 {
             "iso-639-3-est",
             "iso-639-3-eus",
             "iso-639-3-fas",
-            "iso-639-3-fat",
             "iso-639-3-fil",
             "iso-639-3-fin",
             "iso-639-3-fra",
@@ -1116,10 +1074,8 @@ impl Iso6393 {
             "iso-639-3-pus",
             "iso-639-3-que",
             "iso-639-3-quz",
-            "iso-639-3-roh",
             "iso-639-3-ron",
             "iso-639-3-rus",
-            "iso-639-3-shn",
             "iso-639-3-sin",
             "iso-639-3-slk",
             "iso-639-3-slv",
@@ -1136,7 +1092,6 @@ impl Iso6393 {
             "iso-639-3-tel",
             "iso-639-3-tgl",
             "iso-639-3-tha",
-            "iso-639-3-tir",
             "iso-639-3-tuk",
             "iso-639-3-tur",
             "iso-639-3-twi",

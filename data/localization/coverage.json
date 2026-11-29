@@ -21,15 +21,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "english-fallback": 1,
-      "icu4x": 99
+      "icu4x": 95
     },
     "639-3": {
-      "english-fallback": 1,
-      "icu4x": 120
+      "icu4x": 116
     },
     "639-5": {
       "english-fallback": 115
@@ -50,7 +48,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 405
@@ -69,8 +67,8 @@
       "english-fallback": 35
     },
     "units": {
-      "cldr": 139,
-      "english-fallback": 9
+      "cldr": 137,
+      "english-fallback": 11
     }
   },
   "ar-SA": {
@@ -94,13 +92,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "english-fallback": 115
@@ -121,7 +119,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 405
@@ -140,8 +138,8 @@
       "english-fallback": 35
     },
     "units": {
-      "cldr": 90,
-      "english-fallback": 58
+      "cldr": 88,
+      "english-fallback": 60
     }
   },
   "ca-ES": {
@@ -166,13 +164,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "english-fallback": 115
@@ -193,7 +191,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 405
@@ -238,13 +236,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "english-fallback": 51,
@@ -266,7 +264,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 37,
@@ -313,13 +311,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "english-fallback": 55,
@@ -341,7 +339,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 30,
@@ -389,13 +387,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "iso-codes": 115
@@ -416,7 +414,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 31,
@@ -463,13 +461,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "english-fallback": 92,
@@ -491,7 +489,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 31,
@@ -536,13 +534,13 @@
       "english": 4
     },
     "639-1": {
-      "english": 93
+      "english": 90
     },
     "639-2": {
-      "english": 100
+      "english": 95
     },
     "639-3": {
-      "english": 121
+      "english": 116
     },
     "639-5": {
       "english": 115
@@ -563,7 +561,7 @@
       "english": 215
     },
     "numbering-systems": {
-      "english": 30
+      "english": 29
     },
     "packaging": {
       "english": 405
@@ -606,13 +604,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "iso-codes": 115
@@ -633,7 +631,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 32,
@@ -679,13 +677,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "english-fallback": 115
@@ -706,7 +704,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 30,
@@ -753,13 +751,13 @@
       "package": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "library-of-congress": 115
@@ -780,7 +778,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "eu-annex": 374,
@@ -828,13 +826,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "english-fallback": 115
@@ -855,7 +853,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 405
@@ -900,13 +898,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "iso-codes": 115
@@ -927,7 +925,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 32,
@@ -974,13 +972,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "english-fallback": 9,
@@ -1002,7 +1000,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 36,
@@ -1049,13 +1047,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "english-fallback": 115
@@ -1076,7 +1074,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 405
@@ -1120,13 +1118,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "english-fallback": 115
@@ -1147,7 +1145,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 405
@@ -1193,13 +1191,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "iso-codes": 115
@@ -1220,7 +1218,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 31,
@@ -1266,13 +1264,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "english-fallback": 95,
@@ -1294,7 +1292,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 405
@@ -1339,13 +1337,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "iso-codes": 115
@@ -1366,7 +1364,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 36,
@@ -1412,13 +1410,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "iso-codes": 115
@@ -1439,7 +1437,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 30,
@@ -1485,13 +1483,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "english-fallback": 115
@@ -1512,7 +1510,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 30,
@@ -1559,13 +1557,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "iso-codes": 115
@@ -1586,7 +1584,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 30,
@@ -1633,13 +1631,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "iso-codes": 115
@@ -1660,7 +1658,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 405
@@ -1705,13 +1703,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "english-fallback": 40,
@@ -1733,7 +1731,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 405
@@ -1778,13 +1776,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "iso-codes": 115
@@ -1805,7 +1803,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 31,
@@ -1853,13 +1851,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "iso-codes": 115
@@ -1880,7 +1878,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 405
@@ -1924,13 +1922,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "iso-codes": 115
@@ -1951,7 +1949,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 405
@@ -1996,13 +1994,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "english-fallback": 115
@@ -2023,7 +2021,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 405
@@ -2035,15 +2033,15 @@
       "icu4x": 419
     },
     "trade-units": {
-      "cldr": 24,
-      "english-fallback": 2137
+      "cldr": 25,
+      "english-fallback": 2136
     },
     "unit-preferences": {
       "english-fallback": 35
     },
     "units": {
-      "cldr": 115,
-      "english-fallback": 33
+      "cldr": 114,
+      "english-fallback": 34
     }
   },
   "zh-CN": {
@@ -2068,13 +2066,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "iso-codes": 115
@@ -2095,7 +2093,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 405
@@ -2114,8 +2112,8 @@
       "english-fallback": 35
     },
     "units": {
-      "cldr": 81,
-      "english-fallback": 67
+      "cldr": 80,
+      "english-fallback": 68
     }
   },
   "zh-TW": {
@@ -2140,13 +2138,13 @@
       "english-fallback": 4
     },
     "639-1": {
-      "icu4x": 93
+      "icu4x": 90
     },
     "639-2": {
-      "icu4x": 100
+      "icu4x": 95
     },
     "639-3": {
-      "icu4x": 121
+      "icu4x": 116
     },
     "639-5": {
       "iso-codes": 115
@@ -2167,7 +2165,7 @@
       "code": 215
     },
     "numbering-systems": {
-      "cldr": 30
+      "cldr": 29
     },
     "packaging": {
       "english-fallback": 405
@@ -2186,8 +2184,8 @@
       "english-fallback": 35
     },
     "units": {
-      "cldr": 37,
-      "english-fallback": 111
+      "cldr": 36,
+      "english-fallback": 112
     }
   }
 }

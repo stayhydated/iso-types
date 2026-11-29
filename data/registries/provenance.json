@@ -2,21 +2,22 @@
   "as_of": "2026-10-15",
   "files": {
     "numbering-locales.zip": {
-      "url": "https://unicode.org/Public/cldr/48.2/core.zip",
-      "retrieved": "2026-10-15",
-      "sha256": "4817cdcddc9d0465551b5a3e24dc5a7d3f4b6de065a807dfedef0cb7060692dc",
-      "release": "48.2",
+      "url": "https://unicode.org/Public/cldr/49/core.zip",
+      "retrieved": "2026-11-28",
+      "sha256": "165b3b0011c741389bb40dde96fc68e3406ae02174b43fbac65da58d2a72f520",
+      "release": "49.0.0",
       "license": "Unicode-3.0",
-      "source_archive_sha256": "d2844f9dbf6124d11a7b047f5381a467902d82a673be3d658f4c0791ffa0b83b",
-      "selection": "Complete common/main XML files for current/common languages plus root; canonical member order and deterministic ZIP metadata."
+      "source_archive_sha256": "78403d8d6fb1fed6e208bf9001bf5be00bb5abfd9f8110dae062bf49309d6a89",
+      "selection": "Complete common/main XML files for current/common languages and catalog locale chains."
     },
     "numberingSystems.xml": {
-      "url": "https://unicode.org/Public/cldr/48.2/core.zip",
-      "retrieved": "2026-10-15",
+      "url": "https://unicode.org/Public/cldr/49/core.zip",
+      "retrieved": "2026-11-28",
       "sha256": "c5b9b208c6fe7bd3ce4e1c6cbb8f3337480aca620c9cf703ef3b6c74d4258c16",
-      "release": "48.2",
+      "release": "49.0.0",
       "license": "Unicode-3.0",
-      "member": "common/supplemental/numberingSystems.xml"
+      "member": "common/supplemental/numberingSystems.xml",
+      "source_archive_sha256": "78403d8d6fb1fed6e208bf9001bf5be00bb5abfd9f8110dae062bf49309d6a89"
     },
     "language-subtag-registry.txt": {
       "url": "https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry",
@@ -114,12 +115,13 @@
       "terms": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en"
     },
     "catalog-subdivisions.zip": {
-      "url": "https://unicode.org/Public/cldr/48.2/core.zip",
-      "release": "48.2",
+      "url": "https://unicode.org/Public/cldr/49/core.zip",
+      "release": "49.0.0",
       "license": "Unicode-3.0",
-      "sha256": "faab22260f39a6db68810490593ab4ef61d3ddf66793a73444c4703965e6ed79",
-      "source_archive_sha256": "d2844f9dbf6124d11a7b047f5381a467902d82a673be3d658f4c0791ffa0b83b",
-      "selection": "Complete common/subdivisions XML files in configured catalog locale chains."
+      "sha256": "dcb4d3e4bb9720a6d0b096114417853771d140096447cddc326eb4334b975fe1",
+      "source_archive_sha256": "78403d8d6fb1fed6e208bf9001bf5be00bb5abfd9f8110dae062bf49309d6a89",
+      "selection": "Complete common/subdivisions XML files in configured catalog locale chains.",
+      "retrieved": "2026-11-28"
     },
     "catalog-gettext.zip": {
       "url": "https://salsa.debian.org/iso-codes-team/iso-codes",

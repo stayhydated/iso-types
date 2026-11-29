@@ -61,9 +61,9 @@ macro_rules! catalog_test {
         }
     };
 }
-catalog_test!("639-1", languages_1, Iso6391, 93);
-catalog_test!("639-2", languages_2, Iso6392, 100);
-catalog_test!("639-3", languages_3, Iso6393, 121);
+catalog_test!("639-1", languages_1, Iso6391, 90);
+catalog_test!("639-2", languages_2, Iso6392, 95);
+catalog_test!("639-3", languages_3, Iso6393, 116);
 catalog_test!("3166-1", countries, Iso3166_1, 249);
 catalog_test!("3166-2", subdivisions, Iso3166_2, 5027);
 catalog_test!("4217", currencies, Iso4217, 153);
@@ -72,7 +72,7 @@ catalog_test!("5218", sex_codes, Iso5218, 4);
 catalog_test!("8601", weekdays, Iso8601Weekday, 7);
 catalog_test!("8601", months, Iso8601Month, 12);
 catalog_test!("units", measurement_units, MeasurementUnit, 148);
-catalog_test!("numbering-systems", numbering_systems, NumberingSystem, 30);
+catalog_test!("numbering-systems", numbering_systems, NumberingSystem, 29);
 catalog_test!("216", paper_sizes, Iso216, 22);
 catalog_test!("639-5", language_groups, Iso6395, 115);
 catalog_test!("trade-units", trade_units, TradeUnit, 2161);
@@ -142,6 +142,7 @@ fn sex_code_ordinals_follow_declaration_order() {
 
 #[cfg(all(feature = "3166-1", feature = "macros"))]
 #[iso_types::iso_enum(standard = "3166-1", codes = ["US", "CA"])]
+#[derive(r#Clone)]
 enum Markets {}
 
 #[cfg(all(feature = "3166-1", feature = "macros"))]

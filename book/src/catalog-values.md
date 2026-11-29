@@ -2,7 +2,7 @@
 
 Use `iso-types` to parse external codes, keep a canonical code for storage, and
 look up related data through typed values. The default features include
-countries, currencies, and the subset macro. The crate requires Rust 1.99 or
+countries, currencies, and the subset macro. The crate requires Rust 1.100 or
 newer.
 
 ## Parse and store a code

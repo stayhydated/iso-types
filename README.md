@@ -9,7 +9,7 @@ measurement units. Define the subset your application accepts, use canonical
 codes for storage, and render catalog labels in the user's language with
 es-fluent.
 
-The public crates require Rust 1.99 or newer.
+The public crates require Rust 1.100 or newer.
 
 ## Overview
 

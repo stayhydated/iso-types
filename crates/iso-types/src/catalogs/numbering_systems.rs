@@ -68,9 +68,6 @@ pub enum NumberingSystem {
     /// Hebrew Numerals (`hebr`).
     #[strum(to_string = "hebr")]
     Hebr,
-    /// Javanese Digits (`java`).
-    #[strum(to_string = "java")]
-    Java,
     /// Japanese Numerals (`jpan`).
     #[strum(to_string = "jpan")]
     Jpan,
@@ -142,7 +139,6 @@ impl NumberingSystem {
             "Traditional Chinese Numerals",
             "Traditional Chinese Financial Numerals",
             "Hebrew Numerals",
-            "Javanese Digits",
             "Japanese Numerals",
             "Japanese Financial Numerals",
             "Khmer Digits",
@@ -177,7 +173,6 @@ impl NumberingSystem {
             "iso-numbering-systems-hant",
             "iso-numbering-systems-hantfin",
             "iso-numbering-systems-hebr",
-            "iso-numbering-systems-java",
             "iso-numbering-systems-jpan",
             "iso-numbering-systems-jpanfin",
             "iso-numbering-systems-khmr",

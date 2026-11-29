@@ -63,7 +63,7 @@ fn verify_catalogs(locale: &str, localize: impl Fn(&dyn FluentMessage) -> Option
     check!(PackagingType);
     check!(Iso216);
     check!(CallingCode);
-    assert_eq!(checked, 9_420);
+    assert_eq!(checked, 9_406);
     if !locale.starts_with("en") {
         assert!(
             translated > 0,

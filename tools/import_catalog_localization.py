@@ -26,12 +26,12 @@ def archive(members: dict[str, bytes]) -> bytes:
     return buffer.getvalue()
 
 
-def import_subdivisions(data, cldr_zip, configured, provenance, plan):
-    source = cldr_zip.read_bytes()
+def import_subdivisions(data, source, configured, provenance, plan, *, parents=None):
     parent = provenance['files']['numbering-locales.zip']
     if digest(source) != parent['source_archive_sha256']:
         raise ValueError('use the CLDR core.zip pinned by numbering-locales.zip')
-    parents = locale_parents(data)
+    if parents is None:
+        parents = locale_parents(data)
     locales = {
         parent for tag, options in configured.items()
         for parent in localization.locale_chain(localization.cldr_locale(tag, options), parents)
@@ -110,7 +110,7 @@ def main():
     configured = localization.targets(data)
     plan = OutputPlan()
     if args.cldr:
-        import_subdivisions(data, args.cldr, configured, provenance, plan)
+        import_subdivisions(data, args.cldr.read_bytes(), configured, provenance, plan)
     if args.iso_codes:
         import_gettext(data, args.iso_codes, configured, provenance, plan)
     plan.add(path, json.dumps(provenance, ensure_ascii=False, indent=2) + '\n')

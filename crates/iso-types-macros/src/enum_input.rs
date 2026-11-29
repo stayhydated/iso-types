@@ -42,7 +42,7 @@ pub(crate) fn prepare(input: &mut ItemEnum) -> syn::Result<()> {
         if attr.path().is_ident("derive") {
             for path in attr.parse_args_with(Punctuated::<Path, Token![,]>::parse_terminated)? {
                 if let Some(segment) = path.segments.last() {
-                    seen.insert(segment.ident.to_string());
+                    seen.insert(segment.ident.to_string().trim_prefix("r#").to_owned());
                 }
             }
         }

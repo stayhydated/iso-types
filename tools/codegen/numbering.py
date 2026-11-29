@@ -44,15 +44,14 @@ def records(data: Path, policy):
 
     preferences = {}
     for locale in sorted(locales):
-        if locale == "root":
-            continue
-        parts = locale.split("_")
-        if parts[0] not in policy.languages:
-            continue
-        # Locale APIs share the catalog's current country/script selection.
-        if any((len(p) == 4 and p not in policy.scripts) or
-               (len(p) in {2, 3} and p not in policy.regions) for p in parts[1:]):
-            continue
+        if locale != "root":
+            parts = locale.split("_")
+            if parts[0] not in policy.languages:
+                continue
+            # Locale APIs share the catalog's current country/script selection.
+            if any((len(p) == 4 and p not in policy.scripts) or
+                   (len(p) in {2, 3} and p not in policy.regions) for p in parts[1:]):
+                continue
         values = resolve(locale)
         native = values.get("native", values["default"])
         preferences[locale.replace("_", "-")] = (values["default"], native,
@@ -100,10 +99,15 @@ def render(data, policy, catalog):
     result += string_table("rules", [systems[e.code][1].get("rules") for e in catalog.entries], optional=True)
     result += "}\n"
     variants = {e.code: e.variant for e in catalog.entries}
-    rows = []
-    for locale, values in sorted(preferences.items()):
+
+    def preference_value(values):
         fields = ", ".join(f"{field}: NumberingSystem::{variants[code]}" for field, code in
                            zip(("default", "native", "traditional", "finance"), values))
-        rows.append(f"({literal(locale)}, NumberingPreferences {{ {fields} }})")
+        return f"NumberingPreferences {{ {fields} }}"
+
+    root = preference_value(preferences.pop("root"))
+    result += f"pub(super) const ROOT_PREFERENCES: NumberingPreferences = {root};\n"
+    rows = [f"({literal(locale)}, {preference_value(values)})"
+            for locale, values in sorted(preferences.items())]
     result += f"pub(super) const PREFERENCES: &[(&str, NumberingPreferences)] = &[{', '.join(rows)}];\n"
     return result
