@@ -37,6 +37,6 @@ Give the macro an empty, non-generic enum and unique canonical strings in `codes
 
 Omit `codes` to select the whole catalog or all entries matching a filter. Use `country = "US"` with `standard = "3166-2"`, or `category = "length"` with `"units"` or `"unit-preferences"`. A filter intersects explicit codes and an empty result fails at compile time.
 
-Persist `code()`. Use `english_name()` or `Display` with `fmt` for the English label. Enable `fluent` and call the active manager's `localize_message(&value)` for localized catalog and subset labels. The bundled French labels serve `fr-FR` and `fr`, with English fallback. Calling prefixes and ISO 216 sizes display their canonical codes.
+Persist `code()`. Use `english_name()` or `Display` with `fmt` for the English label. Enable `fluent` and call the active manager's `localize_message(&value)` for generated catalog and subset labels with English fallback. Calling prefixes and ISO 216 sizes display their canonical codes.
 
 Import `VariantArray`, `IntoEnumIterator`, or `EnumCount` from the facade for `VARIANTS`, `iter()`, or `COUNT`. An explicit list preserves declaration order, so `from_repr()` interprets a zero-based position. Parse external numeric codes as strings to preserve leading zeros.

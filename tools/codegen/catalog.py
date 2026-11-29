@@ -81,24 +81,7 @@ def verify_sources(data: Path) -> None:
             raise ValueError(f"ISO source checksum mismatch: {name}")
 
 
-def read_ftl(path: Path) -> dict[str, str]:
-    """The owned catalog format is a set of single-line literal messages."""
-    if not path.is_file():
-        return {}
-    result = {}
-    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        if not line or line.startswith("#"):
-            continue
-        key, separator, value = line.partition(" = ")
-        if not separator or not value or any(char in value for char in "{}\r\n"):
-            raise ValueError(f"{path}:{number}: expected a literal single-line Fluent message")
-        if key in result:
-            raise ValueError(f"{path}:{number}: duplicate Fluent message {key}")
-        result[key] = value
-    return result
-
-
-def build_catalogs(data: Path, ftl: Path, policy: CurrentData, icu: dict) -> tuple[Catalog, ...]:
+def build_catalogs(data: Path, policy: CurrentData, icu: dict) -> tuple[Catalog, ...]:
     if set(icu) != {spec.standard for spec in SPECS if spec.icu_names}:
         raise ValueError("ICU catalog ownership differs from the extractor")
     sources = {
@@ -121,13 +104,12 @@ def build_catalogs(data: Path, ftl: Path, policy: CurrentData, icu: dict) -> tup
                        if icu[spec.standard][record[spec.code_key]] is not None]
         records = [record for record in records
                    if policy.includes(spec.standard, record, spec.code_key)]
-        labels = {} if spec.icu_names else read_ftl(ftl / f"{spec.standard}.ftl")
         selected = []
         for record in records:
             code = record[spec.code_key]
             message_id = f"iso-{spec.standard}-{code}"
             name = (icu[spec.standard][code] if spec.icu_names
-                    else labels.get(message_id, record["name"]))
+                    else record["name"])
             if not name or any(char in name for char in "{}\r\n"):
                 raise ValueError(f"invalid English label: {message_id}")
             variant = record.get("variant") or "".join(

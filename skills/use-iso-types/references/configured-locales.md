@@ -1,6 +1,6 @@
 # Configured locales and Fluent labels
 
-Check the resolved `iso-types` version and features for the consuming package. These examples use the es-fluent 0.22 integration and the bundled French resources from the same repository revision as this skill.
+Check the resolved `iso-types` version and features for the consuming package. These examples use the es-fluent 0.22 integration and the generated catalog labels from the same repository revision as this skill.
 
 ## Build the enum in the package that owns the locale configuration
 
@@ -43,8 +43,8 @@ Pass a picker value directly to manager selection. For APIs that need an identif
 | Picker requirement | Setup |
 | --- | --- |
 | Show the stable English name | Call `english_name()` or use `Display`. Maintained catalog `Display` is behind `fmt`. |
-| Localize a catalog value or subset | Enable `fluent` and call the active manager's `localize_message`. The bundled catalog labels cover `fr-FR` and `fr`, with English fallback. |
+| Localize a catalog value or subset | Enable `fluent` and call the active manager's `localize_message`. Catalog labels come from bundled upstream data with English fallback. |
 | Localize a built-in `#[iso_locale]` picker label | Enable `locales` and `fluent` and call the active manager's `localize_message`. ICU4X supplies the name in the selected language, such as `法文（法國）` for `fr-FR` in a `zh-Hant-TW` UI. Names that ICU4X cannot supply fall back to English. |
 | Let translators choose the names | Enable `locales` and `fluent`, declare `#[iso_locale(custom)]`, and supply exact locale-tag keys such as `fr-FR` in the declaring package's FTL domain. Render through that package's registered manager module. |
 
-The macro supplies `FluentMessage` when enabled. Test localization by switching the language on the same manager and checking a translated value, a fallback value, and the original canonical code. If an optimized application drops the iso-types runtime registration, call `iso_types::i18n::force_link()` before initializing the manager.
+The macro supplies `FluentMessage` when enabled. Add resources for the application's own UI messages and let iso-types supply catalog labels. Check the [catalog locale targets](https://github.com/stayhydated/iso-types/blob/master/data/localization/targets.json) and [coverage report](https://github.com/stayhydated/iso-types/blob/master/data/localization/coverage.json) for the source revision in use. Test localization by switching the language on the same manager and checking a translated value, a fallback value, and the original canonical code. If an optimized application drops the iso-types runtime registration, call `iso_types::i18n::force_link()` before initializing the manager.

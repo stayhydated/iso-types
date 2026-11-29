@@ -1,0 +1,2193 @@
+{
+  "af-ZA": {
+    "15924": {
+      "english-fallback": 2,
+      "icu4x": 32
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 995,
+      "english-fallback": 4032
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "english-fallback": 1,
+      "icu4x": 99
+    },
+    "639-3": {
+      "english-fallback": 1,
+      "icu4x": 120
+    },
+    "639-5": {
+      "english-fallback": 115
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 405
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 28,
+      "english-fallback": 2133
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 139,
+      "english-fallback": 9
+    }
+  },
+  "ar-SA": {
+    "15924": {
+      "icu4x": 34
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 4404,
+      "english-fallback": 623
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "english-fallback": 115
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 405
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 25,
+      "english-fallback": 2136
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 90,
+      "english-fallback": 58
+    }
+  },
+  "ca-ES": {
+    "15924": {
+      "icu4x": 34
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 4194,
+      "english-fallback": 831,
+      "iso-codes": 2
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "english-fallback": 115
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 405
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 33,
+      "english-fallback": 2128
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 146,
+      "english-fallback": 2
+    }
+  },
+  "cs-CZ": {
+    "15924": {
+      "icu4x": 34
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 2962,
+      "english-fallback": 2057,
+      "iso-codes": 8
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "english-fallback": 51,
+      "iso-codes": 64
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 37,
+      "eu-annex": 368
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 34,
+      "english-fallback": 1759,
+      "eu-annex": 368
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 147,
+      "english-fallback": 1
+    }
+  },
+  "da-DK": {
+    "15924": {
+      "icu4x": 34
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 4175,
+      "english-fallback": 810,
+      "iso-codes": 42
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "english-fallback": 55,
+      "iso-codes": 60
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 30,
+      "eu-annex": 375
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 31,
+      "english-fallback": 1755,
+      "eu-annex": 375
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 142,
+      "english-fallback": 6
+    }
+  },
+  "de-DE": {
+    "15924": {
+      "english-fallback": 2,
+      "icu4x": 32
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 4898,
+      "english-fallback": 127,
+      "iso-codes": 2
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "iso-codes": 115
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 31,
+      "eu-annex": 374
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 34,
+      "english-fallback": 1753,
+      "eu-annex": 374
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 146,
+      "english-fallback": 2
+    }
+  },
+  "el-GR": {
+    "15924": {
+      "icu4x": 34
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 4170,
+      "english-fallback": 854,
+      "iso-codes": 3
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "english-fallback": 92,
+      "iso-codes": 23
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 31,
+      "eu-annex": 374
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 31,
+      "english-fallback": 1756,
+      "eu-annex": 374
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 141,
+      "english-fallback": 7
+    }
+  },
+  "en-US": {
+    "15924": {
+      "english": 34
+    },
+    "216": {
+      "english": 22
+    },
+    "3166-1": {
+      "english": 249
+    },
+    "3166-2": {
+      "english": 5027
+    },
+    "4217": {
+      "english": 153
+    },
+    "5218": {
+      "english": 4
+    },
+    "639-1": {
+      "english": 93
+    },
+    "639-2": {
+      "english": 100
+    },
+    "639-3": {
+      "english": 121
+    },
+    "639-5": {
+      "english": 115
+    },
+    "8601-month": {
+      "english": 12
+    },
+    "8601-weekday": {
+      "english": 7
+    },
+    "address-fields": {
+      "english": 11
+    },
+    "address-labels": {
+      "english": 29
+    },
+    "calling-codes": {
+      "english": 215
+    },
+    "numbering-systems": {
+      "english": 30
+    },
+    "packaging": {
+      "english": 405
+    },
+    "regions": {
+      "english": 30
+    },
+    "time-zones": {
+      "english": 419
+    },
+    "trade-units": {
+      "english": 2161
+    },
+    "unit-preferences": {
+      "english": 35
+    },
+    "units": {
+      "english": 148
+    }
+  },
+  "es-ES": {
+    "15924": {
+      "icu4x": 34
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 4798,
+      "english-fallback": 199,
+      "iso-codes": 30
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "iso-codes": 115
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 32,
+      "eu-annex": 373
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 34,
+      "english-fallback": 1754,
+      "eu-annex": 373
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 147,
+      "english-fallback": 1
+    }
+  },
+  "fi-FI": {
+    "15924": {
+      "icu4x": 34
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 4410,
+      "english-fallback": 617
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "english-fallback": 115
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 30,
+      "eu-annex": 375
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 34,
+      "english-fallback": 1752,
+      "eu-annex": 375
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 145,
+      "english-fallback": 3
+    }
+  },
+  "fr-FR": {
+    "15924": {
+      "icu4x": 34
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 4884,
+      "english-fallback": 140,
+      "package": 3
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "package": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "library-of-congress": 115
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "package": 11
+    },
+    "address-labels": {
+      "package": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "eu-annex": 374,
+      "package": 31
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 34,
+      "english-fallback": 1632,
+      "eu-annex": 374,
+      "package": 121
+    },
+    "unit-preferences": {
+      "package": 35
+    },
+    "units": {
+      "cldr": 146,
+      "package": 2
+    }
+  },
+  "he-IL": {
+    "15924": {
+      "icu4x": 34
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 2749,
+      "english-fallback": 1901,
+      "iso-codes": 377
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "english-fallback": 115
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 405
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 28,
+      "english-fallback": 2133
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 139,
+      "english-fallback": 9
+    }
+  },
+  "hu-HU": {
+    "15924": {
+      "icu4x": 34
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 2660,
+      "english-fallback": 1639,
+      "iso-codes": 728
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "iso-codes": 115
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 32,
+      "eu-annex": 373
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 32,
+      "english-fallback": 1756,
+      "eu-annex": 373
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 142,
+      "english-fallback": 6
+    }
+  },
+  "it-IT": {
+    "15924": {
+      "icu4x": 34
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 4835,
+      "english-fallback": 186,
+      "iso-codes": 6
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "english-fallback": 9,
+      "iso-codes": 106
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 36,
+      "eu-annex": 369
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 31,
+      "english-fallback": 1761,
+      "eu-annex": 369
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 143,
+      "english-fallback": 5
+    }
+  },
+  "ja-JP": {
+    "15924": {
+      "icu4x": 34
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 4583,
+      "english-fallback": 409,
+      "iso-codes": 35
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "english-fallback": 115
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 405
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 29,
+      "english-fallback": 2132
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 130,
+      "english-fallback": 18
+    }
+  },
+  "ko-KR": {
+    "15924": {
+      "icu4x": 34
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 4696,
+      "english-fallback": 331
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "english-fallback": 115
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 405
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 29,
+      "english-fallback": 2132
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 129,
+      "english-fallback": 19
+    }
+  },
+  "nl-NL": {
+    "15924": {
+      "english-fallback": 2,
+      "icu4x": 32
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 4821,
+      "english-fallback": 169,
+      "iso-codes": 37
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "iso-codes": 115
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 31,
+      "eu-annex": 374
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 29,
+      "english-fallback": 1758,
+      "eu-annex": 374
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 136,
+      "english-fallback": 12
+    }
+  },
+  "no-NO": {
+    "15924": {
+      "icu4x": 34
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 4175,
+      "english-fallback": 852
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "english-fallback": 95,
+      "iso-codes": 20
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 405
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 28,
+      "english-fallback": 2133
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 140,
+      "english-fallback": 8
+    }
+  },
+  "pl-PL": {
+    "15924": {
+      "icu4x": 34
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 4697,
+      "english-fallback": 205,
+      "iso-codes": 125
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "iso-codes": 115
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 36,
+      "eu-annex": 369
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 34,
+      "english-fallback": 1758,
+      "eu-annex": 369
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 144,
+      "english-fallback": 4
+    }
+  },
+  "pt-BR": {
+    "15924": {
+      "icu4x": 34
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 4583,
+      "english-fallback": 444
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "iso-codes": 115
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 30,
+      "eu-annex": 375
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 33,
+      "english-fallback": 1753,
+      "eu-annex": 375
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 146,
+      "english-fallback": 2
+    }
+  },
+  "pt-PT": {
+    "15924": {
+      "icu4x": 34
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 4583,
+      "english-fallback": 444
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "english-fallback": 115
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 30,
+      "eu-annex": 375
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 33,
+      "english-fallback": 1753,
+      "eu-annex": 375
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 146,
+      "english-fallback": 2
+    }
+  },
+  "ro-RO": {
+    "15924": {
+      "icu4x": 34
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 3442,
+      "english-fallback": 1215,
+      "iso-codes": 370
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "iso-codes": 115
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 30,
+      "eu-annex": 375
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 34,
+      "english-fallback": 1752,
+      "eu-annex": 375
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 147,
+      "english-fallback": 1
+    }
+  },
+  "ru-RU": {
+    "15924": {
+      "icu4x": 34
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 4820,
+      "english-fallback": 130,
+      "iso-codes": 77
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "iso-codes": 115
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 405
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 34,
+      "english-fallback": 2127
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 146,
+      "english-fallback": 2
+    }
+  },
+  "sr-RS": {
+    "15924": {
+      "icu4x": 34
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 2566,
+      "english-fallback": 1206,
+      "iso-codes": 1255
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "english-fallback": 40,
+      "iso-codes": 75
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 405
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 33,
+      "english-fallback": 2128
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 146,
+      "english-fallback": 2
+    }
+  },
+  "sv-SE": {
+    "15924": {
+      "icu4x": 34
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 4725,
+      "english-fallback": 287,
+      "iso-codes": 15
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "iso-codes": 115
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 31,
+      "eu-annex": 374
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 30,
+      "english-fallback": 1757,
+      "eu-annex": 374
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 138,
+      "english-fallback": 10
+    }
+  },
+  "tr-TR": {
+    "15924": {
+      "english-fallback": 1,
+      "icu4x": 33
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 4525,
+      "english-fallback": 486,
+      "iso-codes": 16
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "iso-codes": 115
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 405
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 28,
+      "english-fallback": 2133
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 132,
+      "english-fallback": 16
+    }
+  },
+  "uk-UA": {
+    "15924": {
+      "icu4x": 34
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 4619,
+      "iso-codes": 408
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "iso-codes": 115
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 405
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 30,
+      "english-fallback": 2131
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 142,
+      "english-fallback": 6
+    }
+  },
+  "vi-VN": {
+    "15924": {
+      "icu4x": 34
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 4291,
+      "english-fallback": 688,
+      "iso-codes": 48
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "english-fallback": 115
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 405
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 24,
+      "english-fallback": 2137
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 115,
+      "english-fallback": 33
+    }
+  },
+  "zh-CN": {
+    "15924": {
+      "icu4x": 34
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 4873,
+      "english-fallback": 152,
+      "iso-codes": 2
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "iso-codes": 115
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 405
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 12,
+      "english-fallback": 2149
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 81,
+      "english-fallback": 67
+    }
+  },
+  "zh-TW": {
+    "15924": {
+      "icu4x": 34
+    },
+    "216": {
+      "code": 22
+    },
+    "3166-1": {
+      "icu4x": 249
+    },
+    "3166-2": {
+      "cldr": 3,
+      "english-fallback": 4575,
+      "iso-codes": 449
+    },
+    "4217": {
+      "icu4x": 153
+    },
+    "5218": {
+      "english-fallback": 4
+    },
+    "639-1": {
+      "icu4x": 93
+    },
+    "639-2": {
+      "icu4x": 100
+    },
+    "639-3": {
+      "icu4x": 121
+    },
+    "639-5": {
+      "iso-codes": 115
+    },
+    "8601-month": {
+      "icu4x": 12
+    },
+    "8601-weekday": {
+      "icu4x": 7
+    },
+    "address-fields": {
+      "english-fallback": 11
+    },
+    "address-labels": {
+      "english-fallback": 29
+    },
+    "calling-codes": {
+      "code": 215
+    },
+    "numbering-systems": {
+      "cldr": 30
+    },
+    "packaging": {
+      "english-fallback": 405
+    },
+    "regions": {
+      "icu4x": 30
+    },
+    "time-zones": {
+      "icu4x": 419
+    },
+    "trade-units": {
+      "cldr": 5,
+      "english-fallback": 2156
+    },
+    "unit-preferences": {
+      "english-fallback": 35
+    },
+    "units": {
+      "cldr": 37,
+      "english-fallback": 111
+    }
+  }
+}

@@ -6,6 +6,7 @@ from zipfile import ZipFile
 
 from .catalog import Catalog, CatalogSpec, Entry
 from .output import GENERATED
+from .policy import locale_parents
 from .registries import validate
 from .relations import variant_name
 from .render import string_table, value_table, metadata_enum
@@ -15,10 +16,7 @@ from .rust import literal
 def records(data: Path, policy):
     with ZipFile(data / "registries/numbering-locales.zip") as archive:
         locales = {Path(name).stem: ET.fromstring(archive.read(name)) for name in archive.namelist()}
-    supplemental = ET.parse(data / "current/supplementalData.xml")
-    parents = {child: row.get("parent") for group in supplemental.findall(".//parentLocales")
-               if not group.get("component") for row in group.findall("parentLocale")
-               for child in row.get("locales").split()}
+    parents = locale_parents(data)
     resolved = {}
 
     def resolve(locale, visiting=()):

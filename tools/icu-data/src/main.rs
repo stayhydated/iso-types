@@ -1,11 +1,13 @@
-//! Extract English and French names and currency formatting metadata from pinned ICU4X providers.
+//! Extract catalog names and currency formatting metadata from pinned ICU4X providers.
 use icu_datetime::provider::names::{
     DatetimeNamesMonthGregorianV1, DatetimeNamesWeekdayV1, MonthNames,
 };
 use icu_experimental::dimension::provider::currency::extended::CurrencyExtendedDataV1;
 use icu_experimental::dimension::provider::currency::fractions::{CurrencyFractionsV1, Rounding};
 use icu_locale::{
-    Locale, LocaleCanonicalizer, data_locale, locale,
+    Locale, LocaleCanonicalizer, data_locale,
+    fallback::LocaleFallbacker,
+    locale,
     names::{
         LanguageIdentifierDisplayName, LanguageIdentifierDisplayNameOptions, RegionDisplayName,
         ScriptDisplayName,
@@ -107,16 +109,16 @@ fn location_names(
 
 struct CatalogNames {
     display: Locale,
-    data_locale: DataLocale,
+    data_locales: Vec<DataLocale>,
     currency_plurals: PluralRules,
 }
 
 impl CatalogNames {
-    fn new(display: Locale, data_locale: DataLocale) -> Result<Self, DataError> {
+    fn new(display: Locale, data_locales: Vec<DataLocale>) -> Result<Self, DataError> {
         let currency_plurals = PluralRules::try_new_cardinal((&display).into())?;
         Ok(Self {
             display,
-            data_locale,
+            data_locales,
             currency_plurals,
         })
     }
@@ -153,14 +155,13 @@ impl CatalogNames {
                 display.into(),
                 code.parse()?,
             ))?,
-            "4217" => DataProvider::<CurrencyExtendedDataV1>::load(
+            "4217" => load_names::<CurrencyExtendedDataV1>(
                 &icu_experimental::provider::Baked,
-                request(code, &self.data_locale),
-            )
-            .allow_identifier_not_found()?
-            .map(|response| {
-                response
-                    .payload
+                code,
+                &self.data_locales,
+            )?
+            .map(|payload| {
+                payload
                     .get()
                     .get(1_u64.into(), &self.currency_plurals)
                     .to_owned()
@@ -171,15 +172,32 @@ impl CatalogNames {
     }
 }
 
+fn load_names<M: DataMarker>(
+    provider: &impl DataProvider<M>,
+    attributes: &str,
+    display_locales: &[DataLocale],
+) -> Result<Option<DataPayload<M>>, DataError> {
+    for display in display_locales {
+        if let Some(response) = provider
+            .load(request(attributes, display))
+            .allow_identifier_not_found()?
+        {
+            return Ok(Some(response.payload));
+        }
+    }
+    Ok(None)
+}
+
 fn calendar_names(
     catalogs: &mut BTreeMap<&str, DisplayNames>,
-    display: &DataLocale,
+    display_locales: &[DataLocale],
 ) -> Result<(), Box<dyn Error>> {
-    let months = DataProvider::<DatetimeNamesMonthGregorianV1>::load(
+    let months = load_names::<DatetimeNamesMonthGregorianV1>(
         &icu_datetime::provider::Baked,
-        request("5s", display),
+        "5s",
+        display_locales,
     )?
-    .payload;
+    .ok_or("ICU Gregorian month data unavailable")?;
     let MonthNames::Linear(months) = months.get() else {
         return Err("Gregorian months must be linear".into());
     };
@@ -199,11 +217,12 @@ fn calendar_names(
             })
             .collect::<Result<_, Box<dyn Error>>>()?,
     );
-    let weekdays = DataProvider::<DatetimeNamesWeekdayV1>::load(
+    let weekdays = load_names::<DatetimeNamesWeekdayV1>(
         &icu_datetime::provider::Baked,
-        request("5s", display),
+        "5s",
+        display_locales,
     )?
-    .payload;
+    .ok_or("ICU weekday data unavailable")?;
     catalogs.insert(
         "8601-weekday",
         (1..=7)
@@ -225,25 +244,55 @@ fn calendar_names(
     Ok(())
 }
 
-fn main() -> Result<(), Box<dyn Error>> {
-    let arguments = std::env::args().skip(1).collect::<Vec<_>>();
-    match arguments.as_slice() {
-        [argument] if argument == "--stdout" => {}
-        [argument] if argument == "--help" || argument == "-h" => {
-            println!(
-                "Extract pinned ICU4X data for tools.codegen; reads supplemental name requests as JSON on stdin.\nUsage: iso-types-icu-data --stdout"
-            );
-            return Ok(());
+fn localized_snapshot(requests: &Value) -> Result<Value, Box<dyn Error>> {
+    let canonicalizer = LocaleCanonicalizer::new_extended();
+    let fallbacker = LocaleFallbacker::new();
+    let catalogs = &requests["catalogs"];
+    let mut labels = BTreeMap::new();
+    for tag in requested(requests, "locales")? {
+        let display = tag.parse::<Locale>()?;
+        let mut canonical = display.clone();
+        canonicalizer.canonicalize(&mut canonical);
+        if canonical.to_string() != tag {
+            return Err(format!("use ICU canonical locale {canonical} instead of {tag}").into());
         }
-        _ => return Err("run python3 -m tools.codegen to extract and verify data".into()),
-    };
+        let (regions, time_zones) = location_names(requests, &display)?;
+        let mut fallback = fallbacker
+            .for_config(Default::default())
+            .fallback_for(tag.parse()?);
+        let mut display_locales = Vec::new();
+        while !fallback.get().is_unknown() {
+            display_locales.push(*fallback.get());
+            fallback.step();
+        }
+        let names = CatalogNames::new(display, display_locales)?;
+        let mut result = BTreeMap::new();
+        for standard in ["639-1", "639-2", "639-3", "3166-1", "15924", "4217"] {
+            let rows = requested(catalogs, standard)?
+                .into_iter()
+                .map(|code| Ok((code.to_owned(), names.get(standard, code, &canonicalizer)?)))
+                .collect::<Result<DisplayNames, Box<dyn Error>>>()?;
+            result.insert(standard, rows);
+        }
+        calendar_names(&mut result, &names.data_locales)?;
+        result.insert("regions", regions);
+        result.insert(
+            "time-zones",
+            time_zones
+                .into_iter()
+                .map(|(code, zone)| (code, Some(zone.name)))
+                .collect(),
+        );
+        labels.insert(tag, result);
+    }
+    Ok(serde_json::to_value(labels)?)
+}
+
+fn english_snapshot(requests: &Value) -> Result<Value, Box<dyn Error>> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../");
     let source = root.join("data/iso");
-    let requests: Value = serde_json::from_reader(std::io::stdin().lock())?;
     let english = locale!("en");
-    let french = locale!("fr-FR");
-    let (regions, time_zones) = location_names(&requests, &english)?;
-    let (french_regions, french_zones) = location_names(&requests, &french)?;
+    let (regions, time_zones) = location_names(requests, &english)?;
     let canonicalizer = LocaleCanonicalizer::new_extended();
     let fractions = DataProvider::<CurrencyFractionsV1>::load(
         &icu_experimental::provider::Baked,
@@ -252,9 +301,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     .payload;
     let mut currency_fractions = BTreeMap::new();
     let mut catalogs = BTreeMap::new();
-    let mut french_catalogs = BTreeMap::new();
-    let english_names = CatalogNames::new(english, data_locale!("en"))?;
-    let french_labels = CatalogNames::new(french, data_locale!("fr"))?;
+    let english_names = CatalogNames::new(english, vec![data_locale!("en")])?;
     for (standard, file, field) in [
         ("639-1", "639-2", "alpha_2"),
         ("639-2", "639-2", "alpha_3"),
@@ -266,7 +313,6 @@ fn main() -> Result<(), Box<dyn Error>> {
         let records: Value =
             serde_json::from_slice(&std::fs::read(source.join(format!("iso_{file}.json")))?)?;
         let mut names = BTreeMap::new();
-        let mut french_names = BTreeMap::new();
         for record in records[file].as_array().ok_or("invalid ISO source array")? {
             let Some(code) = record[field].as_str() else {
                 continue;
@@ -283,41 +329,41 @@ fn main() -> Result<(), Box<dyn Error>> {
                 }));
             }
             let name = english_names.get(standard, code, &canonicalizer)?;
-            if name.is_some()
-                && let Some(french_name) = french_labels.get(standard, code, &canonicalizer)?
-            {
-                french_names.insert(code.to_owned(), Some(french_name));
-            }
             names.insert(code.to_owned(), name);
         }
         catalogs.insert(standard, names);
-        french_catalogs.insert(standard, french_names);
     }
-    calendar_names(&mut catalogs, &data_locale!("en"))?;
-    calendar_names(&mut french_catalogs, &data_locale!("fr"))?;
-    french_catalogs.insert("regions", french_regions);
-    french_catalogs.insert(
-        "time-zones",
-        french_zones
-            .into_iter()
-            .map(|(code, name)| (code, Some(name.name)))
-            .collect(),
-    );
+    calendar_names(&mut catalogs, &english_names.data_locales)?;
     let zone_names: BTreeMap<_, _> = time_zones
         .into_iter()
         .map(|(code, zone)| (code, json!({"name": zone.name, "bcp47": zone.bcp47})))
         .collect();
-    let result = json!({
+    Ok(json!({
         "source": "https://github.com/unicode-org/icu4x",
         "display_locale": "en",
         "versions": { "icu_locale": "2.4.0", "icu_datetime": "2.4.0", "icu_experimental": "0.7.0", "icu_time": "2.4.0" },
         "catalogs": catalogs,
         "currency_fractions": currency_fractions,
         "regions": regions,
-        "fr-FR": french_catalogs,
         "time_zones": zone_names,
-    });
-    let output = serde_json::to_string_pretty(&result)? + "\n";
-    print!("{output}");
+    }))
+}
+
+fn main() -> Result<(), Box<dyn Error>> {
+    let arguments = std::env::args().skip(1).collect::<Vec<_>>();
+    let extract = match arguments.as_slice() {
+        [argument] if argument == "--stdout" => english_snapshot,
+        [argument] if argument == "--localized" => localized_snapshot,
+        [argument] if argument == "--help" || argument == "-h" => {
+            println!(
+                "Extract pinned ICU4X catalog names from JSON requests on stdin.\nUsage: iso-types-icu-data [--stdout | --localized]"
+            );
+            return Ok(());
+        }
+        _ => return Err("run python3 -m tools.codegen to extract and verify data".into()),
+    };
+    let requests = serde_json::from_reader(std::io::stdin().lock())?;
+    let output = serde_json::to_string_pretty(&extract(&requests)?)?;
+    println!("{output}");
     Ok(())
 }

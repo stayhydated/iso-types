@@ -112,6 +112,190 @@
       "authority": "Official Journal of the European Union",
       "release": "Council Decision 2013/524/EU, Annex 2, UN/ECE Rec 21 rev. 8.1",
       "terms": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en"
+    },
+    "catalog-subdivisions.zip": {
+      "url": "https://unicode.org/Public/cldr/48.2/core.zip",
+      "release": "48.2",
+      "license": "Unicode-3.0",
+      "sha256": "faab22260f39a6db68810490593ab4ef61d3ddf66793a73444c4703965e6ed79",
+      "source_archive_sha256": "d2844f9dbf6124d11a7b047f5381a467902d82a673be3d658f4c0791ffa0b83b",
+      "selection": "Complete common/subdivisions XML files in configured catalog locale chains."
+    },
+    "catalog-gettext.zip": {
+      "url": "https://salsa.debian.org/iso-codes-team/iso-codes",
+      "revision": "90b9fe56ec2f3a05675d525d3587ab6c18f30376",
+      "license": "LGPL-2.1-or-later",
+      "sha256": "49a862e1dcc28f4b64e8af8f8b3e074b11a3b54d37aebfff59a933ce0c039595",
+      "source_sha256": {
+        "iso_3166-2/ca.po": "d8eb34c19cd8d9b509f84754000e5b5fbeed6c419c749a4bab5cde5bcfb52704",
+        "iso_3166-2/cs.po": "daff63dc78cb60c6bf359c11286ba5337f7659f65da08c0fc4400e4423779eef",
+        "iso_3166-2/da.po": "e056bf14a358e2389f475ed6660a3f8084cafce3573c5a10e057088c520edca5",
+        "iso_3166-2/de.po": "8483b0242d080b966ae30a2acb4a983428527ca10891518bb17ff6f16152a5e7",
+        "iso_3166-2/el.po": "c15bf0a185a09492b31566e1e82483b5fa9f64fe6164d79b55b79489bf68583b",
+        "iso_3166-2/en.po": "12688a18bd134c3fddff90f255d93255d8bd0043b2416df6ab8f9b43cd216a8d",
+        "iso_3166-2/es.po": "0161bc7140a9b0d47f2a32ce236b26ddff9e97923c473373343649ad0182f063",
+        "iso_3166-2/fi.po": "058429519ba441994c76de48c7395fcd62942ca667c2aff0dd23389e8ab3fd81",
+        "iso_3166-2/fr.po": "6b73f111c47cfa7d4e3b0f8f355179bf8339f4938949b6f22faa44cc929be599",
+        "iso_3166-2/he.po": "7522dcd6c7a652f7de786a1a4010a3a6a1f1476b98a565a1f85db0946f1be81f",
+        "iso_3166-2/hu.po": "eb74d117a29b427ea16c3d3798ecf00757bb5484de8aba700f223824d78a5255",
+        "iso_3166-2/it.po": "0c40fba5b6eae51b79dcf3d3411bf1f75c9e0335a74b370f84222fdeca00f62a",
+        "iso_3166-2/ja.po": "5521f5451681369626c13c62eeab860a2df78fc84104528163b7c0ccbf78086a",
+        "iso_3166-2/ko.po": "9d2215e6e6a0d0657b75882e9d25141860be541ccafe8c9bfe9cd08f5348b0eb",
+        "iso_3166-2/nb_NO.po": "c0d144115265b5984707c236ea1756435da45971573d9edaddb13014028882db",
+        "iso_3166-2/nl.po": "ddd53acf70d9eaf3911cd50ed5b3c909697016c4e03cca05625a02a0b882e302",
+        "iso_3166-2/pl.po": "2c6b67712bb38022375f165266d7e62752f0a6590eaa5f0c027347d02d979761",
+        "iso_3166-2/pt.po": "c3c8160a9faf5986b083c89f609e5704e5b256937d8fe35e4572a9904b5f54d6",
+        "iso_3166-2/pt_BR.po": "5f919a0480f567cb541b64f770bf5cc71eae4166d09b244776a36631ef559a49",
+        "iso_3166-2/ro.po": "692751232e9cbe1051742027b042177bda8b141a1930c1b60771fdb5255cbc1b",
+        "iso_3166-2/ru.po": "a6fe76ed8a72e4aebf5c4b9d33c210240ff35c58338643a6ba0ee9c7ac13b05f",
+        "iso_3166-2/sr.po": "6ebc4387399ba25ed496673ae53d7ce252eb42a75a4eb2c155009cbd346d9597",
+        "iso_3166-2/sv.po": "f8e958afe1a536be4bfff0ad049cf7eb1567c5d54c9980b05caca3bfdbaad22b",
+        "iso_3166-2/tr.po": "179ad0973e00b8a538ba34ecec9e3829413629a3e332ff8533887326ef134eb8",
+        "iso_3166-2/uk.po": "df909517df0864283c3894986193944d07d3716c13ee5f8d1306e9892e03b928",
+        "iso_3166-2/vi.po": "7bbecd2c0b58c0114527299a14249a8cefd53056da176c1058a10722be180c4a",
+        "iso_3166-2/zh_CN.po": "704e0bf33beefc53313ecbfc482b499c84275d8ccf7c346cad8c24c30bce9a9c",
+        "iso_3166-2/zh_TW.po": "887a279b8ee3a261bdae2872ebba1384f237ea0a9f5adac291b8d2babd31ae82",
+        "iso_639-5/cs.po": "7148b8e5b47b3504a01be3c0c6c991cd8452dd93d7683656e444f127c2df9fb7",
+        "iso_639-5/da.po": "39fda0a6929f74ca10615331e93f795a684c992819e38c3f97c8366b17b15d3f",
+        "iso_639-5/de.po": "2a6086dbcca65329c6ca6f418e9b287a81a969f7a8c2c5f3f31fed3c20b76bf4",
+        "iso_639-5/el.po": "cef7c28358f49b33e2383c8b181a6899feffcd519fe3c9f750cddc2e6138806e",
+        "iso_639-5/es.po": "2b5c8d14787c9474b6a3894b7e96a421b622338b59e9f9dea883d5c0d9f8ac5d",
+        "iso_639-5/fr.po": "9f0f3e108c260378accdc622928ed674595cc6f0460af3f74887540774388694",
+        "iso_639-5/hu.po": "5165a509bfb6507ef0eae1bbed42a687a1276c6ff654c6478b4faa43ac0ea108",
+        "iso_639-5/it.po": "5ed46c9515057214976799f4daa912177a3125e349fe22cb424ec41f77f80984",
+        "iso_639-5/nb_NO.po": "fcbbfa20e7e6775a533d21d0aa54681d3202046331a01648e1d23695c23d41c8",
+        "iso_639-5/nl.po": "eecd216580c8d8c75421d28ad2f3e35e98c413da78135a897a3bcd655d9a4a97",
+        "iso_639-5/pl.po": "f2d9d424390ceb8f464e85a46ec9de6306ead836215decabbb2276d0d06546cf",
+        "iso_639-5/pt_BR.po": "488352bfbc039b15e18d1f2b1a0669f4fc3846844ab5597aea92594113f1cdef",
+        "iso_639-5/ro.po": "3498f5727c40e2d1368c04f7cb6a46890eec67e98474aa5202b8405c53d2b5f3",
+        "iso_639-5/ru.po": "0eac80ba7f1246b22c54824cf6af82c4b29bf2ba5aa670b14bdb41638edb0c37",
+        "iso_639-5/sr.po": "a4d8e3b43879d8895e6100159923243941adabbcef393c6315848048454ac34b",
+        "iso_639-5/sv.po": "c725cb68f18c35e3b7df8a66a0298c1bbd61dc4f9464efa0281e1fa8da278639",
+        "iso_639-5/tr.po": "74d5cfc743209474cb63b37b28f750e90d2b8d4be5bf7d14dfe4eab917e506a8",
+        "iso_639-5/uk.po": "03a0a63e38af956a703f5ec967180ae9b8f879eb0a0ffcb9dc03bc7ac95392bf",
+        "iso_639-5/zh_CN.po": "ee3c956037e82bfce0cdfd66d80c653f9640058d1decd47c436743d05a078758",
+        "iso_639-5/zh_TW.po": "6808dd3e57fb76ad71fbbf71b48b40cc622f28d578a9ef732f2e8c36aaf4e2d0"
+      },
+      "selection": "GNU msgfmt catalogs for ISO 3166-2 and 639-5 in the configured locale chains."
+    },
+    "iso_639-5.json": {
+      "url": "https://salsa.debian.org/iso-codes-team/iso-codes/-/raw/90b9fe56ec2f3a05675d525d3587ab6c18f30376/data/iso_639-5.json",
+      "revision": "90b9fe56ec2f3a05675d525d3587ab6c18f30376",
+      "license": "LGPL-2.1-or-later",
+      "sha256": "12cc06ff3ed95eb809174a686cb2ae73315f3cb16582cf6fe4267ce7a2ad6198"
+    },
+    "catalog-packaging.zip": {
+      "url": "https://eur-lex.europa.eu/eli/dec/2013/524/oj",
+      "retrieved": "2026-11-28",
+      "sha256": "06393df05010e62770b55c6e16518ea9d29f8a4a88ba049afaeab38f68f9dc27",
+      "terms": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en",
+      "selection": "Complete Official Journal XHTML language editions matching supported locales.",
+      "members": {
+        "oj-2013-524-cs.xhtml": {
+          "url": "https://publications.europa.eu/resource/cellar/77b7e515-3c99-11e3-a247-01aa75ed71a1.0002.03/DOC_1",
+          "sha256": "b7ad9148f200ec8d27b505b6dbf83490958bedfbe9ca4089d8a725a98894b17e",
+          "retrieved": "2026-11-28",
+          "authority": "Official Journal of the European Union",
+          "release": "Council Decision 2013/524/EU, Annex 2, UN/ECE Rec 21 rev. 8.1",
+          "terms": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en"
+        },
+        "oj-2013-524-da.xhtml": {
+          "url": "https://publications.europa.eu/resource/cellar/77b7e515-3c99-11e3-a247-01aa75ed71a1.0003.03/DOC_1",
+          "sha256": "c082ad71114ef6fd62c97117d3d0f965e0aa4ba85819cfc03910cb1f6912f3d2",
+          "retrieved": "2026-11-28",
+          "authority": "Official Journal of the European Union",
+          "release": "Council Decision 2013/524/EU, Annex 2, UN/ECE Rec 21 rev. 8.1",
+          "terms": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en"
+        },
+        "oj-2013-524-de.xhtml": {
+          "url": "https://publications.europa.eu/resource/cellar/77b7e515-3c99-11e3-a247-01aa75ed71a1.0004.03/DOC_1",
+          "sha256": "d702bef46b2f75e17ee9994a3dccfbaa5845c5d10e7a92a3dc603b5ffe20f34e",
+          "retrieved": "2026-11-28",
+          "authority": "Official Journal of the European Union",
+          "release": "Council Decision 2013/524/EU, Annex 2, UN/ECE Rec 21 rev. 8.1",
+          "terms": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en"
+        },
+        "oj-2013-524-el.xhtml": {
+          "url": "https://publications.europa.eu/resource/cellar/77b7e515-3c99-11e3-a247-01aa75ed71a1.0005.03/DOC_1",
+          "sha256": "044bf71dff116e6176c251403e01f2ba782c97e928f872870dc4eb61c2bc22ce",
+          "retrieved": "2026-11-28",
+          "authority": "Official Journal of the European Union",
+          "release": "Council Decision 2013/524/EU, Annex 2, UN/ECE Rec 21 rev. 8.1",
+          "terms": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en"
+        },
+        "oj-2013-524-es.xhtml": {
+          "url": "https://publications.europa.eu/resource/cellar/77b7e515-3c99-11e3-a247-01aa75ed71a1.0007.03/DOC_1",
+          "sha256": "bc0c248e5ca7fee690fa92f3b4a3206a34d60c6bbdf755132770bb2357fb4c02",
+          "retrieved": "2026-11-28",
+          "authority": "Official Journal of the European Union",
+          "release": "Council Decision 2013/524/EU, Annex 2, UN/ECE Rec 21 rev. 8.1",
+          "terms": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en"
+        },
+        "oj-2013-524-fi.xhtml": {
+          "url": "https://publications.europa.eu/resource/cellar/77b7e515-3c99-11e3-a247-01aa75ed71a1.0009.03/DOC_1",
+          "sha256": "aa03797b47c79ee750e4c3d30eb7169048cf7835279a66b54faf8c907a242985",
+          "retrieved": "2026-11-28",
+          "authority": "Official Journal of the European Union",
+          "release": "Council Decision 2013/524/EU, Annex 2, UN/ECE Rec 21 rev. 8.1",
+          "terms": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en"
+        },
+        "oj-2013-524-hu.xhtml": {
+          "url": "https://publications.europa.eu/resource/cellar/77b7e515-3c99-11e3-a247-01aa75ed71a1.0011.03/DOC_1",
+          "sha256": "ddd31364f87d73ee3d203733889350b7c3a727f52a66c216cda9327f27417d27",
+          "retrieved": "2026-11-28",
+          "authority": "Official Journal of the European Union",
+          "release": "Council Decision 2013/524/EU, Annex 2, UN/ECE Rec 21 rev. 8.1",
+          "terms": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en"
+        },
+        "oj-2013-524-it.xhtml": {
+          "url": "https://publications.europa.eu/resource/cellar/77b7e515-3c99-11e3-a247-01aa75ed71a1.0012.03/DOC_1",
+          "sha256": "83c342ed0b96a9026dae70ea6229ac7be33d727f8be51163a2796dade9771499",
+          "retrieved": "2026-11-28",
+          "authority": "Official Journal of the European Union",
+          "release": "Council Decision 2013/524/EU, Annex 2, UN/ECE Rec 21 rev. 8.1",
+          "terms": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en"
+        },
+        "oj-2013-524-nl.xhtml": {
+          "url": "https://publications.europa.eu/resource/cellar/77b7e515-3c99-11e3-a247-01aa75ed71a1.0016.03/DOC_1",
+          "sha256": "8d8936cc7360ce279ec0b3cf32d1379e4f0a5d27bb2c6f008b81353bdd56ec4f",
+          "retrieved": "2026-11-28",
+          "authority": "Official Journal of the European Union",
+          "release": "Council Decision 2013/524/EU, Annex 2, UN/ECE Rec 21 rev. 8.1",
+          "terms": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en"
+        },
+        "oj-2013-524-pl.xhtml": {
+          "url": "https://publications.europa.eu/resource/cellar/77b7e515-3c99-11e3-a247-01aa75ed71a1.0017.03/DOC_1",
+          "sha256": "83b4cdf18e0458e600893f3b67ad9d91fffae8d72eb504651b813e0cfb2894f8",
+          "retrieved": "2026-11-28",
+          "authority": "Official Journal of the European Union",
+          "release": "Council Decision 2013/524/EU, Annex 2, UN/ECE Rec 21 rev. 8.1",
+          "terms": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en"
+        },
+        "oj-2013-524-pt.xhtml": {
+          "url": "https://publications.europa.eu/resource/cellar/77b7e515-3c99-11e3-a247-01aa75ed71a1.0018.03/DOC_1",
+          "sha256": "02e7a508415675fa03ebcb69917f57b7955cfe26056167c770c978a65d4e5dd3",
+          "retrieved": "2026-11-28",
+          "authority": "Official Journal of the European Union",
+          "release": "Council Decision 2013/524/EU, Annex 2, UN/ECE Rec 21 rev. 8.1",
+          "terms": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en"
+        },
+        "oj-2013-524-ro.xhtml": {
+          "url": "https://publications.europa.eu/resource/cellar/77b7e515-3c99-11e3-a247-01aa75ed71a1.0019.03/DOC_1",
+          "sha256": "3f25033a7954872d4e51b6d4aa3231c9b426a8866fd4ad692748848b56ba492d",
+          "retrieved": "2026-11-28",
+          "authority": "Official Journal of the European Union",
+          "release": "Council Decision 2013/524/EU, Annex 2, UN/ECE Rec 21 rev. 8.1",
+          "terms": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en"
+        },
+        "oj-2013-524-sv.xhtml": {
+          "url": "https://publications.europa.eu/resource/cellar/77b7e515-3c99-11e3-a247-01aa75ed71a1.0022.03/DOC_1",
+          "sha256": "cb8dcbd69674c0cc824820bc23649c0938687ee6ca93a4df04644b5a835869a4",
+          "retrieved": "2026-11-28",
+          "authority": "Official Journal of the European Union",
+          "release": "Council Decision 2013/524/EU, Annex 2, UN/ECE Rec 21 rev. 8.1",
+          "terms": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en"
+        }
+      }
     }
   }
 }

@@ -7,9 +7,9 @@ use es_fluent_manager_core::{
 use fluent_bundle::{FluentResource, concurrent::FluentBundle};
 use std::sync::OnceLock;
 
-mod french;
+mod labels;
 mod resources;
-use french::FRENCH_RESOURCES;
+use labels::{LABELS, locale_index};
 use resources::{ENGLISH_RESOURCES, catalog_english_name};
 
 static DATA: ModuleData = ModuleData {
@@ -36,11 +36,11 @@ impl I18nModule for IsoModule {
         &self,
         locale: &LanguageIdentifier,
     ) -> Result<Box<dyn Localizer>, LocalizationError> {
+        let tag = locale.to_string();
         Ok(Box::new(CatalogLocalizer {
-            french: locale.language.as_str() == "fr"
-                && locale.region.is_none_or(|region| region.as_str() == "FR"),
+            locale_index: locale_index(&tag),
             #[cfg(feature = "locales")]
-            display_locale: locale.to_string().parse().ok(),
+            display_locale: tag.parse().ok(),
         }))
     }
     fn contributes_to_language_selection(&self) -> bool {
@@ -48,7 +48,7 @@ impl I18nModule for IsoModule {
     }
 }
 struct CatalogLocalizer {
-    french: bool,
+    locale_index: Option<u8>,
     #[cfg(feature = "locales")]
     display_locale: Option<icu_locale::Locale>,
 }
@@ -73,6 +73,26 @@ fn message(bundle: &FluentBundle<FluentResource>, id: &str) -> Option<String> {
     errors.is_empty().then(|| text.into_owned())
 }
 
+struct CatalogLabels {
+    rows: &'static str,
+    offsets: &'static [u32],
+}
+
+impl CatalogLabels {
+    fn find(&self, id: &str, locale: u8) -> Option<&'static str> {
+        let index = self
+            .offsets
+            .binary_search_by(|&offset| {
+                let row = &self.rows[offset as usize..];
+                row.split('\t').next().unwrap_or_default().cmp(id)
+            })
+            .ok()?;
+        let row = self.rows[self.offsets[index] as usize..].lines().next()?;
+        let label = row.split('\t').nth(usize::from(locale) + 1)?;
+        (!label.is_empty()).then_some(label)
+    }
+}
+
 impl Localizer for CatalogLocalizer {
     fn localize<'a>(
         &self,
@@ -93,14 +113,10 @@ impl Localizer for CatalogLocalizer {
             }
             return crate::locale_english_name(&locale).ok();
         }
-        if self.french {
-            static FRENCH: OnceLock<FluentBundle<FluentResource>> = OnceLock::new();
-            if let Some(name) = message(
-                FRENCH.get_or_init(|| bundle(langid!("fr-FR"), FRENCH_RESOURCES)),
-                id,
-            ) {
-                return Some(name);
-            }
+        if let Some(locale) = self.locale_index
+            && let Some(label) = LABELS.iter().find_map(|catalog| catalog.find(id, locale))
+        {
+            return Some(label.to_owned());
         }
         if let Some(label) = catalog_english_name(id) {
             return Some(label.to_owned());

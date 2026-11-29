@@ -37,7 +37,7 @@ pub trait IsoCode:
 pub enum LabelSource {
     /// Names extracted from pinned ICU4X compiled providers.
     Icu4x,
-    /// Names owned by the package's English Fluent resource.
+    /// Names packaged in generated English Fluent resources.
     Fluent,
     /// English display names from the pinned CLDR locale data.
     Cldr,

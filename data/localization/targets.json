@@ -1,0 +1,48 @@
+{
+  "af-ZA": {},
+  "ar-SA": {},
+  "ca-ES": {},
+  "cs-CZ": {},
+  "da-DK": {},
+  "de-DE": {},
+  "el-GR": {},
+  "en-US": {},
+  "es-ES": {},
+  "fi-FI": {},
+  "fr-FR": {
+    "aliases": ["fr-Latn", "fr-Latn-FR"]
+  },
+  "he-IL": {},
+  "hu-HU": {},
+  "it-IT": {},
+  "ja-JP": {},
+  "ko-KR": {},
+  "nl-NL": {},
+  "no-NO": {
+    "aliases": ["nb", "nb-NO"],
+    "cldr": "nb_NO"
+  },
+  "pl-PL": {},
+  "pt-BR": {
+    "aliases": ["pt"]
+  },
+  "pt-PT": {},
+  "ro-RO": {},
+  "ru-RU": {},
+  "sr-RS": {
+    "aliases": ["sr-Cyrl", "sr-Cyrl-RS", "sr-SP"],
+    "cldr": "sr_Cyrl_RS"
+  },
+  "sv-SE": {},
+  "tr-TR": {},
+  "uk-UA": {},
+  "vi-VN": {},
+  "zh-CN": {
+    "aliases": ["zh", "zh-Hans", "zh-Hans-CN"],
+    "cldr": "zh_Hans_CN"
+  },
+  "zh-TW": {
+    "aliases": ["zh-Hant", "zh-Hant-TW"],
+    "cldr": "zh_Hant_TW"
+  }
+}
