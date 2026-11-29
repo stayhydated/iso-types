@@ -50,6 +50,17 @@ def property_rows(path: Path):
             yield [field.strip() for field in line.split(";")]
 
 
+def locale_parents(data: Path) -> dict[str, str]:
+    supplemental = ET.parse(data / "current/supplementalData.xml")
+    return {
+        child: row.get("parent")
+        for group in supplemental.findall(".//parentLocales")
+        if not group.get("component")
+        for row in group.findall("parentLocale")
+        for child in row.get("locales").split()
+    }
+
+
 class CurrentData:
     """Resolve source validity and accepted current ISO representations."""
 

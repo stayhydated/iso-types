@@ -24,7 +24,7 @@ Python 3.10 or newer and the pinned Rust toolchain.
 | IBAN and MIC | Registered IBAN generation in `tools/codegen/iban.py`; validation in `src/iban.rs`; application-supplied MIC CSV import in `src/markets.rs`. |
 | UN/LOCODE directory | `tools/codegen/locations.py`; separately packaged `crates/iso-types-locations`. |
 | Locale parsing and English names | `crates/iso-types/src/locale.rs`. |
-| Catalog and locale labels | `crates/iso-types/src/i18n.rs`; English and French resources under `i18n/`. |
+| Catalog and locale labels | `crates/iso-types/src/i18n.rs`; catalog targets in `data/localization/targets.json`. |
 | Macro input conventions | `crates/iso-types-macros/src/enum_input.rs`. |
 | Catalog subset expansion | `crates/iso-types-macros/src/catalog/`: cached data, validated model, and token emission. |
 | Configured locale expansion | `crates/iso-types-macros/src/locale/`: validated model and token emission. |
@@ -38,7 +38,7 @@ Paths in a crate's row are relative to that crate where the prefix is omitted.
 Generated `src/locale/scope.rs` files carry the same selection policy into both
 public packages. The macro crate's `src/catalog/data.json` is a generated selection
 index; labels and metadata remain owned by the facade's catalog tables.
-`src/i18n/resources.rs` and `src/i18n/french.rs` register generated resources.
+`src/i18n/resources.rs` and `src/i18n/labels.rs` index generated label resources.
 
 Catalog filters are validated against the generated selection index: `country`
 for subdivisions, and `category` for units and unit preferences. Filters intersect
@@ -59,18 +59,21 @@ Pinned ISO snapshots and their checksums live in `data/iso`. CLDR/SIX selection
 metadata, checksums, retrieval dates, and the snapshot's `as_of` date live in
 `data/current`. `data/icu/english.json` records names extracted from the locked
 ICU4X providers, including currency formatting precision and cash rounding.
-`data/icu/fr-FR.json` records the French names from the same providers.
+`data/localization/coverage.json` records per-catalog source and fallback counts
+for the supported display locales.
+The targets match Koruma's locale inventory. Use `sr-RS` for its Cyrillic
+Serbian target. The catalog runtime also accepts Koruma's `sr-SP` tag.
 Complete upstream inputs stay at repository scope; published
 crates contain their generated tables and selection index.
 
 ICU4X owns English names for languages, countries, scripts, currencies, months,
 and weekdays. Exclude codes whose ICU English name is absent; do not substitute
-ISO labels or codes. Current subdivisions and sex-code labels are owned by the
-single-line literal English FTL resources. Duplicate FTL keys and dynamic values
-are errors. `Display` uses the English label. The es-fluent runtime utility
-uses French resources for `fr-FR` and `fr` and falls back to English.
-`tools/codegen/localization.py` selects French labels from ICU4X, pinned CLDR,
-registry tables, and `data/localization/fr-FR.json`.
+ISO labels or codes. Current subdivision and sex-code names come from pinned
+ISO data and are generated as English FTL. `Display` uses the English label.
+`tools/codegen/localization.py` generates sparse localized labels from ICU4X,
+pinned CLDR and iso-codes catalogs, and registry tables. It also reads the
+package's existing French translations. The es-fluent runtime uses the
+selected locale's labels and falls back to canonical English for missing names.
 The runtime formats built-in `#[iso_locale]` labels using ICU4X in the manager's
 selected language, with English fallback. `#[iso_locale(custom)]` registers
 application-owned Fluent keys.
@@ -120,9 +123,11 @@ combined code/data SPDX expression. `NOTICE` maps those licenses to their source
 Keep registry license statements and general website terms distinct in provenance.
 
 Use `python3 -m tools.codegen --import-data /path/to/iso-codes` to snapshot a new
-ISO checkout and regenerate. Refresh CLDR/SIX metadata and its provenance when
-updating the dated selection policy. Review selected-code changes with the
-catalog counts and scope tests.
+ISO checkout, compile its translations with GNU `msgfmt`, and regenerate.
+Refresh CLDR/SIX metadata and its provenance when updating the dated selection
+policy. To refresh the CLDR subdivision archive, pass the pinned `core.zip` to
+`python3 -m tools.import_catalog_localization --cldr /path/to/core.zip`.
+Review source and fallback counts in the generated coverage report.
 
 Use the narrowest relevant validation while editing:
 

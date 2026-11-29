@@ -21,7 +21,7 @@ The ICU integration pins ICU4X 2.4; its locale-name APIs are upstream unstable.
 | `macros` | Yes | Re-export `iso_enum`. |
 | `icu` | Yes | ICU locale/calendar re-exports and typed ISO conversions. |
 | `locales` | No | ICU locale parsing and naming; re-export `iso_locale` and Fluent-facing `LanguageIdentifier`/`langid`. |
-| `fluent` | No | `FluentMessage` and bundled catalog labels for French (`fr-FR` and `fr`) with English fallback. |
+| `fluent` | No | `FluentMessage` and catalog-backed labels for 30 locales with English fallback. |
 | `full` | No | Enable all catalogs and regional relationships, including Jiff zone rules and local MIC imports; integration adapters remain separate. |
 | `639-1` | Yes | `Iso6391`: current languages with two-letter identifiers. |
 | `639-2` | No | `Iso6392`: current languages with three-letter identifiers. |
@@ -71,8 +71,9 @@ catalog’s English label.
 
 Use your es-fluent manager’s `localize_message(&value)` for catalog enums,
 metadata, and `#[iso_enum]` subsets. When the application selects `fr-FR`,
-`Iso3166_1::Us` displays as `États-Unis`. Labels fall back to English where
-French is unavailable, including some subdivisions and specialized trade units.
+`Iso3166_1::Us` displays as `États-Unis`. The generated labels use pinned ICU4X,
+CLDR, iso-codes, and registry data. Labels fall back to English where localized
+names are unavailable. See the [catalog locale coverage](https://github.com/stayhydated/iso-types/blob/master/data/localization/coverage.json).
 Calling prefixes and ISO 216 paper sizes display their codes.
 
 ## Example

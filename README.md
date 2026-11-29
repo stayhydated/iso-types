@@ -4,7 +4,7 @@
 [![Book][book-image]][book]
 
 Typed ISO, geographic, and measurement catalogs for Rust applications, with authoritative
-English names and optional French labels through es-fluent. Choose maintained catalogs or
+English names and catalog-backed labels for 30 locales through es-fluent. Choose maintained catalogs or
 declare an application-specific subset with `#[iso_enum]`. Use `#[iso_locale]`
 to generate a language picker from
 an es-fluent package's configured locales.
@@ -25,6 +25,8 @@ and removals in a consumer that has no other es-fluent macros. CI also runs
 
 ICU4X supplies built-in `#[iso_locale]` labels in the manager’s selected language,
 with English fallback. Use `#[iso_locale(custom)]` for application-owned FTL labels.
+The `fluent` feature supplies generated ISO catalog labels with English fallback.
+See the [catalog locale coverage](data/localization/coverage.json).
 
 ## Data and labels
 
@@ -34,8 +36,8 @@ area, with reactive English and French labels through es-fluent-manager-dioxus.
 ICU4X owns language, country, script, currency, month, weekday, and composite
 locale names. ICU-owned catalogs include assigned codes with an ICU4X English
 name. Every included variant has English `Display`; codes without ICU names are
-excluded. Current subdivisions and sex codes use authoritative English Fluent
-catalogs.
+excluded. Current subdivisions and sex codes use English names from the pinned
+ISO data.
 
 The data scope is current and common: living languages with CLDR modern locale
 coverage, recommended modern scripts, current countries and subdivisions, and

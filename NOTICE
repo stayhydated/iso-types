@@ -56,13 +56,16 @@ https://salsa.debian.org/iso-codes-team/iso-codes
 Copyright 2016 Dr. Tobias Quathamer <toddy@debian.org>
 SPDX-License-Identifier: LGPL-2.1-or-later
 
-The source revision and SHA-256 checksums are recorded in data/iso/provenance.json.
-The original source data, editable FTL, and generator are provided in this
-repository. The LGPL license text accompanies the public Cargo packages.
+ISO 3166-2 and ISO 639-5 translations also derive from pinned iso-codes gettext
+catalogs. The source revision and SHA-256 checksums are recorded in
+data/iso/provenance.json and data/registries/provenance.json. The source data,
+compiled catalogs and generator are provided in this repository. The LGPL
+license text accompanies the public Cargo packages.
 
 ICU-owned names and currency formatting metadata derive from ICU4X compiled data.
-Provider versions and display locales are recorded in data/icu/english.json and
-data/icu/fr-FR.json. Cargo.lock pins provider data packages and checksums.
+Provider versions are recorded in data/icu/english.json. Catalog display locales
+and coverage are recorded in data/localization. Cargo.lock pins provider data
+packages and checksums.
 https://github.com/unicode-org/icu4x
 Copyright Unicode, Inc.
 SPDX-License-Identifier: Unicode-3.0
@@ -79,8 +82,8 @@ and checksums are provided under data/current; generated Cargo packages contain
 the selected catalog. ICU4X compiled conversion data supplies conversion factors,
 temperature offsets, and reciprocal rules when unit-conversion is enabled.
 
-French subdivision, measurement unit, and numbering system names derive from
-the pinned CLDR French locale data under Unicode-3.0.
+Localized subdivision, measurement unit, and numbering system names derive from
+the pinned CLDR locale archives in data/registries under Unicode-3.0.
 
 Regional preferences, language/script relationships, and ranked/mixed-unit
 preferences derive from pinned CLDR supplemental data under Unicode-3.0.
@@ -138,11 +141,11 @@ selected Rec 20 codes to physically equivalent CLDR identifiers. These derived
 selections and crosswalks are changes to the sources, not publisher endorsements.
 The Creative Commons Attribution 4.0 text accompanies the public Cargo packages.
 
-French packaging labels use Annex 2 of Council Decision 2013/524/EU, published
+Localized packaging labels use Annex 2 of Council Decision 2013/524/EU, published
 in the Official Journal of the European Union (OJ L 282, 24 October 2013).
 https://eur-lex.europa.eu/eli/dec/2013/524/oj
-The generator matches entries with unchanged English names to the pinned UNECE
-revision and supplies project-authored French labels for the remaining codes.
+The generator matches entries with equivalent English names to the pinned UNECE
+revision. Package translations supply additional French labels.
 The source documents, their terms, and checksums appear in the registry provenance.
 
 Registered national IBAN format information derives from the Swift IBAN Registry,

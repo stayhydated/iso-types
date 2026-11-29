@@ -1,139 +1,94 @@
-use std::collections::HashMap;
-
 use codes::{IsoCode, VariantArray as _};
 use es_fluent::{FluentLocalizerExt as _, FluentMessage};
+use es_fluent_manager_core::I18nModuleRegistration;
 use es_fluent_manager_embedded::EmbeddedI18n;
 
 use super::{AllLanguages, CustomLabels, DeliveryAreas, Distances, Languages, Payments, Zones};
 
-fn catalog_fixture(resource: &str) -> HashMap<&str, &str> {
-    resource
-        .lines()
-        .filter(|line| !line.is_empty() && !line.starts_with('#'))
-        .map(|line| {
-            line.split_once(" = ")
-                .expect("generated literal Fluent label")
-        })
-        .collect()
-}
-
-macro_rules! french_resource {
-    ($standard:literal) => {
-        include_str!(concat!(
-            "../../../crates/iso-types/i18n/fr-FR/iso-types/",
-            $standard,
-            ".ftl"
-        ))
-    };
-}
-
 fn verify_catalog<T: IsoCode + FluentMessage>(
-    i18n: &EmbeddedI18n,
-    resource: &str,
-    french: bool,
-    message_id: impl Fn(T) -> &'static str,
-) -> usize {
-    let translations = catalog_fixture(resource);
-    let mut matched = 0;
+    locale: &str,
+    localize: &impl Fn(&dyn FluentMessage) -> Option<String>,
+) -> (usize, usize) {
+    let mut translated = 0;
     for &value in T::VARIANTS {
-        let id = message_id(value);
-        let english = value.english_name();
-        let translated = translations.get(id).copied();
-        matched += usize::from(translated.is_some());
-        let expected = if french {
-            translated.unwrap_or(english)
-        } else {
-            english
-        };
-        assert_eq!(
-            i18n.try_localize_message(&value).as_deref(),
-            Some(expected),
-            "{} {}",
-            T::STANDARD,
-            value.code(),
-        );
+        let label = localize(&value).unwrap_or_default();
         assert!(
-            value
-                .code()
-                .parse::<T>()
-                .is_ok_and(|parsed| parsed == value)
+            !label.is_empty(),
+            "{locale}: {} {}",
+            T::STANDARD,
+            value.code()
+        );
+        let english = value.english_name();
+        if locale.starts_with("en") || matches!(T::STANDARD, "216" | "calling-codes") {
+            assert_eq!(label, english, "{locale}: {} {}", T::STANDARD, value.code());
+        }
+        translated += usize::from(label != english);
+        assert_eq!(
+            value.code().parse::<T>().ok().map(IsoCode::code),
+            Some(value.code())
         );
     }
-    assert_eq!(
-        matched,
-        translations.len(),
-        "{} resource coverage",
-        T::STANDARD
-    );
-    T::VARIANTS.len()
+    (T::VARIANTS.len(), translated)
 }
 
-fn verify_catalogs(i18n: &EmbeddedI18n, french: bool) -> usize {
+fn verify_catalogs(locale: &str, localize: impl Fn(&dyn FluentMessage) -> Option<String>) {
     let mut checked = 0;
+    let mut translated = 0;
     macro_rules! check {
-        ($type:ident, $standard:literal) => {
-            checked += verify_catalog(
-                i18n,
-                french_resource!($standard),
-                french,
-                codes::$type::message_id,
-            );
-        };
         ($type:ident) => {
-            checked += verify_catalog(i18n, "", french, codes::$type::message_id);
+            let (count, changed) = verify_catalog::<codes::$type>(locale, &localize);
+            checked += count;
+            translated += changed;
         };
     }
-    check!(Iso6391, "639-1");
-    check!(Iso6392, "639-2");
-    check!(Iso6393, "639-3");
-    check!(Iso6395, "639-5");
-    check!(Iso3166_1, "3166-1");
-    check!(Iso3166_2, "3166-2");
-    check!(Iso4217, "4217");
-    check!(Iso15924, "15924");
-    check!(Iso5218, "5218");
-    check!(Iso8601Weekday, "8601-weekday");
-    check!(Iso8601Month, "8601-month");
-    check!(MeasurementUnit, "units");
-    check!(GeographicRegion, "regions");
-    check!(TimeZoneId, "time-zones");
-    check!(UnitUsage, "unit-preferences");
-    check!(AddressField, "address-fields");
-    check!(AddressFieldLabel, "address-labels");
-    check!(NumberingSystem, "numbering-systems");
-    check!(TradeUnit, "trade-units");
-    check!(PackagingType, "packaging");
+    check!(Iso6391);
+    check!(Iso6392);
+    check!(Iso6393);
+    check!(Iso6395);
+    check!(Iso3166_1);
+    check!(Iso3166_2);
+    check!(Iso4217);
+    check!(Iso15924);
+    check!(Iso5218);
+    check!(Iso8601Weekday);
+    check!(Iso8601Month);
+    check!(MeasurementUnit);
+    check!(GeographicRegion);
+    check!(TimeZoneId);
+    check!(UnitUsage);
+    check!(AddressField);
+    check!(AddressFieldLabel);
+    check!(NumberingSystem);
+    check!(TradeUnit);
+    check!(PackagingType);
     check!(Iso216);
     check!(CallingCode);
-    checked
+    assert_eq!(checked, 9_420);
+    if !locale.starts_with("en") {
+        assert!(
+            translated > 0,
+            "{locale} must have localized catalog labels"
+        );
+    }
 }
 
 fn verify_metadata(i18n: &EmbeddedI18n, french: bool) {
     macro_rules! check {
-        ($type:ident, $category:literal) => {
-            let translations = catalog_fixture(french_resource!($category));
-            for &value in codes::$type::VARIANTS {
-                let id = format!("iso-meta-{}-{value:?}", $category);
-                let english = value.into_str();
-                let expected = if french {
-                    translations.get(id.as_str()).copied().unwrap_or(english)
-                } else {
-                    english
-                };
-                assert_eq!(
-                    i18n.try_localize_message(&value).as_deref(),
-                    Some(expected),
-                    "{id}"
+        ($type:ident) => {
+            for value in codes::$type::VARIANTS {
+                assert!(
+                    i18n.try_localize_message(value)
+                        .is_some_and(|label| !label.is_empty())
                 );
             }
         };
     }
-    check!(SubdivisionKind, "subdivision-kind");
-    check!(UnitCategory, "unit-category");
-    check!(GeographicRegionLevel, "region-level");
-    check!(LanguageStatus, "language-status");
-    check!(NumberingSystemKind, "numbering-system-kind");
-    check!(PaperSize, "paper-size");
+    check!(SubdivisionKind);
+    check!(UnitCategory);
+    check!(GeographicRegionLevel);
+    check!(LanguageStatus);
+    check!(NumberingSystemKind);
+    check!(PaperSize);
 
     for (value, english, translation) in [
         (
@@ -183,7 +138,7 @@ fn every_catalog_and_metadata_value_follows_repeated_language_switches() {
         (Languages::En, false),
     ] {
         i18n.select_language(locale).unwrap();
-        assert_eq!(verify_catalogs(&i18n, french), 9_420);
+        verify_catalogs(locale.into_str(), |value| i18n.try_localize_message(value));
         verify_metadata(&i18n, french);
         for target in Languages::VARIANTS {
             let label = i18n.try_localize_message(target);
@@ -239,5 +194,62 @@ fn catalog_subsets_and_application_locale_labels_follow_the_same_manager() {
     i18n.select_language(Languages::ZhHantTw).unwrap();
     assert_eq!(i18n.localize_message(&CustomLabels::FrFr), "法文");
     assert_eq!(i18n.localize_message(&Languages::FrFr), "法文（法國）");
-    assert_eq!(i18n.localize_message(&DeliveryAreas::UsCa), "California");
+    assert_eq!(i18n.localize_message(&DeliveryAreas::UsCa), "加利福尼亞");
+}
+
+#[test]
+fn every_target_has_catalog_labels_through_the_runtime_module() {
+    let _ = codes::i18n::force_link();
+    let module = inventory::iter::<&'static dyn I18nModuleRegistration>()
+        .find(|registration| registration.data().owner == "iso-types")
+        .expect("linked ISO labels module");
+    let targets: std::collections::BTreeMap<String, serde_json::Value> =
+        serde_json::from_str(include_str!("../../../data/localization/targets.json"))
+            .expect("valid target manifest");
+    assert_eq!(targets.len(), 30);
+    for tag in targets.keys() {
+        let locale = codes::parse_language_identifier(tag).expect("current ICU locale");
+        assert_eq!(locale.to_string(), *tag);
+        let localizer = module.create_localizer(&locale).expect("catalog localizer");
+        verify_catalogs(tag, |value| {
+            let label = value.to_fluent_string_with(&mut |key, _| {
+                localizer.localize(key, None).unwrap_or_default()
+            });
+            Some(label)
+        });
+    }
+
+    for (tag, message, expected) in [
+        (
+            "de-DE",
+            &codes::Iso3166_1::Us as &dyn FluentMessage,
+            "Vereinigte Staaten",
+        ),
+        ("ar-SA", &codes::Iso3166_1::Us, "الولايات المتحدة"),
+        ("sr-RS", &codes::Iso3166_1::Us, "Сједињене Државе"),
+        ("sr-SP", &codes::Iso3166_1::Us, "Сједињене Државе"),
+        ("zh-CN", &codes::Iso6391::Fr, "法语"),
+        ("zh-TW", &codes::Iso6391::Fr, "法文"),
+        ("zh-Hant-TW", &codes::Iso6391::Fr, "法文"),
+        ("pt-BR", &codes::Iso4217::Rub, "Rublo russo"),
+        ("pt-PT", &codes::Iso4217::Rub, "rublo russo"),
+        ("es-ES", &codes::MeasurementUnit::Meter, "metros"),
+        ("de-DE", &codes::PackagingType::Bg, "Beutel, Tüte"),
+        ("fr", &codes::PackagingType::Bg, "Sac"),
+        (
+            "ja-JP",
+            &codes::PackagingType::Bg,
+            codes::PackagingType::Bg.english_name(),
+        ),
+        (
+            "fr-CA",
+            &codes::Iso3166_1::Us,
+            codes::Iso3166_1::Us.english_name(),
+        ),
+    ] {
+        let localizer = module.create_localizer(&tag.parse().unwrap()).unwrap();
+        let label = message
+            .to_fluent_string_with(&mut |key, _| localizer.localize(key, None).unwrap_or_default());
+        assert_eq!(label, expected, "{tag}");
+    }
 }

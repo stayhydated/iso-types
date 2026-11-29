@@ -1,4 +1,4 @@
-"""Generate typed catalogs from pinned ISO/CLDR inputs, ICU4X names, and English FTL."""
+"""Generate typed catalogs from pinned ISO/CLDR inputs, ICU4X names, and upstream registries."""
 
 import argparse
 import hashlib
@@ -7,7 +7,8 @@ from pathlib import Path
 import subprocess
 import sys
 
-from .catalog import SPECS, build_catalogs, verify_sources
+from ..import_catalog_localization import import_gettext
+from .catalog import SPECS, build_catalogs, read_json, verify_sources
 from .output import ROOT, OutputPlan
 from .rust import format_rust
 from .policy import CurrentData
@@ -47,19 +48,21 @@ def import_iso(checkout: Path) -> None:
         "sha256": hashes,
     }
     plan.add(DATA / "iso/provenance.json", json.dumps(provenance, indent=2) + "\n")
+    registry_path = DATA / "registries/provenance.json"
+    registry = read_json(registry_path)
+    import_gettext(DATA, checkout, localization.targets(DATA), registry, plan)
+    plan.add(registry_path, json.dumps(registry, ensure_ascii=False, indent=2) + "\n")
     plan.apply(check=False)
 
 
 def generate(*, check: bool) -> None:
     verify_sources(DATA)
-    registries.verify_sources(DATA)
+    registry = registries.verify_sources(DATA)
     policy = CurrentData(DATA)
-    command = ["cargo", "run", "--quiet", "-p", "iso-types-icu-data", "--locked", "--", "--stdout"]
-    extracted = subprocess.run(command, cwd=ROOT, check=True, capture_output=True, text=True,
-                               input=json.dumps(name_requests(DATA)))
-    snapshot = json.loads(extracted.stdout)
-    french = snapshot.pop("fr-FR")
-    catalogs = build_catalogs(DATA, FTL, policy, snapshot["catalogs"])
+    localization.validate_inputs(DATA, registry, policy.provenance)
+    supplemental = name_requests(DATA)
+    snapshot = extract_icu("--stdout", supplemental)
+    catalogs = build_catalogs(DATA, policy, snapshot["catalogs"])
     relations = build_relations(catalogs, policy)
     catalogs += (build_units(DATA, policy),)
     catalogs += build_supplemental(DATA, snapshot)
@@ -71,12 +74,19 @@ def generate(*, check: bool) -> None:
     group_catalog = language_groups.build_catalog(DATA)
     catalogs += (paper_catalog, group_catalog)
     catalogs += trade.build_catalogs(DATA)
+    configured = localization.targets(DATA)
+    localized = extract_icu("--localized", {
+        **supplemental,
+        "locales": [tag for tag in configured if tag != "en-US"],
+        "catalogs": {
+            catalog.spec.standard: [entry.code for entry in catalog.entries]
+            for catalog in catalogs if catalog.spec.standard in localization.ICU_CATALOGS
+        },
+    })
+    translations, coverage = localization.build(DATA, catalogs, localized, configured)
     plan = OutputPlan()
     plan.add(DATA / "icu/english.json", json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n")
-    plan.add(DATA / "icu/fr-FR.json", json.dumps({
-        "source": snapshot["source"], "display_locale": "fr-FR",
-        "versions": snapshot["versions"], "catalogs": french,
-    }, ensure_ascii=False, indent=2) + "\n")
+    plan.add(DATA / "localization/coverage.json", json.dumps(coverage, indent=2) + "\n")
     plan.add(TYPES / "src/catalogs.rs", format_rust(render.catalog_modules(catalogs)))
     for catalog in catalogs:
         plan.add(TYPES / "src/catalogs" / f"{catalog.spec.module}.rs", format_rust(render.catalog_rust(catalog, snapshot["currency_fractions"])))
@@ -84,12 +94,10 @@ def generate(*, check: bool) -> None:
             plan.add(FTL / f"{catalog.spec.standard}.ftl", render.fluent_resource(catalog))
     plan.add(MACROS / "src/catalog/data.json", render.macro_data(catalogs))
     plan.add(TYPES / "src/i18n/resources.rs", format_rust(render.fluent_registration(catalogs)))
-    localized = localization.build(DATA, catalogs, french, relations.kinds)
-    plan.add(TYPES / "src/i18n/french.rs", format_rust(localization.render_registration(localized)))
-    for standard, (_, labels) in localized.items():
-        if labels:
-            path = TYPES / "i18n/fr-FR/iso-types" / f"{standard}.ftl"
-            plan.add(path, localization.render_resource(labels))
+    label_index, label_tables = localization.render_tables(configured, translations)
+    plan.add(TYPES / "src/i18n/labels.rs", format_rust(label_index))
+    for name, table in label_tables.items():
+        plan.add(TYPES / "src/i18n/labels" / name, table)
     plan.add(TYPES / "src/geography.rs", format_rust(render.geography(relations)))
     plan.add(TYPES / "src/supplemental.rs", format_rust(render_supplemental.render(DATA, catalogs)))
     plan.add(TYPES / "src/regional/data.rs", format_rust(render_regional(DATA, relations.countries)))
@@ -118,6 +126,13 @@ def generate(*, check: bool) -> None:
         raise ValueError(f"generated output differs:\n{paths}\nRun python3 -m tools.codegen to regenerate.")
     count = sum(len(catalog.entries) for catalog in catalogs)
     print(f"{len(catalogs)} catalogs, {count} current codes verified; {len(changed)} files updated")
+
+
+def extract_icu(mode: str, requests: dict) -> dict:
+    command = ["cargo", "run", "--quiet", "-p", "iso-types-icu-data", "--locked", "--", mode]
+    extracted = subprocess.run(command, cwd=ROOT, check=True, capture_output=True, text=True,
+                               input=json.dumps(requests))
+    return json.loads(extracted.stdout)
 
 
 def main() -> int:
