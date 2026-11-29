@@ -1,39 +1,46 @@
 # iso-types-locations
 
-Use `iso-types-locations` for the pinned UN/LOCODE directory, with typed ISO
-countries, transport functions, status codes, coordinates, and original source
-metadata. Depend on this package directly when your application needs location
-lookup. It shares country types with `iso-types` and preserves every alternative
-listing for each location identity.
+[![iso-types-locations on crates.io][crate-badge]][crate]
+
+Use `iso-types-locations` for the bundled UN/LOCODE transport directory. Look up
+locations by code or by country, inspect transport functions and coordinates,
+and read every published alternative listing. Country values use the same
+`Iso3166_1` type as the facade. [iso-types][facade]
 
 Requires Rust 1.99 or newer.
 
 ## Features
 
-No features are enabled by default.
+The default configuration has no optional features. Enable `subdivisions` to
+resolve published subdivision suffixes to the current ISO catalog.
 
 | Feature | Default | Purpose |
 | --- | --- | --- |
-| `subdivisions` | No | Resolve published subdivision suffixes into `iso_types::Iso3166_2` where a current mapping exists. |
+| `subdivisions` | No | Return `Iso3166_2` values for current mappings. |
 
 ## Example
 
+Parse Helsinki's UN/LOCODE and read its source listings. The lookup preserves
+alternative names and metadata for the same code.
+
 ```rust
-use iso_types::Iso3166_1;
 use iso_types_locations::UnLocode;
 
-let helsinki: UnLocode = "FIHEL".parse()?;
-assert_eq!(helsinki.country(), Iso3166_1::Fi);
-for listing in helsinki.records() {
-    println!("{}: {} ({})", helsinki, listing.name, listing.function_code);
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let helsinki: UnLocode = "FIHEL".parse()?;
+    assert_eq!(helsinki.country().code(), "FI");
+    for listing in helsinki.records() {
+        println!("{helsinki}: {} ({})", listing.name, listing.function_code);
+    }
+    Ok(())
 }
-assert!(UnLocode::for_country(Iso3166_1::Fi).any(|place| place == helsinki));
-# Ok::<(), iso_types::ParseIsoCodeError>(())
 ```
 
-Release 2025-1 supplies 116,021 selected identities and 116,167 source listings.
-`iter()` and `for_country()` enumerate canonical codes. `records()` preserves
-alternative names and differences in functions, status, subdivisions, and
-coordinates. Source names retain their published spelling. `coordinates()`
-returns signed whole-minute coordinates when the source value can be parsed;
-`coordinate_text` preserves the original text.
+`UnLocode::RELEASE` identifies the bundled snapshot. Store `code()` when
+persisting a location, and use `records()` to inspect its alternative names
+and metadata. [API reference][api]
+
+[crate-badge]: https://img.shields.io/crates/v/iso-types-locations.svg?label=iso-types-locations
+[crate]: https://crates.io/crates/iso-types-locations
+[facade]: https://crates.io/crates/iso-types
+[api]: https://docs.rs/iso-types-locations

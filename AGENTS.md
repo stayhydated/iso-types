@@ -2,9 +2,21 @@
 
 Use the fff MCP tools for all file search operations.
 
-Start with `just --list`; `just verify` runs generation checks, codegen tests,
-Rust formatting, the feature test matrix, Clippy, and documentation. Codegen uses
-Python 3.10 or newer and the pinned Rust toolchain.
+Start with `just --list`. Use the pinned Rust toolchain for workspace builds and
+Python 3.10 or newer for code generation. The public crates support Rust 1.99.
+
+## Releases and public documentation
+
+Update the shared package version and the three versioned local dependencies in
+`Cargo.toml` together. Refresh `Cargo.lock` with Cargo and validate with
+`--locked`. The consumer fixture and ICU extractor use their own internal
+versions. Use `just package` to verify the public archives without uploading.
+
+The root README helps readers choose a crate. Member READMEs own their complete
+feature tables. Put application workflows in the workspace book under
+`book/src/`. When changing an API or feature, update the affected example,
+feature row, and book instructions. Use `cargo xtask build book` to render the
+workspace book.
 
 ## Ownership
 
@@ -35,9 +47,10 @@ Python 3.10 or newer and the pinned Rust toolchain.
 | GitHub Pages site and artifacts | `web/src/site.rs` and its route manifest; `xtask/` assembles shared-powered book, LLM exports, and Dioxus outputs. |
 
 Paths in a crate's row are relative to that crate where the prefix is omitted.
-Generated `src/locale/scope.rs` files carry the same selection policy into both
-public packages. The macro crate's `src/catalog/data.json` is a generated selection
-index; labels and metadata remain owned by the facade's catalog tables.
+Generated `src/locale/scope.rs` files carry the same selection policy into
+`iso-types` and `iso-types-macros`. The macro crate selects values with the
+generated `src/catalog/data.json` index. The facade's catalog tables own labels
+and metadata.
 `src/i18n/resources.rs` and `src/i18n/labels.rs` index generated label resources.
 
 Catalog filters are validated against the generated selection index: `country`
@@ -89,7 +102,8 @@ Scripts require CLDR regular validity and recommended identifier usage.
 Countries and subdivisions require current regular codes; currencies require
 active tender circulation and presence in SIX's current ISO 4217 list. Locale
 APIs and macros check components before and after ICU normalization and reject
-variants and excluded representations.
+variants and excluded representations. The Fluent identifier type can represent
+language subtags that ICU4X rejects. Return the parser error at that boundary.
 
 `relations.py` validates country ownership, closed parent references, and acyclic
 subdivision hierarchies before rendering. Country/subdivision navigation and
@@ -138,8 +152,8 @@ Use the narrowest relevant validation while editing:
 - `just test` for default, minimal, and full Fluent configurations.
 - `just test-features` for isolated optional regional features; use
   `python3 tools/check_features.py --wasm` to include facade and consumer WASM checks.
-- `just verify` before committing cross-cutting changes.
-- `just package` for a public-package dry run; it verifies archives without uploading.
+- `just verify` before committing cross-cutting changes. It includes generation,
+  formatting, feature tests, Clippy, and rustdoc.
 
 ## Browser examples
 
