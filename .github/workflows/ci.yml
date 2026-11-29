@@ -40,3 +40,40 @@ jobs:
       - run: cargo check -p web --target wasm32-unknown-unknown --locked
       - run: cargo clippy --workspace --all-features --all-targets --locked -- -D warnings
       - run: RUSTDOCFLAGS="-D warnings" cargo doc --workspace --all-features --no-deps --locked
+      - name: Verify packaged release graph without publishing
+        run: cargo publish --workspace --dry-run --locked
+
+  release:
+    if: github.repository == 'stayhydated/iso-types' && github.event_name == 'push' && github.ref == 'refs/heads/master'
+    needs: check
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+      pull-requests: read
+    concurrency:
+      group: release-${{ github.repository }}
+      cancel-in-progress: false
+    env:
+      CARGO_TERM_COLOR: always
+      RUSTC_WRAPPER: sccache
+      SCCACHE_GHA_ENABLED: "true"
+      SCCACHE_CONF: ${{ github.workspace }}/.github/sccache.toml
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@1.100.0
+      - name: Set up compiler cache
+        uses: mozilla-actions/sccache-action@v0.0.11
+        with:
+          version: "v0.20.0"
+      - name: Publish unpublished crate versions
+        uses: release-plz/action@v0.5.148
+        with:
+          command: release
+          version: 0.3.162
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
