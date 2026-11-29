@@ -38,6 +38,7 @@ def write_fixture(directory, build_version):
 name = "iso-types-locale-tracking"
 version = "0.0.0"
 edition = "2024"
+rust-version = "1.100"
 publish = false
 
 [workspace]
@@ -95,15 +96,10 @@ def check_snapshot(directory, env, expected, *, locked=True):
     if actual != expected:
         raise AssertionError(f"stale locale enum: expected {expected!r}, got {actual!r}")
     debug = directory / "target/debug"
-    # Cargo 1.100 stores intermediate dep-info in the per-package build
-    # directory. Keep the previous layout for running the fixture on 1.99.
     dep_files = [
-        path
-        for pattern in (
-            "deps/iso_types_locale_tracking-*.d",
-            "build/iso-types-locale-tracking/*/out/iso_types_locale_tracking-*.d",
+        path for path in debug.glob(
+            "build/iso-types-locale-tracking/*/out/iso_types_locale_tracking-*.d"
         )
-        for path in debug.glob(pattern)
         if "src/lib.rs" in path.read_text()
     ]
     if not dep_files:

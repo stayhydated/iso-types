@@ -19,6 +19,16 @@ fn numbering_preferences_preserve_locale_inheritance_and_algorithmic_systems() {
         System::Arabext
     );
     assert_eq!(numbering_preferences("hi").unwrap().native, System::Deva);
+    for (inferred, explicit) in [("pa-PK", "pa-Arab-PK"), ("uz-AF", "uz-Arab-AF")] {
+        let preferences = numbering_preferences(inferred).unwrap();
+        assert_eq!(
+            preferences,
+            numbering_preferences(explicit).unwrap(),
+            "{inferred}"
+        );
+        assert_eq!(preferences.default, System::Arabext, "{inferred}");
+    }
+    assert_eq!(numbering_preferences("pa-IN").unwrap().native, System::Guru);
     let chinese = numbering_preferences("zh-Hant-TW").unwrap();
     assert_eq!(chinese.traditional, System::Hant);
     assert_eq!(chinese.finance, System::Hantfin);

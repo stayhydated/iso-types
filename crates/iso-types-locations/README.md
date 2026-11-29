@@ -7,7 +7,7 @@ locations by code or by country, inspect transport functions and coordinates,
 and read every published alternative listing. Country values use the same
 `Iso3166_1` type as the facade. [iso-types][facade]
 
-Requires Rust 1.99 or newer.
+Requires Rust 1.100 or newer.
 
 ## Features
 
