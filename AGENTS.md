@@ -157,6 +157,11 @@ Use the narrowest relevant validation while editing:
   `python3 tools/check_features.py --wasm` to include facade and consumer WASM checks.
 - `just verify` before committing cross-cutting changes. It includes generation,
   formatting, feature tests, Clippy, and rustdoc.
+- `just package` to verify the public crate archives without uploading.
+
+After CI passes on `master`, Release-plz publishes unpublished versions of
+`iso-types-macros`, `iso-types`, and `iso-types-locations`. Their crates.io
+trusted publishers use the `ci.yml` workflow and the `release` environment.
 
 ## Browser examples
 

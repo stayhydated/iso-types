@@ -1,0 +1,18 @@
+[workspace]
+changelog_update = false
+git_tag_name = "{{ package }}-v{{ version }}"
+release = false
+release_always = true
+repo_url = "https://github.com/stayhydated/iso-types"
+
+[[package]]
+name = "iso-types-macros"
+release = true
+
+[[package]]
+name = "iso-types"
+release = true
+
+[[package]]
+name = "iso-types-locations"
+release = true
