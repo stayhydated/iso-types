@@ -29,6 +29,15 @@ fn numbering_preferences_preserve_locale_inheritance_and_algorithmic_systems() {
         assert_eq!(preferences.default, System::Arabext, "{inferred}");
     }
     assert_eq!(numbering_preferences("pa-IN").unwrap().native, System::Guru);
+    assert_eq!(
+        numbering_preferences("bn-Latn").unwrap(),
+        iso_types::NumberingPreferences {
+            default: System::Latn,
+            native: System::Latn,
+            traditional: System::Latn,
+            finance: System::Latn,
+        }
+    );
     let chinese = numbering_preferences("zh-Hant-TW").unwrap();
     assert_eq!(chinese.traditional, System::Hant);
     assert_eq!(chinese.finance, System::Hantfin);

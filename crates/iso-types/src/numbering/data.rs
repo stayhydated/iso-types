@@ -138,6 +138,12 @@ impl NumberingSystem {
         VALUES[self as usize]
     }
 }
+pub(super) const ROOT_PREFERENCES: NumberingPreferences = NumberingPreferences {
+    default: NumberingSystem::Latn,
+    native: NumberingSystem::Latn,
+    traditional: NumberingSystem::Latn,
+    finance: NumberingSystem::Latn,
+};
 pub(super) const PREFERENCES: &[(&str, NumberingPreferences)] = &[
     (
         "af",

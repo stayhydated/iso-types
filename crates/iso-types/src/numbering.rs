@@ -18,14 +18,13 @@ pub struct NumberingPreferences {
 /// Resolve a current/common language identifier to its CLDR numbering preferences.
 ///
 /// An exact locale has priority. Other locales follow ICU4X inheritance, including
-/// scripts implied by a region.
+/// scripts implied by a region. CLDR's root preferences apply at the end of the chain.
 ///
 /// Explicit application and Unicode `nu` preferences take precedence over these defaults.
 ///
 /// # Errors
 ///
-/// Returns an error when the locale is invalid, outside the catalog scope, or has no
-/// numbering preferences in its fallback chain.
+/// Returns an error when the locale is invalid or outside the catalog scope.
 pub fn numbering_preferences(input: &str) -> Result<NumberingPreferences, LocaleConversionError> {
     let canonical = crate::parse_language_identifier(input)?;
     let tag = canonical.to_string();
@@ -51,5 +50,5 @@ pub fn numbering_preferences(input: &str) -> Result<NumberingPreferences, Locale
         }
         chain.step();
     }
-    Err(LocaleConversionError::Unsupported(canonical))
+    Ok(data::ROOT_PREFERENCES)
 }
