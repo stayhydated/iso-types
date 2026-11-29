@@ -7,7 +7,7 @@ configured locale tags. Applications use the facade's `macros` feature for
 `#[iso_enum]` and its `locales` feature for `#[iso_locale]`. The implementation
 crate serves macro and expansion tooling. [iso-types][facade]
 
-Requires Rust 1.99 or newer.
+Requires Rust 1.100 or newer.
 
 ## Features
 

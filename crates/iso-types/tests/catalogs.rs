@@ -142,6 +142,7 @@ fn sex_code_ordinals_follow_declaration_order() {
 
 #[cfg(all(feature = "3166-1", feature = "macros"))]
 #[iso_types::iso_enum(standard = "3166-1", codes = ["US", "CA"])]
+#[derive(r#Clone)]
 enum Markets {}
 
 #[cfg(all(feature = "3166-1", feature = "macros"))]

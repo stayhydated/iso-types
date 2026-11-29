@@ -3,7 +3,7 @@
 Use the fff MCP tools for all file search operations.
 
 Start with `just --list`. Use the pinned Rust toolchain for workspace builds and
-Python 3.10 or newer for code generation. The public crates support Rust 1.99.
+Python 3.10 or newer for code generation. The public crates support Rust 1.100.
 
 ## Releases and public documentation
 

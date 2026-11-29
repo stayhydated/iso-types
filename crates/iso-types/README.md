@@ -7,7 +7,7 @@ catalog subsets. Each catalog exposes canonical codes, English names, parsing,
 and domain metadata. The facade also provides locale pickers and catalog
 localization through es-fluent.
 
-Requires Rust 1.99 or newer. The Fluent integration targets es-fluent 0.22.
+Requires Rust 1.100 or newer. The Fluent integration targets es-fluent 0.22.
 The optional ICU conversion APIs use the pinned ICU4X 2.4 release.
 
 ## Features
