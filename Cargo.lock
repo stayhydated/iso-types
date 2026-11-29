@@ -2763,7 +2763,7 @@ checksum = "a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695"
 
 [[package]]
 name = "iso-types"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "csv",
  "es-fluent",
@@ -2814,14 +2814,14 @@ dependencies = [
 
 [[package]]
 name = "iso-types-locations"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "iso-types",
 ]
 
 [[package]]
 name = "iso-types-macros"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "es-fluent-derive-core",
  "heck",
@@ -5500,7 +5500,7 @@ dependencies = [
 
 [[package]]
 name = "web"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "dioxus",
  "es-fluent",
@@ -6006,7 +6006,7 @@ checksum = "e450f9b2ed1dff33c94c12589a87338689467b9c4f5d8a5710bd09a847d2c8a7"
 
 [[package]]
 name = "xtask"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "clap",

@@ -11,7 +11,7 @@ members = [
 resolver = "3"
 
 [workspace.package]
-version = "0.1.1"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.99"
 # Original code; public crates declare the additional bundled-data licenses.
@@ -30,9 +30,9 @@ stayhydated-dioxus = { git = "https://github.com/stayhydated/shared", rev = "c6c
 stayhydated-site = { git = "https://github.com/stayhydated/shared", rev = "c6c6f2298fab7681ee4200343d881fdbd614259a" }
 stayhydated-xtask = { git = "https://github.com/stayhydated/shared", rev = "c6c6f2298fab7681ee4200343d881fdbd614259a" }
 web = { path = "web" }
-iso-types = { path = "crates/iso-types", version = "0.1.1" }
-iso-types-locations = { path = "crates/iso-types-locations", version = "0.1.1" }
-iso-types-macros = { path = "crates/iso-types-macros", version = "0.1.1" }
+iso-types = { path = "crates/iso-types", version = "0.2.0" }
+iso-types-locations = { path = "crates/iso-types-locations", version = "0.2.0" }
+iso-types-macros = { path = "crates/iso-types-macros", version = "0.2.0" }
 es-fluent = { version = "0.22.0", default-features = false }
 es-fluent-derive-core = { version = "0.22.0" }
 es-fluent-manager-core = { version = "0.22.0" }

@@ -16,7 +16,7 @@
     feature = "packaging"
 ))]
 
-use iso_types::{EnumCount as _, IntoEnumIterator as _, IsoCode, VariantArray as _};
+use iso_types::{IsoCode, VariantArray as _};
 
 fn verify<C: IsoCode + std::fmt::Debug + Into<&'static str>>() {
     assert!(!C::VARIANTS.is_empty());
@@ -153,7 +153,7 @@ const MARKET_CODE: &str = Markets::Us.into_str();
 #[cfg(all(feature = "3166-1", feature = "macros"))]
 #[test]
 fn declared_subset_preserves_selection_and_rejects_other_valid_codes() {
-    use iso_types::Iso3166_1;
+    use iso_types::{EnumCount as _, IntoEnumIterator as _, Iso3166_1};
     assert_eq!(MARKETS, &[Markets::Us, Markets::Ca]);
     assert_eq!(MARKET_CODE, "US");
     assert_eq!(Markets::COUNT, 2);

@@ -133,6 +133,25 @@ fn excluded_icu_items_have_no_fluent_label() {
 
 #[cfg(feature = "locales")]
 #[test]
+fn fluent_identifiers_outside_icu_syntax_return_errors() {
+    use iso_types::{LocaleConversionError, LocaleNameError};
+
+    let locale = iso_types::langid!("german-DE");
+
+    assert!(matches!(
+        iso_types::canonicalize_language_identifier(&locale),
+        Err(LocaleConversionError::Invalid { input, .. }) if input == "german-DE"
+    ));
+    let error = iso_types::locale_english_name(&locale).unwrap_err();
+    assert!(matches!(
+        &error,
+        LocaleNameError::UnsupportedIdentifier { locale: rejected, .. } if *rejected == locale
+    ));
+    assert!(std::error::Error::source(&error).is_some());
+}
+
+#[cfg(feature = "locales")]
+#[test]
 fn english_locale_names_and_aliases_follow_icu_and_missing_names_fail() {
     for (input, expected) in [
         ("en-US", "American English"),

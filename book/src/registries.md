@@ -19,10 +19,10 @@ demonstrates IBAN checks, location alternatives, and local MIC imports.
 | `trade-units` | `TradeUnit` | UNECE Rec 20 codes, including X-prefixed package counts. |
 | `packaging` | `PackagingType` | UNECE Rec 21 packaging identifiers. |
 
-The five additional closed catalogs accept the same `#[iso_enum]` syntax as
-countries: use standards `numbering-systems`, `216`, `639-5`, `trade-units`, and
-`packaging`. Enable the corresponding feature first. `catalog_value()` exposes
-each maintained type's metadata and relationships.
+Enable the corresponding Cargo feature before declaring a subset of
+`numbering-systems`, `216`, `639-5`, `trade-units`, or `packaging` with
+`#[iso_enum]`. Use `catalog_value()` to read the maintained type's metadata.
+[Declare an application subset](catalog-values.md#declare-the-subset-your-application-accepts)
 
 ## Resolve numbering and paper preferences
 
@@ -30,7 +30,7 @@ With `numbering-systems`, call `numbering_preferences("ar-MA")` to get the
 inherited CLDR default, native, traditional, and finance systems. The default for
 Morocco's Arabic locale is `latn`, while its native system is `arab`.
 `NumberingSystem::digits()` supplies ten characters in value order for numeric
-systems; `rules()` identifies the CLDR RBNF ruleset for algorithmic systems.
+systems. `rules()` identifies the CLDR RBNF ruleset for algorithmic systems.
 These identifiers describe data for a formatter to consume.
 
 The input is a language identifier such as `zh-Hant-TW`. Apply an explicit user
@@ -40,7 +40,7 @@ current/common locale scope return `LocaleConversionError`.
 With `216`, `Iso216::A4` has `width_mm() == 210` and `height_mm() == 297`.
 `pwg_name()` returns its dimension-bearing IANA IPP keyword. With
 `regional-preferences`, `PaperSize::iso216()` connects a regional A4 default to
-the catalog; US Letter remains its own regional paper choice.
+the catalog. US Letter has a separate regional paper value.
 
 ## Navigate languages
 
@@ -52,13 +52,14 @@ contains members within the selected catalog's current/common scope.
 With `639-5`, `Iso6395::Gmw.parent()` is `Some(Iso6395::Gem)`, and its ancestors
 are `Ine` then `Gem`. Group hierarchy follows the Library of Congress coding
 table. This hierarchy and individual language macrolanguage membership answer
-different questions; use the appropriate relationship for your picker.
+different questions. Select the relationship your picker needs.
 
 ## Validate an IBAN
 
 Enable `13616` and parse into `Iban`:
 
 ```rust
+# extern crate iso_types;
 use iso_types::{Iban, Iso3166_1};
 
 let account: Iban = "GB82 WEST 1234 5698 7654 32".parse()?;
@@ -90,8 +91,8 @@ cargo run -p iso-types --example market_registry --features 10383 -- registry.cs
 
 In an application, call `MarketRegistry::from_csv(reader, date)`, then use
 `get(code)`, `for_country(country)`, or `segments(operating_mic)`.
-`Iso10383` validates four uppercase ASCII letters/digits; registry membership
-comes from the supplied CSV. The importer preserves all source columns,
+`Iso10383` validates four uppercase ASCII letters or digits. The supplied CSV
+determines registry membership. The importer preserves all source columns,
 quoted names, and embedded line breaks.
 
 Creation and expiry dates select effective identities. Names and reported status
@@ -109,19 +110,20 @@ snapshot and its authorization to use it.
 Depend on `iso-types-locations` to query release 2025-1 of UN/LOCODE:
 
 ```rust
+# extern crate iso_types_locations;
 use iso_types_locations::UnLocode;
 
 let location: UnLocode = "FIHEL".parse()?;
 for listing in location.records() {
-    println!("{}: {} — {}", location, listing.name, listing.function_code);
+    println!("{location}: {} ({})", listing.name, listing.function_code);
 }
-# Ok::<(), iso_types::ParseIsoCodeError>(())
+# Ok::<(), Box<dyn std::error::Error>>(())
 ```
 
 There are 116,021 selected identities and 116,167 listings. `records()` returns
 every published alternative, preserving differing names, functions, status,
-subdivisions, and coordinates. `iter()` enumerates all codes; `for_country()`
-restricts them to a typed country.
+subdivisions, and coordinates. `iter()` enumerates all codes. `for_country()`
+filters them by a typed country.
 
 `functions()` decodes the source function mask. `coordinates()` parses whole
 degree/minute coordinates when valid, and `coordinate_text` preserves original
@@ -139,15 +141,12 @@ both features are enabled. Rec 20's X prefix represents counts of Rec 21 package
 With `units`, `TradeUnit::Kgm.catalog_unit()` is
 `Some(MeasurementUnit::Kilogram)`. `MeasurementUnit::trade_codes()` returns the
 explicit reverse crosswalk. A missing link means the project has no explicit
-equivalence for that code. Source conversion factors remain descriptive text;
-enable `unit-conversion` to perform conversions through ICU4X.
+equivalence for that code. Enable `unit-conversion` for calculations through
+ICU4X. The source conversion factors are available as text.
 
 ## Data sources
 
-The repository pins inputs, SHA-256 checksums, releases, retrieval dates, and
-selection dates in `data/registries/provenance.json`. Generated packages contain
-their selected tables. `NOTICE` attributes the authorities and describes the
-derived selections. Numbering data comes from CLDR; language group names from
-the Library of Congress; trade and location records from UNECE; registered IBAN
-format information from Swift. The UNECE derived selections carry CC BY 4.0
-attribution. MIC snapshots belong to the importing application.
+The bundled data uses dated selections from CLDR, the Library of Congress,
+UNECE, and Swift. For releases and source attribution, see the
+[registry provenance](https://github.com/stayhydated/iso-types/blob/master/data/registries/provenance.json)
+and [project notice](https://github.com/stayhydated/iso-types/blob/master/NOTICE).

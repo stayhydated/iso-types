@@ -8,6 +8,10 @@ use icu_locale::{
 use writeable::TryWriteable;
 
 /// Parse current, common locale data and normalize current ISO representations with ICU4X.
+///
+/// # Errors
+///
+/// Returns an error when ICU4X rejects the syntax or the identifier falls outside the catalog scope.
 pub fn parse_language_identifier(input: &str) -> Result<LanguageIdentifier, LocaleConversionError> {
     let id = input.parse::<IcuLanguageIdentifier>().map_err(|source| {
         LocaleConversionError::Invalid {
@@ -46,18 +50,22 @@ fn to_fluent_identifier(id: IcuLanguageIdentifier) -> LanguageIdentifier {
         .expect("ICU language identifiers are valid Fluent identifiers")
 }
 
-/// Canonicalize current identifiers; excluded and deprecated components return an error.
+/// Normalize a Fluent identifier with ICU4X.
+///
+/// # Errors
+///
+/// Returns an error when ICU4X rejects the syntax or the identifier falls outside the catalog scope.
 pub fn canonicalize_language_identifier(
     locale: &LanguageIdentifier,
 ) -> Result<LanguageIdentifier, LocaleConversionError> {
-    let id = locale
-        .to_string()
-        .parse()
-        .expect("Fluent identifier has valid ICU syntax");
-    current_identifier(id).map(to_fluent_identifier)
+    parse_language_identifier(&locale.to_string())
 }
 
 /// Format an English locale name from ICU4X, requiring names for every component.
+///
+/// # Errors
+///
+/// Returns an error when the identifier is outside the catalog scope or ICU4X cannot supply a name.
 pub fn icu_locale_english_name(locale: &IcuLanguageIdentifier) -> Result<String, LocaleNameError> {
     icu_locale_name(locale, &locale!("en"))
 }
@@ -81,6 +89,11 @@ fn icu_locale_name(
 }
 
 /// Format a Fluent-facing language identifier with ICU4X's English name data.
+///
+/// # Errors
+///
+/// Returns an error when ICU4X rejects the syntax, the identifier falls outside
+/// the catalog scope, or ICU4X cannot supply a name.
 pub fn locale_english_name(locale: &LanguageIdentifier) -> Result<String, LocaleNameError> {
     locale_name(locale, &locale!("en"))
 }
@@ -89,23 +102,41 @@ pub(crate) fn locale_name(
     locale: &LanguageIdentifier,
     display_locale: &Locale,
 ) -> Result<String, LocaleNameError> {
-    let id = locale
-        .to_string()
-        .parse()
-        .expect("Fluent identifier has valid ICU syntax");
+    let id =
+        locale
+            .to_string()
+            .parse()
+            .map_err(|source| LocaleNameError::UnsupportedIdentifier {
+                locale: locale.clone(),
+                source,
+            })?;
     icu_locale_name(&id, display_locale)
 }
 
-/// Name data failures and incomplete component names remain explicit.
+/// The reason ICU4X could not format a locale name.
 #[derive(Debug)]
+#[non_exhaustive]
 pub enum LocaleNameError {
+    /// ICU4X rejected the syntax of a Fluent identifier.
+    UnsupportedIdentifier {
+        /// The Fluent identifier passed to the name formatter.
+        locale: LanguageIdentifier,
+        /// The error returned by the ICU4X parser.
+        source: icu_locale::ParseError,
+    },
+    /// The ICU4X name data failed to load.
     Data(icu_provider::DataError),
+    /// ICU4X could not name every component of the locale.
     Unavailable(IcuLanguageIdentifier),
+    /// The identifier contains components outside the current catalog scope.
     OutOfScope(IcuLanguageIdentifier),
 }
 impl std::fmt::Display for LocaleNameError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
+            Self::UnsupportedIdentifier { locale, source } => {
+                write!(f, "ICU cannot parse locale '{locale}': {source}")
+            }
             Self::Data(error) => error.fmt(f),
             Self::Unavailable(locale) => write!(f, "ICU English name unavailable for {locale}"),
             Self::OutOfScope(locale) => write!(f, "locale outside current data scope: {locale}"),
@@ -115,6 +146,7 @@ impl std::fmt::Display for LocaleNameError {
 impl std::error::Error for LocaleNameError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
+            Self::UnsupportedIdentifier { source, .. } => Some(source),
             Self::Data(error) => Some(error),
             Self::Unavailable(_) | Self::OutOfScope(_) => None,
         }

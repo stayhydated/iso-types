@@ -1,8 +1,21 @@
 # Country and address choices
 
-Use `Iso3166_1::subdivisions()` to populate a country-dependent picker. For
-Canada, the returned entries include provinces and territories; for the United
-States, they include states and DC. `kind()` describes each individual entry.
+Use the same `Iso3166_1` value to populate subdivision choices, plan an address
+form, and look up currencies or time zones.
+
+## Populate a subdivision picker
+
+Enable `3166-2` and call `country.subdivisions()` to list a country's
+subdivisions. Canada's entries include provinces and territories. The United
+States' entries include states and DC. Call `kind()` for the source category.
+
+```rust
+# extern crate iso_types;
+use iso_types::{Iso3166_1, Iso3166_2};
+
+assert_eq!(Iso3166_1::Ca.subdivision("QC"), Some(Iso3166_2::CaQc));
+assert_eq!(Iso3166_2::CaQc.country(), Iso3166_1::Ca);
+```
 
 The geography example keeps the country and optional subdivision together. On a
 country change it retains an existing valid choice or selects the new country's
@@ -10,19 +23,25 @@ first root subdivision. Countries with no subdivisions show an empty state.
 Selecting a subdivision also shows its parent and children where ISO supplies
 those relationships. Root subdivisions follow ISO's hierarchy.
 
-For an address form, ask `country.address_metadata()` for the country's schema.
-`field_label(AddressField::AdministrativeArea)` returns a typed label such as
-`State` or `Province`; `fields` gives the source order and `is_required` supplies
-the required status. Postal fields and labels also vary: Ireland uses Eircode,
-India uses PIN, and Hong Kong omits a postal-code field.
+## Build an address form
+
+Enable `addresses` and call `country.address_metadata()` to get the country's
+schema when one is available. Use `fields` for the source order and
+`is_required()` for required fields. Call
+`field_label(AddressField::AdministrativeArea)` for a typed label such as
+`State` or `Province`. Ireland uses Eircode, India uses PIN, and Hong Kong omits
+the postal-code field.
 
 The address preview rebuilds its fields when the country changes. It exposes
 the original template and postal examples alongside the form. Source templates
 and Java-compatible postal expressions need an appropriate formatter or
 validation engine before being used for address submission.
 
-Country-to-currency and country-to-time-zone APIs return collections. Preserve
-multiple choices instead of assuming each country has one currency or zone.
+## Offer currency and time-zone choices
+
+With `4217`, use `country.currencies()` for active tender. With `time-zones`,
+use `country.time_zones()` for IANA zone choices. Present each returned value
+so users can select the currency or zone that fits their situation.
 The currency page shows current tender and lets you inspect precision and
 cash-rounding metadata. The time-zone page selects a country-associated IANA
 zone and uses Jiff to convert an explicit instant, including daylight saving.
