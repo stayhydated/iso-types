@@ -17,6 +17,8 @@ jobs:
           targets: wasm32-unknown-unknown
       - uses: Swatinem/rust-cache@v2
       - run: python3 -m unittest discover -s tools/codegen/tests -v
+      - name: Verify upstream data releases against locked runtime crates
+        run: python3 -m tools.codegen --check-releases
       - run: python3 -m tools.codegen --check
       - run: cargo fmt --all --check
       - run: cargo test -p iso-types --locked

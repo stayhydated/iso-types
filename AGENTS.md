@@ -138,9 +138,12 @@ Keep registry license statements and general website terms distinct in provenanc
 
 Use `python3 -m tools.codegen --import-data /path/to/iso-codes` to snapshot a new
 ISO checkout, compile its translations with GNU `msgfmt`, and regenerate.
-Refresh CLDR/SIX metadata and its provenance when updating the dated selection
-policy. To refresh the CLDR subdivision archive, pass the pinned `core.zip` to
-`python3 -m tools.import_catalog_localization --cldr /path/to/core.zip`.
+The CLDR, IANA tz, and libphonenumber inputs use the same releases as the locked
+ICU4X data packages, Jiff database, and phonenumber crate.
+`python3 -m tools.codegen --check-releases` verifies the pins locally and in CI.
+After updating those dependencies, run `python3 -m tools.refresh_release all`
+or select `cldr`, `tz`, or `libphonenumber`, then regenerate. Refresh SIX
+metadata and its provenance when updating the dated selection policy.
 Review source and fallback counts in the generated coverage report.
 
 Use the narrowest relevant validation while editing:

@@ -51,7 +51,6 @@ impl NumberingSystem {
             NumberingSystemKind::Algorithmic,
             NumberingSystemKind::Algorithmic,
             NumberingSystemKind::Algorithmic,
-            NumberingSystemKind::Numeric,
             NumberingSystemKind::Algorithmic,
             NumberingSystemKind::Algorithmic,
             NumberingSystemKind::Numeric,
@@ -87,7 +86,6 @@ impl NumberingSystem {
             None,
             None,
             None,
-            Some("꧐꧑꧒꧓꧔꧕꧖꧗꧘꧙"),
             None,
             None,
             Some("០១២៣៤៥៦៧៨៩"),
@@ -123,7 +121,6 @@ impl NumberingSystem {
             Some("zh_Hant/SpelloutRules/spellout-cardinal"),
             Some("zh_Hant/SpelloutRules/spellout-cardinal-financial"),
             Some("hebrew"),
-            None,
             Some("ja/SpelloutRules/spellout-cardinal"),
             Some("ja/SpelloutRules/spellout-cardinal-financial"),
             None,
@@ -494,42 +491,6 @@ pub(super) const PREFERENCES: &[(&str, NumberingPreferences)] = &[
         },
     ),
     (
-        "az-Arab",
-        NumberingPreferences {
-            default: NumberingSystem::Arabext,
-            native: NumberingSystem::Arabext,
-            traditional: NumberingSystem::Arabext,
-            finance: NumberingSystem::Arabext,
-        },
-    ),
-    (
-        "az-Arab-IQ",
-        NumberingPreferences {
-            default: NumberingSystem::Arabext,
-            native: NumberingSystem::Arabext,
-            traditional: NumberingSystem::Arabext,
-            finance: NumberingSystem::Arabext,
-        },
-    ),
-    (
-        "az-Arab-IR",
-        NumberingPreferences {
-            default: NumberingSystem::Arabext,
-            native: NumberingSystem::Arabext,
-            traditional: NumberingSystem::Arabext,
-            finance: NumberingSystem::Arabext,
-        },
-    ),
-    (
-        "az-Arab-TR",
-        NumberingPreferences {
-            default: NumberingSystem::Arabext,
-            native: NumberingSystem::Arabext,
-            traditional: NumberingSystem::Arabext,
-            finance: NumberingSystem::Arabext,
-        },
-    ),
-    (
         "az-Cyrl",
         NumberingPreferences {
             default: NumberingSystem::Latn,
@@ -558,24 +519,6 @@ pub(super) const PREFERENCES: &[(&str, NumberingPreferences)] = &[
     ),
     (
         "az-Latn-AZ",
-        NumberingPreferences {
-            default: NumberingSystem::Latn,
-            native: NumberingSystem::Latn,
-            traditional: NumberingSystem::Latn,
-            finance: NumberingSystem::Latn,
-        },
-    ),
-    (
-        "ba",
-        NumberingPreferences {
-            default: NumberingSystem::Latn,
-            native: NumberingSystem::Latn,
-            traditional: NumberingSystem::Latn,
-            finance: NumberingSystem::Latn,
-        },
-    ),
-    (
-        "ba-RU",
         NumberingPreferences {
             default: NumberingSystem::Latn,
             native: NumberingSystem::Latn,
@@ -649,10 +592,10 @@ pub(super) const PREFERENCES: &[(&str, NumberingPreferences)] = &[
     (
         "bn-IN",
         NumberingPreferences {
-            default: NumberingSystem::Beng,
+            default: NumberingSystem::Latn,
             native: NumberingSystem::Beng,
             traditional: NumberingSystem::Beng,
-            finance: NumberingSystem::Beng,
+            finance: NumberingSystem::Latn,
         },
     ),
     (
@@ -2969,33 +2912,6 @@ pub(super) const PREFERENCES: &[(&str, NumberingPreferences)] = &[
         },
     ),
     (
-        "ha-Arab",
-        NumberingPreferences {
-            default: NumberingSystem::Latn,
-            native: NumberingSystem::Arab,
-            traditional: NumberingSystem::Arab,
-            finance: NumberingSystem::Latn,
-        },
-    ),
-    (
-        "ha-Arab-NG",
-        NumberingPreferences {
-            default: NumberingSystem::Latn,
-            native: NumberingSystem::Arab,
-            traditional: NumberingSystem::Arab,
-            finance: NumberingSystem::Latn,
-        },
-    ),
-    (
-        "ha-Arab-SD",
-        NumberingPreferences {
-            default: NumberingSystem::Latn,
-            native: NumberingSystem::Arab,
-            traditional: NumberingSystem::Arab,
-            finance: NumberingSystem::Latn,
-        },
-    ),
-    (
         "ha-GH",
         NumberingPreferences {
             default: NumberingSystem::Latn,
@@ -3278,8 +3194,8 @@ pub(super) const PREFERENCES: &[(&str, NumberingPreferences)] = &[
         "jv",
         NumberingPreferences {
             default: NumberingSystem::Latn,
-            native: NumberingSystem::Java,
-            traditional: NumberingSystem::Java,
+            native: NumberingSystem::Latn,
+            traditional: NumberingSystem::Latn,
             finance: NumberingSystem::Latn,
         },
     ),
@@ -3287,8 +3203,8 @@ pub(super) const PREFERENCES: &[(&str, NumberingPreferences)] = &[
         "jv-ID",
         NumberingPreferences {
             default: NumberingSystem::Latn,
-            native: NumberingSystem::Java,
-            traditional: NumberingSystem::Java,
+            native: NumberingSystem::Latn,
+            traditional: NumberingSystem::Latn,
             finance: NumberingSystem::Latn,
         },
     ),
@@ -3627,33 +3543,6 @@ pub(super) const PREFERENCES: &[(&str, NumberingPreferences)] = &[
     ),
     (
         "ms",
-        NumberingPreferences {
-            default: NumberingSystem::Latn,
-            native: NumberingSystem::Latn,
-            traditional: NumberingSystem::Latn,
-            finance: NumberingSystem::Latn,
-        },
-    ),
-    (
-        "ms-Arab",
-        NumberingPreferences {
-            default: NumberingSystem::Latn,
-            native: NumberingSystem::Latn,
-            traditional: NumberingSystem::Latn,
-            finance: NumberingSystem::Latn,
-        },
-    ),
-    (
-        "ms-Arab-BN",
-        NumberingPreferences {
-            default: NumberingSystem::Latn,
-            native: NumberingSystem::Latn,
-            traditional: NumberingSystem::Latn,
-            finance: NumberingSystem::Latn,
-        },
-    ),
-    (
-        "ms-Arab-MY",
         NumberingPreferences {
             default: NumberingSystem::Latn,
             native: NumberingSystem::Latn,
@@ -4148,24 +4037,6 @@ pub(super) const PREFERENCES: &[(&str, NumberingPreferences)] = &[
         },
     ),
     (
-        "rm",
-        NumberingPreferences {
-            default: NumberingSystem::Latn,
-            native: NumberingSystem::Latn,
-            traditional: NumberingSystem::Latn,
-            finance: NumberingSystem::Latn,
-        },
-    ),
-    (
-        "rm-CH",
-        NumberingPreferences {
-            default: NumberingSystem::Latn,
-            native: NumberingSystem::Latn,
-            traditional: NumberingSystem::Latn,
-            finance: NumberingSystem::Latn,
-        },
-    ),
-    (
         "ro",
         NumberingPreferences {
             default: NumberingSystem::Latn,
@@ -4293,33 +4164,6 @@ pub(super) const PREFERENCES: &[(&str, NumberingPreferences)] = &[
     ),
     (
         "sd-Deva-IN",
-        NumberingPreferences {
-            default: NumberingSystem::Latn,
-            native: NumberingSystem::Latn,
-            traditional: NumberingSystem::Latn,
-            finance: NumberingSystem::Latn,
-        },
-    ),
-    (
-        "shn",
-        NumberingPreferences {
-            default: NumberingSystem::Latn,
-            native: NumberingSystem::Latn,
-            traditional: NumberingSystem::Latn,
-            finance: NumberingSystem::Latn,
-        },
-    ),
-    (
-        "shn-MM",
-        NumberingPreferences {
-            default: NumberingSystem::Latn,
-            native: NumberingSystem::Latn,
-            traditional: NumberingSystem::Latn,
-            finance: NumberingSystem::Latn,
-        },
-    ),
-    (
-        "shn-TH",
         NumberingPreferences {
             default: NumberingSystem::Latn,
             native: NumberingSystem::Latn,
@@ -4724,33 +4568,6 @@ pub(super) const PREFERENCES: &[(&str, NumberingPreferences)] = &[
         },
     ),
     (
-        "ti",
-        NumberingPreferences {
-            default: NumberingSystem::Latn,
-            native: NumberingSystem::Latn,
-            traditional: NumberingSystem::Ethi,
-            finance: NumberingSystem::Latn,
-        },
-    ),
-    (
-        "ti-ER",
-        NumberingPreferences {
-            default: NumberingSystem::Latn,
-            native: NumberingSystem::Latn,
-            traditional: NumberingSystem::Ethi,
-            finance: NumberingSystem::Latn,
-        },
-    ),
-    (
-        "ti-ET",
-        NumberingPreferences {
-            default: NumberingSystem::Latn,
-            native: NumberingSystem::Latn,
-            traditional: NumberingSystem::Ethi,
-            finance: NumberingSystem::Latn,
-        },
-    ),
-    (
         "tk",
         NumberingPreferences {
             default: NumberingSystem::Latn,
@@ -5117,24 +4934,6 @@ pub(super) const PREFERENCES: &[(&str, NumberingPreferences)] = &[
             native: NumberingSystem::Hanidec,
             traditional: NumberingSystem::Hant,
             finance: NumberingSystem::Hantfin,
-        },
-    ),
-    (
-        "zh-Latn",
-        NumberingPreferences {
-            default: NumberingSystem::Latn,
-            native: NumberingSystem::Hanidec,
-            traditional: NumberingSystem::Hans,
-            finance: NumberingSystem::Hansfin,
-        },
-    ),
-    (
-        "zh-Latn-CN",
-        NumberingPreferences {
-            default: NumberingSystem::Latn,
-            native: NumberingSystem::Hanidec,
-            traditional: NumberingSystem::Hans,
-            finance: NumberingSystem::Hansfin,
         },
     ),
     (

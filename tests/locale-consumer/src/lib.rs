@@ -166,7 +166,7 @@ mod tests {
                 "{code}"
             );
         }
-        assert_eq!(AllLanguages::VARIANTS.len(), 93);
+        assert_eq!(AllLanguages::VARIANTS.len(), codes::Iso6391::COUNT);
         assert_eq!("eng".parse::<AllLanguages>().unwrap(), AllLanguages::En);
         assert_eq!(
             Languages::ZhHantTw.to_string(),

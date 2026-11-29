@@ -38,9 +38,6 @@ pub enum Iso6391 {
     /// Azerbaijani (`az`).
     #[strum(to_string = "az", serialize = "aze")]
     Az,
-    /// Bashkir (`ba`).
-    #[strum(to_string = "ba", serialize = "bak")]
-    Ba,
     /// Belarusian (`be`).
     #[strum(to_string = "be", serialize = "bel")]
     Be,
@@ -221,9 +218,6 @@ pub enum Iso6391 {
     /// Quechua (`qu`).
     #[strum(to_string = "qu", serialize = "que")]
     Qu,
-    /// Romansh (`rm`).
-    #[strum(to_string = "rm", serialize = "roh")]
-    Rm,
     /// Romanian (`ro`).
     #[strum(to_string = "ro", serialize = "ron")]
     Ro,
@@ -266,9 +260,6 @@ pub enum Iso6391 {
     /// Thai (`th`).
     #[strum(to_string = "th", serialize = "tha")]
     Th,
-    /// Tigrinya (`ti`).
-    #[strum(to_string = "ti", serialize = "tir")]
-    Ti,
     /// Turkmen (`tk`).
     #[strum(to_string = "tk", serialize = "tuk")]
     Tk,
@@ -321,7 +312,6 @@ impl Iso6391 {
             Some("ara"),
             Some("asm"),
             Some("aze"),
-            Some("bak"),
             Some("bel"),
             Some("bul"),
             Some("ben"),
@@ -382,7 +372,6 @@ impl Iso6391 {
             Some("pus"),
             Some("por"),
             Some("que"),
-            Some("roh"),
             Some("ron"),
             Some("rus"),
             Some("snd"),
@@ -397,7 +386,6 @@ impl Iso6391 {
             Some("tam"),
             Some("tel"),
             Some("tha"),
-            Some("tir"),
             Some("tuk"),
             Some("tur"),
             Some("twi"),
@@ -421,10 +409,7 @@ impl Iso6391 {
             None,
             None,
             None,
-            None,
             Some("Bangla"),
-            None,
-            None,
             None,
             None,
             None,
@@ -517,7 +502,6 @@ impl Iso6391 {
             "Arabic",
             "Assamese",
             "Azerbaijani",
-            "Bashkir",
             "Belarusian",
             "Bulgarian",
             "Bangla",
@@ -578,7 +562,6 @@ impl Iso6391 {
             "Pashto",
             "Portuguese",
             "Quechua",
-            "Romansh",
             "Romanian",
             "Russian",
             "Sindhi",
@@ -593,7 +576,6 @@ impl Iso6391 {
             "Tamil",
             "Telugu",
             "Thai",
-            "Tigrinya",
             "Turkmen",
             "Turkish",
             "Akan",
@@ -615,7 +597,6 @@ impl Iso6391 {
             "iso-639-1-ar",
             "iso-639-1-as",
             "iso-639-1-az",
-            "iso-639-1-ba",
             "iso-639-1-be",
             "iso-639-1-bg",
             "iso-639-1-bn",
@@ -676,7 +657,6 @@ impl Iso6391 {
             "iso-639-1-ps",
             "iso-639-1-pt",
             "iso-639-1-qu",
-            "iso-639-1-rm",
             "iso-639-1-ro",
             "iso-639-1-ru",
             "iso-639-1-sd",
@@ -691,7 +671,6 @@ impl Iso6391 {
             "iso-639-1-ta",
             "iso-639-1-te",
             "iso-639-1-th",
-            "iso-639-1-ti",
             "iso-639-1-tk",
             "iso-639-1-tr",
             "iso-639-1-tw",

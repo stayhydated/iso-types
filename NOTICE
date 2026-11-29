@@ -109,9 +109,9 @@ data/current/provenance.json. The Apache license text accompanies the public pac
 Additional pinned registry inputs and checksums are recorded in
 data/registries/provenance.json. Selected derived records are generated from:
 
-CLDR 48.2 numbering systems, English labels, and inherited locale preferences.
+CLDR 49 numbering systems, English labels, and inherited locale preferences.
 Copyright Unicode, Inc. SPDX-License-Identifier: Unicode-3.0
-https://unicode.org/Public/cldr/48.2/
+https://unicode.org/Public/cldr/49/
 
 IANA Language Subtag Registry macrolanguage relationships, and IANA IPP media
 registrations for ISO 216 A/B paper dimensions. Registry facts are public domain.

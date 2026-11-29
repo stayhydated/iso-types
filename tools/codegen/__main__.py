@@ -20,7 +20,7 @@ from . import render_supplemental
 from .preferences import render_regional
 from .unit_preferences import build_usage_catalog, render as render_unit_preferences
 from .language_relations import render as render_language_relations
-from . import contacts, localization
+from . import contacts, localization, releases
 from . import numbering, registries, paper, language_groups, locations, trade, iban
 
 DATA = ROOT / "data"
@@ -55,10 +55,17 @@ def import_iso(checkout: Path) -> None:
     plan.apply(check=False)
 
 
+def verify_releases(current: dict, registry: dict) -> None:
+    pins = releases.verify_pins(current)
+    releases.verify_agreement(pins, releases.locked_packages(ROOT))
+    releases.verify_cldr_archives(registry, pins["cldr"]["version"])
+
+
 def generate(*, check: bool) -> None:
     verify_sources(DATA)
     registry = registries.verify_sources(DATA)
     policy = CurrentData(DATA)
+    verify_releases(policy.provenance, registry)
     localization.validate_inputs(DATA, registry, policy.provenance)
     supplemental = name_requests(DATA)
     snapshot = extract_icu("--stdout", supplemental)
@@ -139,9 +146,15 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="verify all generated outputs without writing")
+    mode.add_argument("--check-releases", action="store_true", help="verify input pins against locked runtime releases")
     mode.add_argument("--import-data", type=Path, metavar="CHECKOUT", help="import an iso-codes checkout before generation")
     args = parser.parse_args()
     try:
+        if args.check_releases:
+            verify_releases(read_json(DATA / "current/provenance.json"),
+                            read_json(DATA / "registries/provenance.json"))
+            print("CLDR, IANA tz, and libphonenumber pins match the locked runtime data")
+            return 0
         if args.import_data is not None:
             import_iso(args.import_data)
         generate(check=args.check)
