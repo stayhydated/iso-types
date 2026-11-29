@@ -1,12 +1,16 @@
 name: CI
 on:
-  push:
   pull_request:
+  push:
+    branches: [master]
 permissions:
   contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      CARGO_TERM_COLOR: always
+      SCCACHE_CONF: ${{ github.workspace }}/.github/sccache.toml
     steps:
       - uses: actions/checkout@v7
         with:

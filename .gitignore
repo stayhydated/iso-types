@@ -2,6 +2,9 @@
 __pycache__/
 .rumdl_cache/
 .es-fluent/
+.env
+.expanded.rs
+*.snap.new
 /web/dist/
 /web/public/book/
 /web/public/llms/
