@@ -37,7 +37,7 @@ The optional ICU conversion APIs use the pinned ICU4X 2.4 release.
 | `language-relations` | No | Language/country/script associations, population metadata, macrolanguage membership, and ICU directionality. Enables `639-1`, `3166-1`, `15924`, and `icu`. |
 | `time-zones` | No | `TimeZoneId`: 419 IANA time zones including UTC, country associations, and Jiff's bundled rules. Enables `3166-1`. |
 | `time-zone-localization` | No | ICU time-zone conversions and localized location names. Enables `time-zones` and `icu`. |
-| `calling-codes` | No | `CallingCode`: 215 telephone prefixes, country associations, and global service prefixes. Enables `3166-1`. |
+| `calling-codes` | No | `CallingCode`: 215 telephone prefixes, country associations, and global service prefixes. `CallingCode::split_prefix` returns the code and borrowed remainder of an international number. Enables `3166-1`. |
 | `phone-numbers` | No | Re-export `phonenumber` and convert country identifiers for parsing and validation. Enables `calling-codes`. |
 | `addresses` | No | Address templates, required fields, postal data, typed Fluent labels, and language overrides. Enables `3166-1`. |
 | `numbering-systems` | No | `NumberingSystem` and inherited CLDR locale numbering preferences. Enables `locales`. |
@@ -49,7 +49,8 @@ The optional ICU conversion APIs use the pinned ICU4X 2.4 release.
 | `packaging` | No | `PackagingType`: 405 current UNECE Rec 21 package codes. |
 
 Catalogs cover a dated selection of current, commonly used codes. Save
-`code()` for persistence and use `english_name()` for a locale-independent English label.
+`code()` for persistence and use `english_name()` for a locale-independent
+English label.
 When rendering through an es-fluent manager, `fluent` uses the selected locale
 and falls back to English for missing names. [Catalog locale coverage][coverage]
 

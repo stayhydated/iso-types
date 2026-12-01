@@ -308,6 +308,21 @@ fn shared_and_global_calling_codes_keep_many_to_many_associations() {
     }
 }
 
+#[cfg(feature = "calling-codes")]
+#[test]
+fn international_prefixes_round_trip_with_a_borrowed_remainder() {
+    use iso_types::{CallingCode, VariantArray as _};
+
+    for &code in CallingCode::VARIANTS {
+        assert_eq!(CallingCode::split_prefix(code.code()), Some((code, "")));
+        let input = format!("{}01234x56", code.code());
+        assert_eq!(CallingCode::split_prefix(&input), Some((code, "01234x56")));
+    }
+    for unknown in ["", "+", "123456", "+01234", "+9991234", "+３５８"] {
+        assert_eq!(CallingCode::split_prefix(unknown), None);
+    }
+}
+
 #[cfg(feature = "phone-numbers")]
 #[test]
 fn phone_region_conversion_integrates_with_real_parsing_and_validation() {
