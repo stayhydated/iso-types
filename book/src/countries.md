@@ -45,3 +45,19 @@ so users can select the currency or zone that fits their situation.
 The currency page shows current tender and lets you inspect precision and
 cash-rounding metadata. The time-zone page selects a country-associated IANA
 zone and uses Jiff to convert an explicit instant, including daylight saving.
+
+## Split an international telephone prefix
+
+With the `calling-codes` feature, use `CallingCode::split_prefix` on a number
+beginning with `+`. The remainder preserves leading zeroes and extensions.
+Use `countries()` on the result when a country picker needs geographic entries.
+Shared codes can have multiple countries, and global services have an empty
+country list.
+
+```rust
+use iso_types::CallingCode;
+
+let (code, number) = CallingCode::split_prefix("+35809123x42").unwrap();
+assert_eq!(code, CallingCode::C358);
+assert_eq!(number, "09123x42");
+```
