@@ -75,6 +75,7 @@ ui-PhoneNumber = Numéro de téléphone
 ui-InvalidPhone = Le numéro est invalide ou ne peut pas être analysé pour cette région.
 ui-SharedCountries = Pays partageant cet indicatif
 ui-GlobalCode = Indicatif de service mondial
+ui-OutsideCountryCatalog = Région absente du catalogue des pays
 ui-CatalogsIntro = Parcourez tous les catalogues et analysez un code canonique ou un alias accepté. Les sous-ensembles utilisent les mêmes API Strum.
 ui-Catalog = Catalogue
 # es-fluent: same-as-fallback
