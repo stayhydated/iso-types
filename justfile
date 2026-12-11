@@ -22,7 +22,7 @@ format-check:
 
 # Test default, minimal, and complete catalog/Fluent configurations.
 test:
-    cargo test --workspace --locked
+    cargo test -p iso-types --locked
     cargo test -p iso-types --no-default-features --locked
     cargo test --workspace --all-features --locked
 
