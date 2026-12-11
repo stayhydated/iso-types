@@ -1,15 +1,14 @@
 """Build finite geographic and time-zone catalogs from pinned source records."""
 
 from collections import defaultdict
-import json
 from pathlib import Path
 
-from .catalog import Catalog, CatalogSpec, Entry
+from .catalog import Catalog, CatalogSpec, Entry, read_json
 from .relations import variant_name
 
 
 def m49_rows(data: Path) -> list[dict]:
-    rows = json.loads((data / "current/m49.json").read_text())["rows"]
+    rows = read_json(data / "current/m49.json")["rows"]
     codes = [row["alpha_2"] for row in rows]
     if len(set(codes)) != len(codes):
         raise ValueError("duplicate UN M49 country")
@@ -35,7 +34,7 @@ def region_records(data: Path) -> dict[str, dict]:
 def zone_records(data: Path) -> dict[str, tuple[str, ...]]:
     owners = defaultdict(set)
     for filename in ("zone.tab", "zone1970.tab"):
-        for line in (data / "current" / filename).read_text().splitlines():
+        for line in (data / "current" / filename).read_text(encoding="utf-8").splitlines():
             if not line or line.startswith("#"):
                 continue
             countries, _, code, *_ = line.split("\t")

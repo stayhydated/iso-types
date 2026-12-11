@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tools.codegen.catalog import Catalog, CatalogSpec, Entry
+from tools.codegen.catalog import Catalog, CatalogSpec, Entry, build_catalogs, read_json
 from tools.codegen.localization import render_tables
 from tools.codegen.output import ROOT, OutputPlan
 from tools.codegen.policy import CurrentData, expand_range
@@ -15,8 +15,6 @@ from tools.codegen.contacts import address_rows, format_fields, phone_rows
 from tools.codegen.preferences import regional_rows
 from tools.codegen.supplemental import region_records, zone_records, build_supplemental
 from tools.codegen.unit_preferences import groups, preference_rows
-from tools.codegen.catalog import build_catalogs
-import json
 
 
 class RangeTests(unittest.TestCase):
@@ -107,7 +105,7 @@ class SupplementalTests(unittest.TestCase):
     def test_sources_preserve_complete_relationships_and_country_defaults(self):
         data = ROOT / "data"
         policy = CurrentData(data)
-        snapshot = json.loads((data / "icu/english.json").read_text())
+        snapshot = read_json(data / "icu/english.json")
         catalogs = build_catalogs(data, policy, snapshot["catalogs"])
         countries = next(c for c in catalogs if c.spec.standard == "3166-1")
         preferences = dict(zip((e.code for e in countries.entries), regional_rows(data, countries)))
@@ -132,6 +130,7 @@ class SupplementalTests(unittest.TestCase):
             format_fields("%?")
         rows = address_rows(ROOT / "data")
         self.assertEqual(len(rows), 249)
+        self.assertIn({"field": "C", "lang": "zh-HK", "label": "地區"}, rows["HK"]["label_overrides"])
         self.assertEqual(rows["MY"]["sublocality_name_type"], "village_township")
         self.assertTrue({"T", "F", "L"} <= set(rows["IN"]["fields"]))
         self.assertEqual(rows["SY"]["require"], "AC")

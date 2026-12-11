@@ -5,7 +5,7 @@ import json
 import re
 import xml.etree.ElementTree as ET
 
-from .catalog import Catalog, CatalogSpec, Entry
+from .catalog import Catalog, CatalogSpec, Entry, read_json
 from .output import GENERATED
 from .relations import variant_name
 from .render import slice_table, value_table
@@ -80,10 +80,10 @@ def format_fields(format):
 
 
 def address_rows(data):
-    live = json.loads((data / "current/addresses.json").read_text())
+    live = read_json(data / "current/addresses.json")
     # RegionDataConstants is a generated set of JSON literals joined by Java's `+`.
     # Parse that constrained data format, including its newer field and label metadata.
-    text = (data / "current/RegionDataConstants.java").read_text()
+    text = (data / "current/RegionDataConstants.java").read_text(encoding="utf-8")
     constants = {}
     pattern = r'map\.put\(\s*"([A-Z]{2})",\s*((?:"(?:\\.|[^"\\])*"\s*\+?\s*)+)\);'
     for match in re.finditer(pattern, text):

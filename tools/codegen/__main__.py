@@ -137,7 +137,7 @@ def generate(*, check: bool) -> None:
 
 def extract_icu(mode: str, requests: dict) -> dict:
     command = ["cargo", "run", "--quiet", "-p", "iso-types-icu-data", "--locked", "--", mode]
-    extracted = subprocess.run(command, cwd=ROOT, check=True, capture_output=True, text=True,
+    extracted = subprocess.run(command, cwd=ROOT, check=True, capture_output=True, encoding="utf-8",
                                input=json.dumps(requests))
     return json.loads(extracted.stdout)
 
