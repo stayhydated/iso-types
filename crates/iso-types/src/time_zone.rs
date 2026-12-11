@@ -3,7 +3,8 @@ use crate::TimeZoneId;
 impl TimeZoneId {
     /// Load transition rules from Jiff's bundled IANA database.
     pub fn time_zone(self) -> Result<jiff::tz::TimeZone, jiff::Error> {
-        jiff::tz::TimeZone::get(self.code())
+        // Another dependency can enable system zoneinfo on Jiff's global database.
+        jiff::tz::TimeZoneDatabase::bundled().get(self.code())
     }
 
     /// Convert an instant to this zone, using Jiff's transition rules.

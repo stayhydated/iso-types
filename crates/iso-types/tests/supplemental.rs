@@ -11,8 +11,10 @@ fn all_selected_zones_load_in_jiff_and_country_navigation_is_closed() {
     let ny = TimeZoneId::AmericaNewYork;
     assert_eq!(ny.at(winter).unwrap().offset().seconds(), -5 * 3600);
     assert_eq!(ny.at(summer).unwrap().offset().seconds(), -4 * 3600);
+    let bundled = iso_types::jiff::tz::TimeZoneDatabase::bundled();
     for &zone in TimeZoneId::VARIANTS {
         let rules = zone.time_zone().unwrap();
+        assert_eq!(rules, bundled.get(zone.code()).unwrap(), "{}", zone.code());
         assert_eq!(TimeZoneId::try_from(&rules).unwrap(), zone);
         for &country in zone.countries() {
             assert!(country.time_zones().contains(&zone));
@@ -31,7 +33,8 @@ fn all_selected_zones_load_in_jiff_and_country_navigation_is_closed() {
 #[cfg(feature = "time-zones")]
 #[test]
 fn backward_zone_links_resolve_to_catalog_codes() {
-    use iso_types::{TimeZoneId, jiff::tz::TimeZone};
+    use iso_types::{TimeZoneId, jiff::tz::TimeZoneDatabase};
+    let bundled = TimeZoneDatabase::bundled();
     for (alias, canonical) in [
         ("Asia/Calcutta", "Asia/Kolkata"),
         ("US/Eastern", "America/New_York"),
@@ -39,7 +42,7 @@ fn backward_zone_links_resolve_to_catalog_codes() {
         let zone = alias.parse::<TimeZoneId>().unwrap();
         assert_eq!(zone.code(), canonical);
         assert_eq!(
-            TimeZoneId::try_from(&TimeZone::get(alias).unwrap()).unwrap(),
+            TimeZoneId::try_from(&bundled.get(alias).unwrap()).unwrap(),
             zone
         );
     }
