@@ -272,6 +272,21 @@ fn language_graph_and_direction_use_the_common_scope_and_icu() {
 
 #[cfg(all(feature = "language-relations", feature = "639-2", feature = "639-3"))]
 #[test]
+fn selected_three_letter_languages_keep_relations_despite_legacy_short_forms() {
+    use iso_types::{Iso3166_1 as Country, Iso6392, Iso6393, Iso15924 as Script};
+
+    // CLDR maps tgl to fil and hbs to sr-Latn, but marks tl and sh as legacy.
+    assert!(Country::Ph.languages_6392().contains(&Iso6392::Tgl));
+    assert!(Country::Ph.languages_6393().contains(&Iso6393::Tgl));
+    assert!(Iso6392::Tgl.scripts().contains(&Script::Latn));
+    assert!(Iso6393::Tgl.scripts().contains(&Script::Latn));
+    assert!(Iso6393::Hbs.countries().contains(&Country::Rs));
+    assert!(Iso6393::Hbs.scripts().contains(&Script::Latn));
+    assert!(!Iso6393::Hbs.countries().contains(&Country::Ph));
+}
+
+#[cfg(all(feature = "language-relations", feature = "639-2", feature = "639-3"))]
+#[test]
 fn three_letter_language_relationships_cover_their_complete_selected_catalogs() {
     use iso_types::{Iso3166_1, Iso6392, Iso6393, VariantArray as _};
     for &country in Iso3166_1::VARIANTS {

@@ -100,7 +100,9 @@ pub struct LanguageUsage {
         language_catalog = by_id[standard]
         by_language = {}
         for e in language_catalog.entries:
-            language = policy.language(e.metadata.get("alpha_2", e.code))
+            # Use the same code as catalog selection. A current three-letter
+            # code can have a legacy alpha-2 alias that policy rejects.
+            language = policy.language(e.code)
             by_language.setdefault(language, []).append(e)
         language_countries = defaultdict(list)
         country_languages = {}
@@ -111,7 +113,7 @@ pub struct LanguageUsage {
                 language_countries[e.code].append(country)
         lt = f"crate::{language_catalog.spec.type_name}"
         methods = slice_table("countries", "crate::Iso3166_1", [language_countries[e.code] for e in language_catalog.entries])
-        methods += slice_table("scripts", "crate::Iso15924", [tuple(script[c] for c in sorted(script_codes[policy.language(e.metadata.get('alpha_2', e.code))])) for e in language_catalog.entries])
+        methods += slice_table("scripts", "crate::Iso15924", [tuple(script[c] for c in sorted(script_codes[policy.language(e.code)])) for e in language_catalog.entries])
         output += f'#[cfg(feature = "{standard}")]\nimpl {lt} {{\n{methods}}}\n'
         output += f'#[cfg(feature = "{standard}")]\nimpl crate::Iso3166_1 {{\n'
         output += '    /// Languages recorded in CLDR territory data, filtered to the current/common catalog.\n'
