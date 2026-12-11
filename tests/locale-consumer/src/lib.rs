@@ -52,6 +52,24 @@ mod tests {
     use es_fluent_manager_core::I18nModuleRegistration;
 
     #[test]
+    fn subset_errors_preserve_the_rejected_spelling() {
+        assert_eq!("840".parse::<Payments>().unwrap(), Payments::Usd);
+        for input in ["978", "EUR", "invalid!"] {
+            assert_eq!(
+                input.parse::<Payments>().unwrap_err(),
+                codes::ParseIsoCodeError {
+                    standard: "4217",
+                    input: input.to_owned(),
+                }
+            );
+        }
+        assert_eq!(
+            Payments::try_from(codes::Iso4217::Eur).unwrap_err().input,
+            "EUR"
+        );
+    }
+
+    #[test]
     fn country_and_category_filters_work_through_the_renamed_facade() {
         assert_eq!(UsSubdivisions::COUNT, 51);
         assert!(

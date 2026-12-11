@@ -65,7 +65,13 @@ pub(super) fn emit(model: &Model) -> TokenStream {
         impl ::std::str::FromStr for #name {
             type Err = #root::ParseIsoCodeError;
             fn from_str(input: &str) -> ::core::result::Result<Self, #root::ParseIsoCodeError> {
-                <Self as ::core::convert::TryFrom<#root::#typename>>::try_from(input.parse::<#root::#typename>()?)
+                let value = input.parse::<#root::#typename>()?;
+                <Self as ::core::convert::TryFrom<#root::#typename>>::try_from(value)
+                    .map_err(|mut error| {
+                        // Conversion only sees the canonical code, but the caller may have used an alias.
+                        input.clone_into(&mut error.input);
+                        error
+                    })
             }
         }
         impl #root::IsoCode for #name {
