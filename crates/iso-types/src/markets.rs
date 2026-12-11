@@ -233,7 +233,9 @@ impl MarketRegistry {
             if get("MARKET NAME-INSTITUTION DESCRIPTION").is_empty() {
                 return Err(invalid("MARKET NAME-INSTITUTION DESCRIPTION"));
             }
-            if reported_status == MicStatus::Expired && expiry_date.is_none() {
+            if (reported_status == MicStatus::Expired && expiry_date.is_none())
+                || expiry_date.is_some_and(|expiry| expiry < creation_date)
+            {
                 return Err(invalid("EXPIRY DATE"));
             }
             let country_code = get("ISO COUNTRY CODE (ISO 3166)");
