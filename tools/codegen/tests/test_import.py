@@ -7,9 +7,21 @@ import unittest
 from pathlib import Path
 
 from tools.codegen import __main__ as codegen
+from tools.codegen.localization import validate_inputs
 
 
 class IsoImportTests(unittest.TestCase):
+    def test_localization_inputs_must_match_the_iso_snapshot(self):
+        current = json.loads((codegen.DATA / "current/provenance.json").read_bytes())
+        registry = json.loads((codegen.DATA / "registries/provenance.json").read_bytes())
+        validate_inputs(codegen.DATA, registry, current)
+        for name in ("catalog-gettext.zip", "iso_639-5.json"):
+            with self.subTest(name=name):
+                files = registry["files"].copy()
+                files[name] = {**files[name], "revision": "0" * 40}
+                with self.assertRaisesRegex(ValueError, f"{name} must match the pinned iso-codes revision"):
+                    validate_inputs(codegen.DATA, {"files": files}, current)
+
     def test_import_uses_committed_files_even_in_a_modified_checkout(self):
         with tempfile.TemporaryDirectory() as temporary:
             checkout = Path(temporary) / "checkout"
