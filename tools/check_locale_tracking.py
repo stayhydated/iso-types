@@ -17,7 +17,7 @@ CARGO = os.environ.get("CARGO", "cargo")
 
 def fluent_build_version():
     metadata = json.loads(subprocess.check_output(
-        [CARGO, "metadata", "--format-version=1", "--locked"], cwd=ROOT, text=True,
+        [CARGO, "metadata", "--format-version=1", "--locked"], cwd=ROOT,
     ))
     packages = {}
     crates_io = "registry+https://github.com/rust-lang/crates.io-index"
