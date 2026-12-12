@@ -55,10 +55,17 @@ def import_subdivisions(data, source, configured, provenance, plan, *, parents=N
     plan.add(data / 'registries' / name, output)
 
 
-def import_gettext(data, checkout, configured, provenance, plan):
-    revision = subprocess.check_output(
-        ['git', '-C', str(checkout), 'rev-parse', 'HEAD'], text=True,
+def iso_revision(checkout: Path) -> str:
+    return subprocess.check_output(
+        ['git', '-C', str(checkout), 'rev-parse', 'HEAD'], encoding='ascii',
     ).strip()
+
+
+def import_gettext(data, checkout, configured, provenance, plan, *, revision):
+    tracked = set(subprocess.check_output(
+        ['git', '-C', str(checkout), 'ls-tree', '-r', '--name-only', revision,
+         '--', 'iso_3166-2', 'iso_639-5'], encoding='utf-8',
+    ).splitlines())
     locales = {
         locale for tag, options in configured.items()
         for locale in localization.gettext_locales(tag, options)
@@ -68,8 +75,7 @@ def import_gettext(data, checkout, configured, provenance, plan):
     for standard in ['3166-2', '639-5']:
         for locale in sorted(locales):
             key = f'iso_{standard}/{locale}.po'
-            path = checkout / key
-            if path.is_file():
+            if key in tracked:
                 source = subprocess.check_output(['git', '-C', str(checkout), 'show', f'{revision}:{key}'])
                 members[key.removesuffix('.po') + '.mo'] = subprocess.check_output(
                     ['msgfmt', '-o', '-', '-'], input=source,
@@ -112,7 +118,8 @@ def main():
     if args.cldr:
         import_subdivisions(data, args.cldr.read_bytes(), configured, provenance, plan)
     if args.iso_codes:
-        import_gettext(data, args.iso_codes, configured, provenance, plan)
+        import_gettext(data, args.iso_codes, configured, provenance, plan,
+                       revision=iso_revision(args.iso_codes))
     plan.add(path, json.dumps(provenance, ensure_ascii=False, indent=2) + '\n')
     plan.apply(check=False)
 

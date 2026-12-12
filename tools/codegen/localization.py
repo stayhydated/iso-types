@@ -164,8 +164,9 @@ def validate_inputs(data, provenance, current):
         if files[name]['release'] != current['release']:
             raise ValueError(f'{name} must match the pinned CLDR release')
     revision = read_json(data / 'iso/provenance.json')['revision']
-    if files['catalog-gettext.zip']['revision'] != revision:
-        raise ValueError('catalog-gettext.zip must match the pinned iso-codes revision')
+    for name in ('catalog-gettext.zip', 'iso_639-5.json'):
+        if files[name].get('revision') != revision:
+            raise ValueError(f'{name} must match the pinned iso-codes revision')
 
 
 def build(data, catalogs, localized, configured):

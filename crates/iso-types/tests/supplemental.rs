@@ -11,8 +11,10 @@ fn all_selected_zones_load_in_jiff_and_country_navigation_is_closed() {
     let ny = TimeZoneId::AmericaNewYork;
     assert_eq!(ny.at(winter).unwrap().offset().seconds(), -5 * 3600);
     assert_eq!(ny.at(summer).unwrap().offset().seconds(), -4 * 3600);
+    let bundled = iso_types::jiff::tz::TimeZoneDatabase::bundled();
     for &zone in TimeZoneId::VARIANTS {
         let rules = zone.time_zone().unwrap();
+        assert_eq!(rules, bundled.get(zone.code()).unwrap(), "{}", zone.code());
         assert_eq!(TimeZoneId::try_from(&rules).unwrap(), zone);
         for &country in zone.countries() {
             assert!(country.time_zones().contains(&zone));
@@ -31,7 +33,8 @@ fn all_selected_zones_load_in_jiff_and_country_navigation_is_closed() {
 #[cfg(feature = "time-zones")]
 #[test]
 fn backward_zone_links_resolve_to_catalog_codes() {
-    use iso_types::{TimeZoneId, jiff::tz::TimeZone};
+    use iso_types::{TimeZoneId, jiff::tz::TimeZoneDatabase};
+    let bundled = TimeZoneDatabase::bundled();
     for (alias, canonical) in [
         ("Asia/Calcutta", "Asia/Kolkata"),
         ("US/Eastern", "America/New_York"),
@@ -39,7 +42,7 @@ fn backward_zone_links_resolve_to_catalog_codes() {
         let zone = alias.parse::<TimeZoneId>().unwrap();
         assert_eq!(zone.code(), canonical);
         assert_eq!(
-            TimeZoneId::try_from(&TimeZone::get(alias).unwrap()).unwrap(),
+            TimeZoneId::try_from(&bundled.get(alias).unwrap()).unwrap(),
             zone
         );
     }
@@ -265,6 +268,21 @@ fn language_graph_and_direction_use_the_common_scope_and_icu() {
             assert!(script.languages().contains(&language));
         }
     }
+}
+
+#[cfg(all(feature = "language-relations", feature = "639-2", feature = "639-3"))]
+#[test]
+fn selected_three_letter_languages_keep_relations_despite_legacy_short_forms() {
+    use iso_types::{Iso3166_1 as Country, Iso6392, Iso6393, Iso15924 as Script};
+
+    // CLDR maps tgl to fil and hbs to sr-Latn, but marks tl and sh as legacy.
+    assert!(Country::Ph.languages_6392().contains(&Iso6392::Tgl));
+    assert!(Country::Ph.languages_6393().contains(&Iso6393::Tgl));
+    assert!(Iso6392::Tgl.scripts().contains(&Script::Latn));
+    assert!(Iso6393::Tgl.scripts().contains(&Script::Latn));
+    assert!(Iso6393::Hbs.countries().contains(&Country::Rs));
+    assert!(Iso6393::Hbs.scripts().contains(&Script::Latn));
+    assert!(!Iso6393::Hbs.countries().contains(&Country::Ph));
 }
 
 #[cfg(all(feature = "language-relations", feature = "639-2", feature = "639-3"))]

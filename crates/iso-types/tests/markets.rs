@@ -68,3 +68,17 @@ fn quoted_csv_and_diagnostics_use_real_records() {
         Err(MarketRegistryError::MissingColumn(_))
     ));
 }
+
+#[test]
+fn expiry_before_creation_is_invalid_even_when_the_record_is_filtered_out() {
+    let as_of = "20240301".parse().unwrap();
+    let text = format!("{HEADER}AAAA,AAAA,OPRT,Example,US,EXPIRED,20240229,,,20240228\n");
+    assert!(matches!(
+        MarketRegistry::from_csv(text.as_bytes(), as_of),
+        Err(MarketRegistryError::InvalidRecord {
+            row: 2,
+            field: "EXPIRY DATE",
+            value,
+        }) if value == "20240228"
+    ));
+}

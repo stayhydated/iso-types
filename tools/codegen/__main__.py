@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from ..import_catalog_localization import import_gettext
+from ..import_catalog_localization import import_gettext, iso_revision
 from .catalog import SPECS, build_catalogs, read_json, verify_sources
 from .output import ROOT, OutputPlan
 from .rust import format_rust
@@ -29,28 +29,28 @@ MACROS = ROOT / "crates/iso-types-macros"
 FTL = TYPES / "i18n/en/iso-types"
 
 
-def import_iso(checkout: Path) -> None:
+def import_iso(checkout: Path, data: Path = DATA) -> None:
+    revision = iso_revision(checkout)
     sources = sorted({spec.source for spec in SPECS} - {"finite"})
     plan = OutputPlan()
     hashes = {}
     for source in sources:
         name = f"iso_{source}.json"
-        content = (checkout / "data" / name).read_bytes()
+        content = subprocess.check_output(
+            ["git", "-C", str(checkout), "show", f"{revision}:data/{name}"],
+        )
         json.loads(content)
-        plan.add(DATA / "iso" / name, content)
+        plan.add(data / "iso" / name, content)
         hashes[name] = hashlib.sha256(content).hexdigest()
-    revision = subprocess.check_output(
-        ["git", "-C", str(checkout), "rev-parse", "HEAD"], text=True,
-    ).strip()
     provenance = {
         "source": "https://salsa.debian.org/iso-codes-team/iso-codes",
         "revision": revision,
         "sha256": hashes,
     }
-    plan.add(DATA / "iso/provenance.json", json.dumps(provenance, indent=2) + "\n")
-    registry_path = DATA / "registries/provenance.json"
+    plan.add(data / "iso/provenance.json", json.dumps(provenance, indent=2) + "\n")
+    registry_path = data / "registries/provenance.json"
     registry = read_json(registry_path)
-    import_gettext(DATA, checkout, localization.targets(DATA), registry, plan)
+    import_gettext(data, checkout, localization.targets(data), registry, plan, revision=revision)
     plan.add(registry_path, json.dumps(registry, ensure_ascii=False, indent=2) + "\n")
     plan.apply(check=False)
 
@@ -137,7 +137,7 @@ def generate(*, check: bool) -> None:
 
 def extract_icu(mode: str, requests: dict) -> dict:
     command = ["cargo", "run", "--quiet", "-p", "iso-types-icu-data", "--locked", "--", mode]
-    extracted = subprocess.run(command, cwd=ROOT, check=True, capture_output=True, text=True,
+    extracted = subprocess.run(command, cwd=ROOT, check=True, capture_output=True, encoding="utf-8",
                                input=json.dumps(requests))
     return json.loads(extracted.stdout)
 
@@ -147,7 +147,7 @@ def main() -> int:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="verify all generated outputs without writing")
     mode.add_argument("--check-releases", action="store_true", help="verify input pins against locked runtime releases")
-    mode.add_argument("--import-data", type=Path, metavar="CHECKOUT", help="import an iso-codes checkout before generation")
+    mode.add_argument("--import-data", type=Path, metavar="CHECKOUT", help="import the committed HEAD of an iso-codes checkout before generation")
     args = parser.parse_args()
     try:
         if args.check_releases:

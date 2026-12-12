@@ -134,7 +134,7 @@ def verify_cldr_archives(registry: dict, version: str) -> None:
 def locked_packages(root: Path) -> list[dict]:
     return json.loads(subprocess.run(
         [os.environ.get("CARGO", "cargo"), "metadata", "--format-version", "1", "--locked", "--all-features"],
-        cwd=root, check=True, capture_output=True, text=True,
+        cwd=root, check=True, capture_output=True, encoding="utf-8",
     ).stdout)["packages"]
 
 

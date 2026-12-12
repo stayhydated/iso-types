@@ -13,6 +13,7 @@ use crate::{
 struct ParsedPhone {
     number: String,
     country: Option<Country>,
+    calling_code: u16,
 }
 
 fn parse_phone(country: Country, input: &str) -> Result<ParsedPhone, Ui> {
@@ -29,11 +30,20 @@ fn parse_phone(country: Country, input: &str) -> Result<ParsedPhone, Ui> {
     }
     Ok(ParsedPhone {
         number: phone.format().mode(phonenumber::Mode::E164).to_string(),
+        calling_code: phone.country().code(),
         country: phone
             .country()
             .id()
             .and_then(|id| Country::try_from(id).ok()),
     })
+}
+
+fn region_fallback(code: u16) -> Ui {
+    // Only the non-geographic region 001 denotes a global service.
+    match phonenumber::metadata::DATABASE.region(&code).as_deref() {
+        Some(["001"]) => Ui::GlobalCode,
+        _ => Ui::OutsideCountryCatalog,
+    }
 }
 
 #[component]
@@ -68,7 +78,7 @@ pub(crate) fn Demo() -> Element {
                     div { class: "catalog-identity phone-result", aria_live: "polite",
                         img { src: parsed.country.map_or_else(|| visuals::icon(visuals::Icon::Globe), visuals::for_value), alt: "", aria_hidden: "true", width: 56, height: 56 }
                         div { small { "{i18n.localize_message(&Ui::Result)}" } strong { "{parsed.number}" }
-                            span { "{i18n.localize_message(&Ui::DetectedCountry)}: {parsed.country.map_or_else(|| i18n.localize_message(&Ui::GlobalCode), |country| i18n.localize_message(&country))}" }
+                            span { "{i18n.localize_message(&Ui::DetectedCountry)}: {parsed.country.map_or_else(|| i18n.localize_message(&region_fallback(parsed.calling_code)), |country| i18n.localize_message(&country))}" }
                         }
                     }
                 },
@@ -76,7 +86,7 @@ pub(crate) fn Demo() -> Element {
             }
             dl { class: "fact-grid", aria_live: "polite",
                 CatalogFact::<CallingCode> { label: Ui::CallingCodes, values: country().calling_codes().to_vec() }
-                if calling_code().countries().is_empty() { Fact { label: Ui::SharedCountries, value: i18n.localize_message(&Ui::GlobalCode) } }
+                if calling_code().countries().is_empty() { Fact { label: Ui::SharedCountries, value: i18n.localize_message(&region_fallback(calling_code().number())) } }
                 else { CatalogFact::<Country> { label: Ui::SharedCountries, values: calling_code().countries().to_vec() } }
             }
 
@@ -87,6 +97,23 @@ pub(crate) fn Demo() -> Element {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn geographic_codes_outside_the_catalog_are_not_global_services() {
+        for code in [CallingCode::C247, CallingCode::C383] {
+            assert!(code.countries().is_empty());
+            assert_eq!(region_fallback(code.number()), Ui::OutsideCountryCatalog);
+        }
+        // Ascension Island fixed-line example from the pinned phone metadata.
+        let ascension = parse_phone(Country::Us, "+24762889").unwrap();
+        assert_eq!(ascension.country, None);
+        assert_eq!(
+            region_fallback(ascension.calling_code),
+            Ui::OutsideCountryCatalog
+        );
+        let global = parse_phone(Country::Us, "+80012345678").unwrap();
+        assert_eq!(region_fallback(global.calling_code), Ui::GlobalCode);
+    }
+
     #[test]
     fn sample_number_uses_selected_region_and_rejects_invalid_input() {
         assert_eq!(

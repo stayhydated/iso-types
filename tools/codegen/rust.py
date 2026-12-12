@@ -21,7 +21,7 @@ def format_rust(source: str) -> str:
     result = subprocess.run(
         ["rustfmt", "--edition", "2024", "--emit", "stdout"],
         input=source,
-        text=True,
+        encoding="utf-8",
         capture_output=True,
         check=True,
     )

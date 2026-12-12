@@ -29,7 +29,7 @@ label display their English name. To use catalog labels in your own app, see
 ## Run the gallery locally
 
 From a repository checkout, use the pinned Rust toolchain, its
-`wasm32-unknown-unknown` target, Dioxus CLI 0.7.10, `just`, and Bun.
+`wasm32-unknown-unknown` target, Dioxus CLI 0.7.12, `just`, and Bun.
 
 ```sh
 just web-build

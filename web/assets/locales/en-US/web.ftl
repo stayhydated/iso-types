@@ -57,6 +57,7 @@ ui-FirstWeekday = First weekday
 ui-FromUnit = From unit
 ui-GeographyIntro = Choose a country, then one of its subdivisions. Canada includes provinces and territories; the US includes states and DC.
 ui-GlobalCode = Global service code
+ui-OutsideCountryCatalog = Region outside the country catalog
 ui-HourCycle = Hour cycle
 ui-IncompatibleUnits = These units cannot be converted.
 ui-Instant = UTC instant (RFC 3339)

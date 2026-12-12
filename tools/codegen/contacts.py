@@ -5,7 +5,7 @@ import json
 import re
 import xml.etree.ElementTree as ET
 
-from .catalog import Catalog, CatalogSpec, Entry
+from .catalog import Catalog, CatalogSpec, Entry, read_json
 from .output import GENERATED
 from .relations import variant_name
 from .render import slice_table, value_table
@@ -30,11 +30,17 @@ LABELS = {
 
 
 def phone_rows(data):
-    rows = ET.parse(data / "current/PhoneNumberMetadata.xml").findall(".//territory")
-    for row in rows:
+    source = data / "current/PhoneNumberMetadata.xml"
+    rows = ET.parse(source).findall(".//territory")
+    for index, row in enumerate(rows, 1):
+        territory = row.get("id")
+        if not territory:
+            raise ValueError(f"{source.name}: territory #{index} is missing id")
         code = row.get("countryCode")
+        if not code:
+            raise ValueError(f"{source.name}: territory {territory} is missing countryCode")
         if not code.isdigit() or not 1 <= int(code) <= 999:
-            raise ValueError(f"invalid telephone calling code: {code}")
+            raise ValueError(f"{source.name}: territory {territory} has invalid telephone calling code: {code}")
     return rows
 
 
@@ -80,10 +86,10 @@ def format_fields(format):
 
 
 def address_rows(data):
-    live = json.loads((data / "current/addresses.json").read_text())
+    live = read_json(data / "current/addresses.json")
     # RegionDataConstants is a generated set of JSON literals joined by Java's `+`.
     # Parse that constrained data format, including its newer field and label metadata.
-    text = (data / "current/RegionDataConstants.java").read_text()
+    text = (data / "current/RegionDataConstants.java").read_text(encoding="utf-8")
     constants = {}
     pattern = r'map\.put\(\s*"([A-Z]{2})",\s*((?:"(?:\\.|[^"\\])*"\s*\+?\s*)+)\);'
     for match in re.finditer(pattern, text):

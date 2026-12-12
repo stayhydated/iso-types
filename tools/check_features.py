@@ -20,6 +20,10 @@ def main():
     for feature in FEATURES:
         subprocess.run(["cargo", "test", "-p", "iso-types", "--no-default-features",
                         "--features", feature, "--locked"], cwd=ROOT, check=True)
+    # A consumer may also enable Jiff's system database through feature unification.
+    subprocess.run(["cargo", "test", "-p", "iso-types", "--no-default-features",
+                    "--features", "time-zones,jiff/tzdb-zoneinfo", "--test", "supplemental",
+                    "--locked"], cwd=ROOT, check=True)
     for flags in ([], ["--features", "subdivisions"]):
         subprocess.run(["cargo", "test", "-p", "iso-types-locations", *flags,
                         "--locked"], cwd=ROOT, check=True)

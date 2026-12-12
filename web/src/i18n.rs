@@ -101,6 +101,7 @@ pub(crate) enum Ui {
     InvalidPhone,
     SharedCountries,
     GlobalCode,
+    OutsideCountryCatalog,
     CatalogsIntro,
     Catalog,
     Code,
