@@ -1,7 +1,8 @@
 #![cfg(feature = "10383")]
 
 use iso_types::{
-    Iso3166_1 as Country, Iso10383, MarketRegistry, MarketRegistryError, MicDate, MicStatus,
+    Iso3166_1 as Country, Iso10383, MarketRecord, MarketRegistry, MarketRegistryError, MicDate,
+    MicStatus,
 };
 
 const HEADER: &str = "MIC,OPERATING MIC,OPRT/SGMT,MARKET NAME-INSTITUTION DESCRIPTION,ISO COUNTRY CODE (ISO 3166),STATUS,CREATION DATE,LAST UPDATE DATE,LAST VALIDATION DATE,EXPIRY DATE\n";
@@ -80,5 +81,73 @@ fn expiry_before_creation_is_invalid_even_when_the_record_is_filtered_out() {
             field: "EXPIRY DATE",
             value,
         }) if value == "20240228"
+    ));
+}
+
+#[test]
+fn cloned_records_preserve_named_fields_regardless_of_column_order() {
+    fn record(text: &str) -> MarketRecord {
+        let registry =
+            MarketRegistry::from_csv(text.as_bytes(), "20240229".parse().unwrap()).unwrap();
+        registry.get("AAAA".parse().unwrap()).unwrap().clone()
+    }
+
+    let row = "AAAA,AAAA,OPRT,Example,US,UPDATED,2024-02-29,,,";
+    let notes = "\"Café, \"\"quoted\"\"\nline 2\"";
+    let first = record(&format!("NOTES,{HEADER}{notes},{row}\n"));
+    let reordered = format!("{},NOTES\n{row},{notes}\n", HEADER.trim_end());
+    let last = record(&reordered);
+    assert_eq!(first.name(), "Example");
+    assert_eq!(first.field("NOTES"), Some("Café, \"quoted\"\nline 2"));
+    assert_eq!(first.field("notes"), None);
+    assert_eq!(first.field("EXPIRY DATE"), Some(""));
+    assert_eq!(first.field("CREATION DATE"), Some("2024-02-29"));
+    assert_eq!(first, last);
+    assert_eq!(format!("{first:?}"), format!("{last:?}"));
+    assert_ne!(first, record(&reordered.replace("Café", "Other")));
+    assert_ne!(first, record(&reordered.replace("2024-02-29", "20240229")));
+}
+
+#[test]
+fn duplicate_extra_headers_and_filtered_rows_keep_their_diagnostics() {
+    let as_of = "20240229".parse().unwrap();
+    let import = |text: &str| MarketRegistry::from_csv(text.as_bytes(), as_of);
+    assert!(matches!(
+        import(&format!("NOTES,NOTES,{HEADER}")),
+        Err(MarketRegistryError::DuplicateColumn(column)) if column == "NOTES"
+    ));
+
+    let future = "AAAA,AAAA,OPRT,\"Future\nmarket\",US,ACTIVE,20240301,,,\n";
+    let active = "AAAA,AAAA,OPRT,Active,US,ACTIVE,20240229,,,\n";
+    let excluded = "AAAA,AAAA,OPRT,Excluded,ZZ,ACTIVE,20240229,,,\n";
+    for filtered in [future, excluded] {
+        assert!(import(&format!("{HEADER}{filtered}")).unwrap().is_empty());
+        assert!(matches!(
+            import(&format!("{HEADER}{filtered}{active}")),
+            Err(MarketRegistryError::DuplicateCode(code)) if code.as_str() == "AAAA"
+        ));
+    }
+    let invalid = "BBBB,BBBB,OPRT,Expired,US,EXPIRED,20200101,,20230229,20240229\n";
+    assert!(matches!(
+        import(&format!("{HEADER}{future}{invalid}")),
+        Err(MarketRegistryError::InvalidRecord {
+            row: 3,
+            field: "LAST VALIDATION DATE",
+            value,
+        }) if value == "20230229"
+    ));
+}
+
+#[test]
+fn expiry_removes_the_parent_on_the_segments_creation_date() {
+    let parent = "AAAA,AAAA,OPRT,Parent,US,EXPIRED,20200101,,,20240229\n";
+    let segment = "BBBB,AAAA,SGMT,Segment,US,ACTIVE,20240229,,,\n";
+    let text = format!("{HEADER}{parent}{segment}");
+    let import = |day: &str| MarketRegistry::from_csv(text.as_bytes(), day.parse().unwrap());
+    assert_eq!(import("20240228").unwrap().len(), 1);
+    assert!(matches!(
+        import("20240229"),
+        Err(MarketRegistryError::InvalidOperatingMic { code, operating_mic })
+            if code.as_str() == "BBBB" && operating_mic.as_str() == "AAAA"
     ));
 }
