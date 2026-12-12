@@ -47,7 +47,7 @@ fn fluent(model: &Model, root: &TokenStream) -> TokenStream {
                         #root::__fluent::meta::TypeKind::Enum, stringify!(#name), VARIANTS,
                         #root::__fluent::registry::__macro::ftl_scope(env!("CARGO_PKG_NAME"), None), file!(), module_path!(), None,
                     );
-                    #root::__fluent::__inventory::submit!(#root::__fluent::registry::RegisteredFtlType(&TYPE_INFO));
+                    #root::__fluent::__inventory::submit!(#root::__fluent::registry::__register_ftl_v2(&TYPE_INFO));
                 }
             }
         } else {

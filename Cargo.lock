@@ -1601,9 +1601,9 @@ dependencies = [
 
 [[package]]
 name = "es-fluent"
-version = "0.22.0"
+version = "0.23.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0ce1b663297ff4ebb700386fcc9fdbba5776e0e14c28956744d3eaa23595a4b7"
+checksum = "495529387d99629c5bba6dc69267f128db9a3e6c34e8389ed1ab6bfdc8b33d18"
 dependencies = [
  "es-fluent-derive",
  "es-fluent-manager-core",
@@ -1615,9 +1615,9 @@ dependencies = [
 
 [[package]]
 name = "es-fluent-build"
-version = "0.22.0"
+version = "0.23.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "751eaa2a110c231d05f2782bd74ed6305f744bf3ebcf4a4cb24a8f96f0efa9e4"
+checksum = "6256bbf8cafe75920b97466dad89b5aa4183bc29b0445f71a26446d0cba10550"
 dependencies = [
  "blake3",
  "es-fluent-shared",
@@ -1628,23 +1628,24 @@ dependencies = [
 
 [[package]]
 name = "es-fluent-derive"
-version = "0.22.0"
+version = "0.23.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "840d6f7a5e63b5f8615bc8ca7f5f2d9bb52cff1aac4d9ce4ff1e3d553e0bd4a3"
+checksum = "28d008b8b3338a042701b052dc59f66fb0f2371e1b9a29b9db69357a9279a959"
 dependencies = [
  "darling 0.24.1",
  "es-fluent-derive-core",
  "es-fluent-shared",
  "proc-macro2",
  "quote",
+ "serde_json",
  "syn 3.0.10",
 ]
 
 [[package]]
 name = "es-fluent-derive-core"
-version = "0.22.0"
+version = "0.23.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7ed0e753f68fe8c350cb78a812013ba2583bccb1a6adcf928adfc927ed13f514"
+checksum = "5fbf29e25217775f6a12a574a03bbe98c20c73a98638c4eff5f1d4cd7e4d1f1b"
 dependencies = [
  "bon",
  "darling 0.24.1",
@@ -1664,9 +1665,9 @@ dependencies = [
 
 [[package]]
 name = "es-fluent-manager-core"
-version = "0.22.0"
+version = "0.23.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "320b938c96377cf2251d334e6c3233692cc087a5ca075bb9bd88856789681313"
+checksum = "3e1bafb9a3cab02a657683f93794c13b8e557e6c2d9b5ed25d8dca8bedbd6319"
 dependencies = [
  "es-fluent-shared",
  "fluent-bundle",
@@ -1680,9 +1681,9 @@ dependencies = [
 
 [[package]]
 name = "es-fluent-manager-dioxus"
-version = "0.22.0"
+version = "0.23.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "25e3d68348729454e93a5faf5fb4a025ae5888f8176ca2e5dc1b1a902671e6e9"
+checksum = "4ff6d2368556533788e51d054d9560fd401fa90619865088de9f638be75ca31d"
 dependencies = [
  "dioxus",
  "dioxus-core",
@@ -1704,9 +1705,9 @@ dependencies = [
 
 [[package]]
 name = "es-fluent-manager-embedded"
-version = "0.22.0"
+version = "0.23.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5ee2a5183418f3c49ac13a9f7418f58f87c702ec58cb90b859030925413a0eb2"
+checksum = "a47292ad011e680c6b93dcc46ad3aecd44bf61570bd002b1617d081d05f2135b"
 dependencies = [
  "es-fluent",
  "es-fluent-manager-core",
@@ -1717,9 +1718,9 @@ dependencies = [
 
 [[package]]
 name = "es-fluent-manager-macros"
-version = "0.22.0"
+version = "0.23.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "09b6321f90cf7ea4625377b5a5556df1fd1ca0ef9dfaec8ff0a020ab6cc334ef"
+checksum = "f7a0757d93d6df97a31cb54ad0751a59172101f2c30fb3811ae09a3d4bbbfddb"
 dependencies = [
  "es-fluent-derive-core",
  "es-fluent-shared",
@@ -1733,9 +1734,9 @@ dependencies = [
 
 [[package]]
 name = "es-fluent-shared"
-version = "0.22.0"
+version = "0.23.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8a9a9af614ef7fbce38e82d8efdfe1765b112c240cde21c740b1abade4cda63c"
+checksum = "cfd8766bf5591af70a1ff8787930169e2c72ebf3680cbdaa607525794701a6e3"
 dependencies = [
  "anyhow",
  "camino",
@@ -1757,9 +1758,9 @@ dependencies = [
 
 [[package]]
 name = "es-fluent-toml"
-version = "0.22.0"
+version = "0.23.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a0b0c49f84db75baa872204b1ced5f8b81bc427958e1915d2823d530140b19f7"
+checksum = "ba6b4d034c3a0af5620fb478c401d23e00d3af9ff5ff9a49090b624c44d0e18c"
 dependencies = [
  "bon",
  "es-fluent-shared",
@@ -2767,7 +2768,7 @@ checksum = "a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695"
 
 [[package]]
 name = "iso-types"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "csv",
  "es-fluent",
@@ -2818,16 +2819,17 @@ dependencies = [
 
 [[package]]
 name = "iso-types-locations"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "iso-types",
 ]
 
 [[package]]
 name = "iso-types-macros"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "es-fluent-derive-core",
+ "es-fluent-shared",
  "heck",
  "icu_locale",
  "proc-macro-crate",
@@ -5501,7 +5503,7 @@ dependencies = [
 
 [[package]]
 name = "web"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "dioxus",
  "es-fluent",
@@ -6022,7 +6024,7 @@ checksum = "e450f9b2ed1dff33c94c12589a87338689467b9c4f5d8a5710bd09a847d2c8a7"
 
 [[package]]
 name = "xtask"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "anyhow",
  "clap",

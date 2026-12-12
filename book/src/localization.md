@@ -1,7 +1,7 @@
 # Localize catalog and picker labels
 
 Enable the `fluent` feature and render an ISO catalog value with your es-fluent
-0.22 manager's `localize_message(&value)`. For example, `Iso3166_1::Us` displays
+0.23 manager's `localize_message(&value)`. For example, `Iso3166_1::Us` displays
 as **États-Unis** in `fr-FR`. Store its code, `US`, as the value selected by the
 user.
 
@@ -11,8 +11,8 @@ back to canonical English. [Catalog targets][targets] · [Coverage by locale and
 
 ## Configure a language picker
 
-1. Enable `locales` and `fluent` on `iso-types`. Use es-fluent 0.22 with your
-   application's manager and add `es-fluent-build` 0.22 as a build dependency.
+1. Enable `locales` and `fluent` on `iso-types`. Use es-fluent 0.23 with your
+   application's manager and add `es-fluent-build` 0.23 as a build dependency.
 2. Configure the package that owns the locale picker. For an English/French
    example, put the application's message files under `i18n/en-US/` and
    `i18n/fr-FR/`.

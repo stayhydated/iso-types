@@ -11,7 +11,7 @@ members = [
 resolver = "3"
 
 [workspace.package]
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 rust-version = "1.100"
 # Original code; public crates declare the additional bundled-data licenses.
@@ -23,19 +23,20 @@ anyhow = "1.0.105"
 clap = { version = "4.6.10", features = ["derive"] }
 csv = "1.4"
 dioxus = { version = "0.7", default-features = false }
-es-fluent-build = "0.22.0"
-es-fluent-manager-dioxus = { version = "0.22.0", default-features = false }
-es-fluent-manager-embedded = "0.22.0"
+es-fluent-build = "0.23.0"
+es-fluent-manager-dioxus = { version = "0.23.0", default-features = false }
+es-fluent-manager-embedded = "0.23.0"
 stayhydated-dioxus = { git = "https://github.com/stayhydated/shared", rev = "dff72ff515a396952ecca2375547f759a0e97b2c" }
 stayhydated-site = { git = "https://github.com/stayhydated/shared", rev = "dff72ff515a396952ecca2375547f759a0e97b2c" }
 stayhydated-xtask = { git = "https://github.com/stayhydated/shared", rev = "dff72ff515a396952ecca2375547f759a0e97b2c" }
 web = { path = "web" }
-iso-types = { path = "crates/iso-types", version = "0.2.0" }
-iso-types-locations = { path = "crates/iso-types-locations", version = "0.2.0" }
-iso-types-macros = { path = "crates/iso-types-macros", version = "0.2.0" }
-es-fluent = { version = "0.22.0", default-features = false }
-es-fluent-derive-core = { version = "0.22.0" }
-es-fluent-manager-core = { version = "0.22.0" }
+iso-types = { path = "crates/iso-types", version = "0.3.0" }
+iso-types-locations = { path = "crates/iso-types-locations", version = "0.3.0" }
+iso-types-macros = { path = "crates/iso-types-macros", version = "0.3.0" }
+es-fluent = { version = "0.23.0", default-features = false }
+es-fluent-derive-core = { version = "0.23.0" }
+es-fluent-manager-core = { version = "0.23.0" }
+es-fluent-shared = "0.23.0"
 fluent-bundle = "0.16"
 fluent-syntax = "0.12"
 heck = "0.5"

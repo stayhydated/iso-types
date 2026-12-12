@@ -2,6 +2,10 @@
 
 use std::collections::HashSet;
 
+use es_fluent_shared::fluent::FluentEntryId;
+use es_fluent_shared::inventory::{InventoryType, InventoryVariant};
+use es_fluent_shared::meta::TypeKind;
+use es_fluent_shared::source::{SourceFile, SourceLine};
 use heck::ToUpperCamelCase as _;
 use icu_locale::{LanguageIdentifier, Locale, LocaleCanonicalizer};
 use proc_macro2::{Span, TokenStream};
@@ -68,6 +72,32 @@ fn english_label(target: LanguageIdentifier, span: Span) -> syn::Result<String> 
 }
 
 impl Model {
+    pub(super) fn inventory(&self) -> std::io::Result<InventoryType> {
+        let ident = &self.input.ident;
+        let span = ident.span();
+        let file = es_fluent_derive_core::macro_support::manifest_relative_source_file(span)
+            .unwrap_or_else(|| span.file());
+        let line =
+            SourceLine::new(u32::try_from(span.start().line).map_err(std::io::Error::other)?);
+        let mut variants = Vec::with_capacity(self.codes.len());
+        for (variant, code) in self.variants.iter().zip(&self.codes) {
+            variants.push(InventoryVariant {
+                name: variant.to_string(),
+                key: FluentEntryId::try_new(code.value()).map_err(std::io::Error::other)?,
+                arguments: Vec::new(),
+                line,
+            });
+        }
+        Ok(InventoryType {
+            kind: TypeKind::Enum,
+            name: es_fluent_shared::namer::rust_ident_name(ident),
+            domain: None,
+            namespace: None,
+            file: SourceFile::new(file),
+            variants,
+        })
+    }
+
     pub fn parse(attr: TokenStream, item: TokenStream) -> syn::Result<Self> {
         let custom = if attr.is_empty() {
             false
@@ -161,6 +191,24 @@ impl Model {
 mod tests {
     use super::*;
     use syn::parse_quote;
+
+    #[test]
+    fn custom_inventory_keeps_locale_tags_in_the_application_domain() {
+        let input = parse_quote!(
+            enum Labels {}
+        );
+        let model = Model::build(input, true, vec!["fr-FR".into()], "en-US").unwrap();
+        let inventory = model.inventory().unwrap();
+        assert_eq!(inventory.name, "Labels");
+        assert_eq!(inventory.domain, None);
+        assert_eq!(inventory.namespace, None);
+        let keys = inventory
+            .variants
+            .iter()
+            .map(|v| (v.name.as_str(), v.key.as_str()))
+            .collect::<Vec<_>>();
+        assert_eq!(keys, [("EnUs", "en-US"), ("FrFr", "fr-FR")]);
+    }
 
     #[test]
     fn configured_locales_require_current_canonical_identifiers_with_icu_names() {
