@@ -1,6 +1,6 @@
 # Configured locales and Fluent labels
 
-Check the resolved `iso-types` version and features for the consuming package. These examples use the es-fluent 0.22 integration and the generated catalog labels from the same repository revision as this skill.
+Check the resolved `iso-types` version and features for the consuming package. These examples use the es-fluent 0.23 integration and the generated catalog labels from the same repository revision as this skill.
 
 ## Build the enum in the package that owns the locale configuration
 

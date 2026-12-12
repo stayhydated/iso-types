@@ -207,12 +207,11 @@ mod tests {
 
     #[test]
     fn only_custom_locale_labels_register_application_ftl_keys() {
-        let registered = inventory::iter::<es_fluent::registry::RegisteredFtlType>;
-        assert!(!registered().any(|entry| entry.0.type_name() == "Languages"));
+        let registered = es_fluent::registry::get_all_ftl_type_infos;
+        assert!(!registered().any(|entry| entry.type_name() == "Languages"));
         let info = registered()
-            .find(|entry| entry.0.type_name() == "CustomLabels")
-            .unwrap()
-            .0;
+            .find(|entry| entry.type_name() == "CustomLabels")
+            .unwrap();
         assert_eq!(info.variants().len(), 4);
         let mut key = None;
         CustomLabels::FrFr.to_fluent_string_with(&mut |actual, _| {
