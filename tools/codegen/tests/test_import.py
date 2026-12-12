@@ -1,10 +1,10 @@
 """Check ISO snapshot provenance against a real local Git checkout."""
 
 import json
-from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from pathlib import Path
 
 from tools.codegen import __main__ as codegen
 
