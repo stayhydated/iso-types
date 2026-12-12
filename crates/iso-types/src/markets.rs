@@ -1,6 +1,6 @@
 //! ISO 10383 identifiers and locally supplied MIC registry snapshots.
 
-use std::{collections::BTreeMap, io::Read, str::FromStr};
+use std::{collections::BTreeMap, io::Read, str::FromStr, sync::Arc};
 
 use crate::{Iso3166_1, ParseIsoCodeError};
 
@@ -125,6 +125,37 @@ pub enum MicStatus {
     Updated,
 }
 
+const NAME_COLUMN: &str = "MARKET NAME-INSTITUTION DESCRIPTION";
+
+// Keep the CSV reader's packed row and share one validated index across records.
+// A cloned record owns everything needed for lookups after the registry is dropped.
+#[derive(Clone, Eq)]
+struct SourceFields {
+    columns: Arc<BTreeMap<String, usize>>,
+    row: csv::StringRecord,
+}
+
+impl SourceFields {
+    // Equality and debug output follow column names, independent of CSV order.
+    fn entries(&self) -> impl Iterator<Item = (&str, &str)> {
+        self.columns
+            .iter()
+            .map(|(name, &index)| (name.as_str(), &self.row[index]))
+    }
+}
+
+impl PartialEq for SourceFields {
+    fn eq(&self, other: &Self) -> bool {
+        self.entries().eq(other.entries())
+    }
+}
+
+impl std::fmt::Debug for SourceFields {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_map().entries(self.entries()).finish()
+    }
+}
+
 /// A locally imported record; source columns remain available without normalization.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct MarketRecord {
@@ -137,15 +168,16 @@ pub struct MarketRecord {
     pub last_update_date: Option<MicDate>,
     pub last_validation_date: Option<MicDate>,
     pub expiry_date: Option<MicDate>,
-    fields: BTreeMap<String, String>,
+    fields: SourceFields,
 }
 
 impl MarketRecord {
     pub fn name(&self) -> &str {
-        &self.fields["MARKET NAME-INSTITUTION DESCRIPTION"]
+        self.field(NAME_COLUMN).expect("required MIC name column")
     }
     pub fn field(&self, column: &str) -> Option<&str> {
-        self.fields.get(column).map(String::as_str)
+        let index = *self.fields.columns.get(column)?;
+        Some(&self.fields.row[index])
     }
     pub fn is_active_on(&self, date: MicDate) -> bool {
         self.creation_date <= date && self.expiry_date.is_none_or(|expiry| date < expiry)
@@ -168,7 +200,7 @@ impl MarketRegistry {
             "MIC",
             "OPERATING MIC",
             "OPRT/SGMT",
-            "MARKET NAME-INSTITUTION DESCRIPTION",
+            NAME_COLUMN,
             "ISO COUNTRY CODE (ISO 3166)",
             "STATUS",
             "CREATION DATE",
@@ -177,10 +209,10 @@ impl MarketRegistry {
             "EXPIRY DATE",
         ];
         let mut csv = csv::Reader::from_reader(reader);
-        let headers = csv.headers().map_err(MarketRegistryError::Csv)?.clone();
+        let headers = csv.headers().map_err(MarketRegistryError::Csv)?;
         let mut columns = BTreeMap::new();
         for (index, header) in headers.iter().enumerate() {
-            if columns.insert(header, index).is_some() {
+            if columns.insert(header.to_owned(), index).is_some() {
                 return Err(MarketRegistryError::DuplicateColumn(header.to_owned()));
             }
         }
@@ -189,6 +221,7 @@ impl MarketRegistry {
                 return Err(MarketRegistryError::MissingColumn(column));
             }
         }
+        let columns = Arc::new(columns);
         let mut records = BTreeMap::new();
         let mut seen = std::collections::BTreeSet::new();
         for (index, row) in csv.records().enumerate() {
@@ -230,8 +263,8 @@ impl MarketRegistry {
             let expiry_date = date("EXPIRY DATE")?;
             let last_update_date = date("LAST UPDATE DATE")?;
             let last_validation_date = date("LAST VALIDATION DATE")?;
-            if get("MARKET NAME-INSTITUTION DESCRIPTION").is_empty() {
-                return Err(invalid("MARKET NAME-INSTITUTION DESCRIPTION"));
+            if get(NAME_COLUMN).is_empty() {
+                return Err(invalid(NAME_COLUMN));
             }
             if (reported_status == MicStatus::Expired && expiry_date.is_none())
                 || expiry_date.is_some_and(|expiry| expiry < creation_date)
@@ -245,11 +278,6 @@ impl MarketRegistry {
             let Ok(country) = country_code.parse() else {
                 continue;
             };
-            let fields = headers
-                .iter()
-                .zip(row.iter())
-                .map(|(k, v)| (k.to_owned(), v.to_owned()))
-                .collect();
             let record = MarketRecord {
                 code,
                 operating_mic,
@@ -260,7 +288,10 @@ impl MarketRegistry {
                 last_update_date,
                 last_validation_date,
                 expiry_date,
-                fields,
+                fields: SourceFields {
+                    columns: Arc::clone(&columns),
+                    row,
+                },
             };
             if record.is_active_on(as_of) {
                 records.insert(code, record);
