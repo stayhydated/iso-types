@@ -30,11 +30,17 @@ LABELS = {
 
 
 def phone_rows(data):
-    rows = ET.parse(data / "current/PhoneNumberMetadata.xml").findall(".//territory")
-    for row in rows:
+    source = data / "current/PhoneNumberMetadata.xml"
+    rows = ET.parse(source).findall(".//territory")
+    for index, row in enumerate(rows, 1):
+        territory = row.get("id")
+        if not territory:
+            raise ValueError(f"{source.name}: territory #{index} is missing id")
         code = row.get("countryCode")
+        if not code:
+            raise ValueError(f"{source.name}: territory {territory} is missing countryCode")
         if not code.isdigit() or not 1 <= int(code) <= 999:
-            raise ValueError(f"invalid telephone calling code: {code}")
+            raise ValueError(f"{source.name}: territory {territory} has invalid telephone calling code: {code}")
     return rows
 
 

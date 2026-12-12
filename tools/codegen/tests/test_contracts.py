@@ -141,10 +141,32 @@ class SupplementalTests(unittest.TestCase):
         rows = preference_rows(height)
         self.assertEqual(rows["US"][0], (("foot", "inch"), 3.0, None))
         self.assertEqual(rows["001"][0][0], ("centimeter",))
-        phone = phone_rows(data)
+
+    def test_phone_metadata_preserves_global_and_shared_calling_codes(self):
+        phone = phone_rows(ROOT / "data")
+        self.assertTrue(any(r.get("id") == "001" and r.get("countryCode") == "800" for r in phone))
         regions = {r.get("id"): r.get("countryCode") for r in phone if r.get("id") != "001"}
         self.assertEqual(regions["US"], regions["CA"])
         self.assertEqual(regions["KZ"], regions["RU"])
+
+    def test_phone_metadata_requires_territory_id_and_calling_code(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            data = Path(temporary)
+            (data / "current").mkdir()
+            source = data / "current/PhoneNumberMetadata.xml"
+            for attributes, error in (
+                ('id="CA"', "territory CA is missing countryCode"),
+                ('id="CA" countryCode=""', "territory CA is missing countryCode"),
+                ('countryCode="1"', "territory #2 is missing id"),
+                ('id="CA" countryCode="0"', "territory CA has invalid telephone calling code: 0"),
+            ):
+                with self.subTest(attributes=attributes):
+                    source.write_text(
+                        '<territories><territory id="001" countryCode="800"/>'
+                        f'<territory {attributes}/></territories>', encoding="utf-8",
+                    )
+                    with self.assertRaisesRegex(ValueError, error):
+                        phone_rows(data)
 
 
 class OutputTests(unittest.TestCase):
