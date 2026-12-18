@@ -4688,7 +4688,7 @@ checksum = "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
 [[package]]
 name = "stayhydated-dioxus"
 version = "0.3.0"
-source = "git+https://github.com/stayhydated/shared?rev=8cd11f264f0b8058953f0c3331188eb59ea6cdcd#8cd11f264f0b8058953f0c3331188eb59ea6cdcd"
+source = "git+https://github.com/stayhydated/shared?rev=6dcae555a82c218bd82301947c76f3584eb4471f#6dcae555a82c218bd82301947c76f3584eb4471f"
 dependencies = [
  "bon",
  "dioxus",
@@ -4705,7 +4705,7 @@ dependencies = [
 [[package]]
 name = "stayhydated-dioxus-core"
 version = "0.3.0"
-source = "git+https://github.com/stayhydated/shared?rev=8cd11f264f0b8058953f0c3331188eb59ea6cdcd#8cd11f264f0b8058953f0c3331188eb59ea6cdcd"
+source = "git+https://github.com/stayhydated/shared?rev=6dcae555a82c218bd82301947c76f3584eb4471f#6dcae555a82c218bd82301947c76f3584eb4471f"
 dependencies = [
  "bytemuck",
  "derive_more",
@@ -4722,7 +4722,7 @@ dependencies = [
 [[package]]
 name = "stayhydated-site"
 version = "0.3.0"
-source = "git+https://github.com/stayhydated/shared?rev=8cd11f264f0b8058953f0c3331188eb59ea6cdcd#8cd11f264f0b8058953f0c3331188eb59ea6cdcd"
+source = "git+https://github.com/stayhydated/shared?rev=6dcae555a82c218bd82301947c76f3584eb4471f#6dcae555a82c218bd82301947c76f3584eb4471f"
 dependencies = [
  "dioxus",
  "stayhydated-site-data",
@@ -4731,7 +4731,7 @@ dependencies = [
 [[package]]
 name = "stayhydated-site-data"
 version = "0.3.0"
-source = "git+https://github.com/stayhydated/shared?rev=8cd11f264f0b8058953f0c3331188eb59ea6cdcd#8cd11f264f0b8058953f0c3331188eb59ea6cdcd"
+source = "git+https://github.com/stayhydated/shared?rev=6dcae555a82c218bd82301947c76f3584eb4471f#6dcae555a82c218bd82301947c76f3584eb4471f"
 dependencies = [
  "derive_more",
  "dioxus",
@@ -4741,7 +4741,7 @@ dependencies = [
 [[package]]
 name = "stayhydated-xtask"
 version = "0.3.0"
-source = "git+https://github.com/stayhydated/shared?rev=8cd11f264f0b8058953f0c3331188eb59ea6cdcd#8cd11f264f0b8058953f0c3331188eb59ea6cdcd"
+source = "git+https://github.com/stayhydated/shared?rev=6dcae555a82c218bd82301947c76f3584eb4471f#6dcae555a82c218bd82301947c76f3584eb4471f"
 dependencies = [
  "anyhow",
  "bon",
