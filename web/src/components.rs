@@ -4,6 +4,7 @@ use es_fluent_manager_dioxus::use_i18n;
 use iso_types::{IntoEnumIterator as _, Iso3166_1, IsoCode};
 use stayhydated_dioxus::{
     CodeBlock, NavigationTarget, StayhydatedProjectPageMetadata, StayhydatedProjectPortalShell,
+    locale,
     select::{SearchableSelect, SelectItem},
 };
 
@@ -30,20 +31,19 @@ pub(crate) fn ExampleShell(
         let i18n = i18n.clone();
         move || Some(DemoLanguage::try_from(i18n.requested_language()).unwrap_or_default())
     });
-    let languages = DemoLanguage::iter()
-        .map(|lang| SelectItem::new(lang, i18n.localize_message(&lang)))
-        .collect();
-    let locale = i18n.requested_language().to_string();
+    let languages = use_hook(|| locale::items(DemoLanguage::iter()));
+    let content_language = i18n.requested_language().to_string();
     let switch = i18n.clone();
     rsx! {
         StayhydatedProjectPageMetadata { project: PROJECT, page_title: heading.clone(), description: description.clone() }
         StayhydatedProjectPortalShell { project: PROJECT, version: VERSION, home: NavigationTarget::Internal(Route::Home {}),
-            div { class: "catalog-workbench", lang: locale,
+            div { class: "catalog-workbench", lang: content_language,
                 nav { class: "example-toolbar", aria_label: i18n.localize_message(&Ui::Examples),
                     Link { to: Route::Gallery {}, "← {i18n.localize_message(&Ui::Examples)}" }
                     div { class: "locale-picker",
                         SearchableSelect::<DemoLanguage> {
                             items: languages, value: Some(selected.into()),
+                            option_language: |language: DemoLanguage| language.code(),
                             aria_label: i18n.localize_message(&Ui::Language),
                             placeholder: i18n.localize_message(&Ui::Search), empty_message: i18n.localize_message(&Ui::NoMatches),
                             on_value_change: move |next: Option<DemoLanguage>| { if let Some(next) = next { let _ = switch.select_language(next); } },
@@ -172,4 +172,25 @@ pub(crate) fn names<T: IsoCode + FluentMessage>(
         .map(|v| format!("{} · {}", v.code(), i18n.localize_message(v)))
         .collect::<Vec<_>>()
         .join(", ")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn configured_interface_languages_name_themselves() {
+        let mut labels = locale::items(DemoLanguage::iter())
+            .into_iter()
+            .map(|option| (option.value.code(), option.label))
+            .collect::<Vec<_>>();
+        labels.sort_unstable();
+        assert_eq!(
+            labels,
+            [
+                ("en-US", "English".to_owned()),
+                ("fr-FR", "Français".to_owned()),
+            ]
+        );
+    }
 }
