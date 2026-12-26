@@ -5,7 +5,7 @@ Check the resolved `iso-types` version and features for the consuming package. T
 ## Build the enum in the package that owns the locale configuration
 
 1. Enable `locales` for `#[iso_locale]` and `fluent` for typed labels. Import `iso_locale` through the facade, including through a dependency alias. Use compatible releases of es-fluent, its manager, and `es-fluent-build`.
-2. Set `fallback_language` and `assets_dir` in the owning package's `i18n.toml`. With `fallback_language = "en-US"` and `assets_dir = "i18n"`, place the resources in `i18n/en-US/` and `i18n/fr-FR/`. Use ICU-canonical locale tags within the package's current catalog scope, with complete ICU English names. The fallback becomes the enum's `Default`.
+2. Set `fallback_language` and `assets_dir` in the owning package's `i18n.toml`. With `fallback_language = "en-US"` and `assets_dir = "i18n"`, a package named `my-app` using the embedded manager's default domain reads `i18n/en-US/my-app.ftl` and `i18n/fr-FR/my-app.ftl`. Use ICU-canonical locale tags within the package's current catalog scope, with complete ICU English names. The fallback becomes the enum's `Default`.
 3. Add `es-fluent-build` to that package's build dependencies and call `es_fluent_build::track_i18n_assets()` from `build.rs`. This tracks locale directories and fallback configuration for macro expansion.
 4. Register the package's resources through its es-fluent manager. Keep registration and the generated enums reachable from the library target when the package provides one.
 
