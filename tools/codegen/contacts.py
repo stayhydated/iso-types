@@ -39,7 +39,7 @@ def phone_rows(data):
         code = row.get("countryCode")
         if not code:
             raise ValueError(f"{source.name}: territory {territory} is missing countryCode")
-        if not code.isdigit() or not 1 <= int(code) <= 999:
+        if not re.fullmatch(r"[1-9][0-9]{0,2}", code):
             raise ValueError(f"{source.name}: territory {territory} has invalid telephone calling code: {code}")
     return rows
 

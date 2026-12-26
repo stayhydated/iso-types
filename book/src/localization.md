@@ -13,9 +13,11 @@ back to canonical English. [Catalog targets][targets] · [Coverage by locale and
 
 1. Enable `locales` and `fluent` on `iso-types`. Use es-fluent 0.23 with your
    application's manager and add `es-fluent-build` 0.23 as a build dependency.
-2. Configure the package that owns the locale picker. For an English/French
-   example, put the application's message files under `i18n/en-US/` and
-   `i18n/fr-FR/`.
+2. Configure the picker package in `i18n.toml`. With the embedded manager's
+   default domain, name each Fluent file after the Cargo package. For example,
+   a package named `my-app` uses `i18n/en-US/my-app.ftl` and
+   `i18n/fr-FR/my-app.ftl`. A mismatched filename can cause
+   `LanguageNotSupported` even when the locale directory exists.
 
    ```toml
    assets_dir = "i18n"

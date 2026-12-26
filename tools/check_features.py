@@ -10,6 +10,7 @@ FEATURES = (
     "time-zones", "time-zone-localization", "calling-codes", "phone-numbers", "addresses",
     "numbering-systems", "216", "639-5", "10383",
     "13616", "trade-units", "packaging",
+    "icu,fluent",  # Exercise label registration without any catalogs.
 )
 
 

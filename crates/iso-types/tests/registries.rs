@@ -178,6 +178,17 @@ fn registered_iban_examples_validate_and_territories_keep_the_registered_prefix(
         ("GB00WEST12345698765432", ParseIbanError::InvalidChecksum),
         ("GB82W3ST12345698765432", ParseIbanError::InvalidStructure),
         (
+            "GB82 WEST 1234 5698 7654 3200 0000 0000 000",
+            ParseIbanError::InvalidLength {
+                expected: 22,
+                actual: 35,
+            },
+        ),
+        (
+            "GB８２WEST１２３４５６９８７６５４３２",
+            ParseIbanError::InvalidCharacters,
+        ),
+        (
             "GB82WEST1234569876543",
             ParseIbanError::InvalidLength {
                 expected: 22,

@@ -2,6 +2,7 @@
 
 use proc_macro2::TokenStream;
 use quote::{format_ident, quote};
+use syn::ext::IdentExt as _;
 
 use crate::enum_input::facade;
 
@@ -31,7 +32,8 @@ pub(super) fn emit(model: &Model) -> TokenStream {
         )
     };
     let fluent = if cfg!(feature = "fluent") {
-        let keepalive = format_ident!("__ISO_CATALOG_LINK_{name}");
+        let type_name = name.unraw();
+        let keepalive = format_ident!("__ISO_CATALOG_LINK_{type_name}");
         quote! {
             #[cfg(target_arch = "wasm32")]
             #[doc(hidden)]
