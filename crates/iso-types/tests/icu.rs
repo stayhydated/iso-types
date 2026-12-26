@@ -108,6 +108,8 @@ fn items_without_icu_names_are_excluded_from_public_catalogs() {
 #[test]
 fn excluded_icu_items_have_no_fluent_label() {
     use es_fluent_manager_core::I18nModuleRegistration;
+    // With no catalogs enabled, nothing else links the module into this test binary.
+    let _ = iso_types::i18n::force_link();
     let module = inventory::iter::<&'static dyn I18nModuleRegistration>()
         .find(|module| module.data().owner == "iso-types")
         .unwrap();
