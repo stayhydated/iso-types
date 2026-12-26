@@ -76,7 +76,7 @@ pub use iso_types_macros::iso_enum;
 #[cfg(feature = "locales")]
 pub use iso_types_macros::iso_locale;
 #[cfg(feature = "locales")]
-pub use unic_langid::{LanguageIdentifier, langid};
+pub use unic_langid::LanguageIdentifier;
 #[cfg(feature = "locales")]
 mod locale;
 #[cfg(feature = "locales")]
@@ -93,3 +93,22 @@ mod icu;
 #[cfg(feature = "fluent")]
 #[doc(hidden)]
 pub use es_fluent as __fluent;
+
+#[cfg(feature = "locales")]
+#[doc(hidden)]
+pub mod __langid {
+    pub use std::boxed::Box;
+    pub use unic_langid::langid;
+}
+
+/// Construct a [`LanguageIdentifier`] from a literal checked at compile time.
+#[cfg(feature = "locales")]
+#[macro_export]
+macro_rules! langid {
+    ($($input:tt)*) => {{
+        // unic-langid emits these names unqualified in the caller's scope.
+        use ::core::option::Option::{None, Some};
+        use $crate::__langid::Box;
+        $crate::__langid::langid!($($input)*)
+    }};
+}

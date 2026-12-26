@@ -141,8 +141,11 @@ impl LocationRecord {
 
     /// Parse degree/minute coordinates; malformed source values return `None`.
     pub fn coordinates(self) -> Option<Coordinates> {
-        let text = self.coordinate_text?.as_bytes();
-        if text.len() != 12 || text[5] != b' ' {
+        let (latitude, longitude) = self
+            .coordinate_text?
+            .as_bytes()
+            .split_once(|&b| b == b' ')?;
+        if latitude.len() != 5 || longitude.len() != 6 {
             return None;
         }
         let parse = |bytes: &[u8]| {
@@ -150,31 +153,26 @@ impl LocationRecord {
                 b.is_ascii_digit().then(|| n * 10 + i16::from(b - b'0'))
             })
         };
-        let latitude = parse(&text[..2])?;
-        let latitude_minutes = parse(&text[2..4])?;
-        let longitude = parse(&text[6..9])?;
-        let longitude_minutes = parse(&text[9..11])?;
-        if latitude_minutes >= 60
-            || longitude_minutes >= 60
-            || latitude > 90
-            || longitude > 180
-            || (latitude == 90 && latitude_minutes != 0)
-            || (longitude == 180 && longitude_minutes != 0)
-        {
-            return None;
-        }
-        let sign = |b, positive, negative| {
-            if b == positive {
-                Some(1)
-            } else if b == negative {
-                Some(-1)
+        let signed_minutes = |field: &[u8], limit: i16, &[positive, negative]: &[u8; 2]| {
+            let (&direction, digits) = field.split_last()?;
+            let (degrees, minutes) = digits.split_last_chunk::<2>()?;
+            let degrees = parse(degrees)?;
+            let minutes = parse(minutes)?;
+            if minutes >= 60 || degrees > limit || (degrees == limit && minutes != 0) {
+                return None;
+            }
+            let total = degrees * 60 + minutes;
+            if direction == positive {
+                Some(total)
+            } else if direction == negative {
+                Some(-total)
             } else {
                 None
             }
         };
         Some(Coordinates {
-            latitude_minutes: (latitude * 60 + latitude_minutes) * sign(text[4], b'N', b'S')?,
-            longitude_minutes: (longitude * 60 + longitude_minutes) * sign(text[11], b'E', b'W')?,
+            latitude_minutes: signed_minutes(latitude, 90, b"NS")?,
+            longitude_minutes: signed_minutes(longitude, 180, b"EW")?,
         })
     }
 

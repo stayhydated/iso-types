@@ -55,10 +55,23 @@ fn jiff_exposes_explicit_resolution_of_dst_gaps_and_overlaps() {
     let rules = TimeZoneId::AmericaNewYork.time_zone().unwrap();
     let gap = date(2026, 3, 8).at(2, 30, 0, 0);
     let overlap = date(2026, 11, 1).at(1, 30, 0, 0);
-    assert!(rules.to_ambiguous_zoned(gap).unambiguous().is_err());
-    assert!(rules.to_ambiguous_zoned(overlap).unambiguous().is_err());
-    let earlier = rules.to_ambiguous_zoned(overlap).earlier().unwrap();
-    let later = rules.to_ambiguous_zoned(overlap).later().unwrap();
+    assert!(
+        rules
+            .to_ambiguous_zoned_datetime(gap)
+            .unambiguous()
+            .is_err()
+    );
+    assert!(
+        rules
+            .to_ambiguous_zoned_datetime(overlap)
+            .unambiguous()
+            .is_err()
+    );
+    let earlier = rules
+        .to_ambiguous_zoned_datetime(overlap)
+        .earlier()
+        .unwrap();
+    let later = rules.to_ambiguous_zoned_datetime(overlap).later().unwrap();
     assert_eq!(
         later.timestamp().as_second() - earlier.timestamp().as_second(),
         3600

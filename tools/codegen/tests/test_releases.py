@@ -1,7 +1,9 @@
+from pathlib import Path
+import tempfile
 import unittest
 
 from tools.codegen.releases import (
-    BY_NAME, cldr_archive_url, cldr_tag, libphonenumber_tag, phonenumber_metadata,
+    BY_NAME, cldr_archive_url, cldr_tag, jiff_tz, libphonenumber_tag, phonenumber_metadata,
     tz_tag, verify_agreement, verify_cldr_archives, verify_pins,
 )
 
@@ -15,6 +17,28 @@ def pins(revision: str) -> dict:
 
 
 class ReleasePinTest(unittest.TestCase):
+    def test_jiff_tz_reads_both_bundled_release_formats(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            package = {"name": "jiff-tzdb", "manifest_path": str(root / "Cargo.toml")}
+            source = root / "tzname.rs"
+            for version, declaration in [
+                ("0.1.10", 'pub(super) static VERSION: Option<&str> = Some(r"2026f");'),
+                ("1.0.0", 'pub(super) static VERSION: &str = "2026f";'),
+            ]:
+                with self.subTest(version=version):
+                    source.write_text(declaration, encoding="utf-8")
+                    self.assertEqual(jiff_tz([dict(package, version=version)]), {"2026f"})
+            for declaration in [
+                'pub(super) static VERSION: Option<&str> = None;',
+                'pub(super) static VERSION: &str = "invalid";',
+                'pub(super) static OTHER_VERSION: &str = "2026f";',
+            ]:
+                with self.subTest(declaration=declaration):
+                    source.write_text(declaration, encoding="utf-8")
+                    with self.assertRaises(ValueError):
+                        jiff_tz([dict(package, version="1.0.0")])
+
     def test_versions_map_to_release_tags(self):
         self.assertEqual(cldr_tag("49.0.0"), "release-49")
         self.assertEqual(cldr_tag("48.2.0"), "release-48-2")

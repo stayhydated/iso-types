@@ -53,10 +53,13 @@ def jiff_tz(packages: list[dict]) -> set[str]:
         if package["name"] != "jiff-tzdb":
             continue
         source = (Path(package["manifest_path"]).parent / "tzname.rs").read_text(encoding="utf-8")
-        match = re.search(r'VERSION: Option<&str> = Some\(r?"([^"]+)"\)', source)
+        # jiff-tzdb 1 stores a string directly. Older copies can coexist in Cargo's graph.
+        match = re.search(r'\bVERSION: &str = r?"([^"]+)";', source)
+        if not match:
+            match = re.search(r'\bVERSION: Option<&str> = Some\(r?"([^"]+)"\);', source)
         if not match:
             raise ValueError(f"jiff-tzdb {package['version']} does not declare its tz release")
-        versions.add(match[1])
+        versions.add(tz_tag(match[1]))
     return versions
 
 

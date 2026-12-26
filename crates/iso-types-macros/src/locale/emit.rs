@@ -46,7 +46,8 @@ fn fluent(model: &Model, root: &TokenStream) -> TokenStream {
                     ];
                     static TYPE_INFO: #root::__fluent::registry::FtlTypeInfo = #root::__fluent::registry::__macro::ftl_type_info(
                         #root::__fluent::meta::TypeKind::Enum, #type_name, VARIANTS,
-                        #root::__fluent::registry::__macro::ftl_scope(env!("CARGO_PKG_NAME"), None), file!(), module_path!(), None,
+                        #root::__fluent::registry::__macro::ftl_scope(env!("CARGO_PKG_NAME"), ::core::option::Option::None),
+                        file!(), module_path!(), ::core::option::Option::None,
                     );
                     #root::__fluent::__inventory::submit!(#root::__fluent::registry::__register_ftl_v2(&TYPE_INFO));
                 }
@@ -62,7 +63,7 @@ fn fluent(model: &Model, root: &TokenStream) -> TokenStream {
             impl #root::__fluent::FluentMessage for #name {
                 fn to_fluent_string_with(&self, lookup: &mut #root::__fluent::FluentMessageLookup<'_>) -> ::std::string::String {
                     let id = match self { #(Self::#variants => #root::__fluent::registry::__macro::static_entry_id(#ids)),* };
-                    lookup(#root::__fluent::registry::__macro::static_message_key(#owner, #root::__fluent::registry::__macro::static_domain(#owner), id), None)
+                    lookup(#root::__fluent::registry::__macro::static_message_key(#owner, #root::__fluent::registry::__macro::static_domain(#owner), id), ::core::option::Option::None)
                 }
             }
             #inventory

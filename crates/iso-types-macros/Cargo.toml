@@ -17,7 +17,6 @@ locales = [
   "dep:es-fluent-derive-core",
   "dep:es-fluent-shared",
   "dep:heck",
-  "dep:unic-langid",
   "dep:icu_locale",
   "dep:writeable",
   "proc-macro2/span-locations",
@@ -32,7 +31,6 @@ proc-macro2 = { workspace = true }
 quote = { workspace = true }
 serde_json = { workspace = true }
 syn = { workspace = true }
-unic-langid = { workspace = true, optional = true }
 icu_locale = { workspace = true, optional = true }
 writeable = { workspace = true, optional = true }
 

@@ -38,7 +38,7 @@ def write_fixture(directory, build_version):
 name = "iso-types-locale-tracking"
 version = "0.0.0"
 edition = "2024"
-rust-version = "1.100"
+rust-version = "1.101"
 publish = false
 
 [workspace]
@@ -85,7 +85,8 @@ def set_fallback(directory, locale):
 def check_snapshot(directory, env, expected, *, locked=True):
     # The first build adjusts the copied workspace lock for this consumer. All
     # dependencies are already resolved by metadata; no network updates occur.
-    args = [CARGO, "run", "--quiet", "--offline"]
+    # The dep-info check below reads target/debug even if build.profile is set.
+    args = [CARGO, "run", "--profile", "dev", "--quiet", "--offline"]
     if locked:
         args.append("--locked")
     result = subprocess.run(args, cwd=directory, env=env, text=True, stdout=subprocess.PIPE)
