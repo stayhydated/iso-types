@@ -8,8 +8,9 @@ mod locale_switching;
 #[codes::iso_locale]
 pub enum Languages {}
 
+// Raw identifiers must register the same type name at build time and runtime.
 #[codes::iso_locale(custom)]
-pub enum CustomLabels {}
+pub enum r#CustomLabels {}
 
 #[codes::iso_enum(standard = "639-1")]
 pub enum AllLanguages {}
@@ -242,11 +243,11 @@ mod hygiene {
         codes::strum::IntoStaticStr,
     )]
     #[strum(crate = "::codes::strum", const_into_str)]
-    pub enum PickerLanguages {}
+    pub enum r#PickerLanguages {}
 
     #[codes::iso_locale]
     #[strum(crate = "::codes::strum")]
-    pub enum ConfiguredLanguages {}
+    pub enum r#ConfiguredLanguages {}
 
     #[codes::iso_enum(standard = "639-1", codes = ["en"])]
     #[cfg(any())]

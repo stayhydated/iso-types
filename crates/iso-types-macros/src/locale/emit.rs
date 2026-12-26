@@ -32,9 +32,10 @@ fn fluent(model: &Model, root: &TokenStream) -> TokenStream {
         } else {
             quote!("iso-types")
         };
-        let keepalive = format_ident!("__ISO_LOCALE_LINK_{name}");
+        let type_name = es_fluent_shared::namer::rust_ident_name(name);
+        let keepalive = format_ident!("__ISO_LOCALE_LINK_{type_name}");
         let inventory = if *custom {
-            let mod_name = format_ident!("__iso_locale_inventory_{name}");
+            let mod_name = format_ident!("__iso_locale_inventory_{type_name}");
             let names = variants.iter().map(ToString::to_string).collect::<Vec<_>>();
             quote! {
                 #[doc(hidden)]
@@ -44,7 +45,7 @@ fn fluent(model: &Model, root: &TokenStream) -> TokenStream {
                         #(#root::__fluent::registry::__macro::ftl_variant(#names, #root::__fluent::registry::__macro::static_entry_id(#ids), &[], module_path!(), line!())),*
                     ];
                     static TYPE_INFO: #root::__fluent::registry::FtlTypeInfo = #root::__fluent::registry::__macro::ftl_type_info(
-                        #root::__fluent::meta::TypeKind::Enum, stringify!(#name), VARIANTS,
+                        #root::__fluent::meta::TypeKind::Enum, #type_name, VARIANTS,
                         #root::__fluent::registry::__macro::ftl_scope(env!("CARGO_PKG_NAME"), None), file!(), module_path!(), None,
                     );
                     #root::__fluent::__inventory::submit!(#root::__fluent::registry::__register_ftl_v2(&TYPE_INFO));
