@@ -159,6 +159,9 @@ class SupplementalTests(unittest.TestCase):
                 ('id="CA" countryCode=""', "territory CA is missing countryCode"),
                 ('countryCode="1"', "territory #2 is missing id"),
                 ('id="CA" countryCode="0"', "territory CA has invalid telephone calling code: 0"),
+                ('id="CA" countryCode="01"', "territory CA has invalid telephone calling code: 01"),
+                ('id="CA" countryCode="１２"', "territory CA has invalid telephone calling code: １２"),
+                ('id="CA" countryCode="1000"', "territory CA has invalid telephone calling code: 1000"),
             ):
                 with self.subTest(attributes=attributes):
                     source.write_text(
