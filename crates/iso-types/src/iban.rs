@@ -138,22 +138,18 @@ impl std::str::FromStr for Iban {
     type Err = ParseIbanError;
 
     fn from_str(input: &str) -> Result<Self, Self::Err> {
-        let length = input.bytes().filter(|&byte| byte != b' ').count();
-        if length > 34 {
-            return Err(ParseIbanError::InvalidLength {
-                expected: 34,
-                actual: length,
-            });
-        }
-        let mut normalized = String::with_capacity(34);
-        for byte in input.bytes() {
-            if byte == b' ' {
-                continue;
-            }
+        const MAX_LENGTH: usize = 34;
+        let mut normalized = String::with_capacity(MAX_LENGTH);
+        let mut length = 0;
+        for byte in input.bytes().filter(|&byte| byte != b' ') {
             if !byte.is_ascii_alphanumeric() {
                 return Err(ParseIbanError::InvalidCharacters);
             }
-            normalized.push(char::from(byte.to_ascii_uppercase()));
+            // Count the full input for diagnostics, retaining at most one IBAN.
+            length += 1;
+            if length <= MAX_LENGTH {
+                normalized.push(char::from(byte.to_ascii_uppercase()));
+            }
         }
         let bytes = normalized.as_bytes();
         if bytes.len() < 4 {
@@ -168,10 +164,10 @@ impl std::str::FromStr for Iban {
         if format.prefix_country != country {
             return Err(ParseIbanError::UnsupportedCountry);
         }
-        if bytes.len() != usize::from(format.iban_length) {
+        if length != usize::from(format.iban_length) {
             return Err(ParseIbanError::InvalidLength {
                 expected: usize::from(format.iban_length),
-                actual: bytes.len(),
+                actual: length,
             });
         }
         if !bytes[2..4].iter().all(u8::is_ascii_digit) {
