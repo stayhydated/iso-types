@@ -233,6 +233,9 @@ mod hygiene {
     mod std {}
     type String = ();
     type Result = ();
+    type Box = ();
+    struct None;
+    struct Some;
 
     #[codes::iso_enum(standard = "639-1", codes = ["en", "fr"])]
     #[derive(
@@ -256,7 +259,7 @@ mod hygiene {
     #[test]
     fn application_names_do_not_capture_generated_traits_or_types() {
         use codes::{EnumCount as _, IntoEnumIterator as _, VariantArray as _};
-        let _: (String, Result) = ((), ());
+        let _: (String, Result, Box, None, Some) = ((), (), (), None, Some);
         assert_eq!(
             PickerLanguages::VARIANTS,
             &[PickerLanguages::En, PickerLanguages::Fr]
@@ -267,7 +270,10 @@ mod hygiene {
         );
         assert_eq!(ConfiguredLanguages::VARIANTS.len(), 4);
         assert_eq!(PickerLanguages::COUNT, 2);
-        assert_eq!(PickerLanguages::from_repr(1), Some(PickerLanguages::Fr));
+        assert_eq!(
+            PickerLanguages::from_repr(1),
+            Option::Some(PickerLanguages::Fr)
+        );
         assert_eq!(PickerLanguages::Fr.into_str(), "fr");
         assert_eq!(ConfiguredLanguages::COUNT, 4);
         assert_eq!(ConfiguredLanguages::EnUs.into_str(), "en-US");
@@ -285,6 +291,7 @@ mod hygiene {
             codes::LanguageIdentifier::from(ConfiguredLanguages::EnUs),
             codes::langid!("en-US")
         );
+        assert_eq!(codes::langid!("de-1901").to_string(), "de-1901");
         let module =
             inventory::iter::<&'static dyn es_fluent_manager_core::I18nModuleRegistration>()
                 .find(|entry| entry.data().owner == "iso-types")
@@ -292,7 +299,7 @@ mod hygiene {
         let localizer = module.create_localizer(&codes::langid!("en")).unwrap();
         assert_eq!(
             es_fluent::FluentMessage::to_fluent_string_with(&PickerLanguages::En, &mut |key, _| {
-                localizer.localize(key, None).unwrap()
+                localizer.localize(key, Option::None).unwrap()
             }),
             "English"
         );

@@ -59,6 +59,46 @@ fn alternatives_preserve_conflicting_published_metadata() {
 }
 
 #[test]
+fn coordinates_require_exact_widths_and_valid_signed_minutes() {
+    let mut record = "FIHEL"
+        .parse::<UnLocode>()
+        .unwrap()
+        .records()
+        .next()
+        .unwrap();
+    for (text, expected) in [
+        ("1234N 05607E", (754, 3367)),
+        ("9000S 18000W", (-5400, -10800)),
+        ("0059S 00001E", (-59, 1)),
+    ] {
+        record.coordinate_text = Some(text);
+        let point = record.coordinates().unwrap();
+        assert_eq!(
+            (point.latitude_minutes(), point.longitude_minutes()),
+            expected,
+            "{text}"
+        );
+    }
+    for text in [
+        "9001N 18000E",
+        "0000S 18001W",
+        "0000N 99900E",
+        "0060N 00000E",
+        "0000N 00060E",
+        "0000E 00000N",
+        "0000N 00000S",
+        "000N 000000E",
+        "0000N  00000E",
+        "0000N00000E",
+        "+100N 00000E",
+        "0000N 0é00E",
+    ] {
+        record.coordinate_text = Some(text);
+        assert_eq!(record.coordinates(), None, "{text}");
+    }
+}
+
+#[test]
 fn function_masks_decode_recognized_positions_with_any_length() {
     let mut record = "FIHEL"
         .parse::<UnLocode>()
