@@ -31,7 +31,7 @@ jobs:
       - name: Set up compiler cache
         uses: mozilla-actions/sccache-action@v0.0.11
         with:
-          version: "v0.21.0"
+          version: "v0.23.0"
       - name: Check locale-only builds through sccache
         run: python3 tools/check_locale_tracking.py --sccache
         env:
@@ -69,7 +69,7 @@ jobs:
       - name: Set up compiler cache
         uses: mozilla-actions/sccache-action@v0.0.11
         with:
-          version: "v0.21.0"
+          version: "v0.23.0"
       - name: Publish unpublished crate versions
         uses: release-plz/action@v0.5.149
         with:

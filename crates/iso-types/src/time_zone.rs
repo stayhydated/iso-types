@@ -8,8 +8,8 @@ impl TimeZoneId {
     }
 
     /// Convert an instant to this zone, using Jiff's transition rules.
-    pub fn at(self, timestamp: jiff::Timestamp) -> Result<jiff::Zoned, jiff::Error> {
-        Ok(timestamp.to_zoned(self.time_zone()?))
+    pub fn at(self, timestamp: jiff::Timestamp) -> Result<jiff::ZonedDateTime, jiff::Error> {
+        Ok(timestamp.to_zoned_datetime(self.time_zone()?))
     }
 
     /// Convert to ICU4X's BCP47 time-zone identity.

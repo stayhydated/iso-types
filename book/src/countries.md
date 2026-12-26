@@ -45,6 +45,9 @@ so users can select the currency or zone that fits their situation.
 The currency page shows current tender and lets you inspect precision and
 cash-rounding metadata. The time-zone page selects a country-associated IANA
 zone and uses Jiff to convert an explicit instant, including daylight saving.
+The `time-zones` feature re-exports Jiff 1 as `iso_types::jiff`.
+`TimeZoneId::at` accepts its `Timestamp` and returns a `Result` containing a
+`ZonedDateTime`. Use the re-export to keep these types aligned.
 
 ## Split an international telephone prefix
 
