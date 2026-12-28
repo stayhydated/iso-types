@@ -11,7 +11,7 @@ mod scope;
 
 pub(crate) fn expand(attr: TokenStream, item: TokenStream) -> syn::Result<TokenStream> {
     let model = model::Model::parse(attr, item)?;
-    // The 0.23 CLI reads build-time inventory without linking the runtime registry.
+    // The ES Fluent CLI reads build-time inventory without linking the runtime registry.
     if model.custom
         && let Some(path) = std::env::var_os(inventory::EXPORT_ENV)
     {
