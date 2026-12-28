@@ -15,6 +15,10 @@ fn numbering_preferences_preserve_locale_inheritance_and_algorithmic_systems() {
     );
     assert_eq!(numbering_preferences("ar-MA").unwrap().native, System::Arab);
     assert_eq!(
+        numbering_preferences("ara-MA").unwrap(),
+        numbering_preferences("ar-MA").unwrap()
+    );
+    assert_eq!(
         numbering_preferences("fa").unwrap().default,
         System::Arabext
     );

@@ -4,7 +4,7 @@ mod data;
 pub use data::NumberingSystemKind;
 
 use crate::{LocaleConversionError, NumberingSystem};
-use icu_locale::{LanguageIdentifier, fallback::LocaleFallbacker};
+use icu_locale::{DataLocale, fallback::LocaleFallbacker};
 
 /// CLDR defaults after locale inheritance and numbering-category fallback.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -26,26 +26,20 @@ pub struct NumberingPreferences {
 ///
 /// Returns an error when the locale is invalid or outside the catalog scope.
 pub fn numbering_preferences(input: &str) -> Result<NumberingPreferences, LocaleConversionError> {
-    let canonical = crate::parse_language_identifier(input)?;
-    let tag = canonical.to_string();
-    let find = |key: &str| {
+    let id = DataLocale::from(crate::locale::parse_icu_identifier(input)?);
+    let find = |key: &DataLocale| {
         data::PREFERENCES
-            .binary_search_by_key(&key, |(locale, _)| *locale)
+            .binary_search_by(|(locale, _)| key.strict_cmp(locale.as_bytes()).reverse())
             .ok()
             .map(|index| data::PREFERENCES[index].1)
     };
-    if let Some(preferences) = find(&tag) {
+    if let Some(preferences) = find(&id) {
         return Ok(preferences);
     }
-    let id: LanguageIdentifier = tag
-        .parse()
-        .expect("validated language identifier has ICU syntax");
     let fallbacker = LocaleFallbacker::new();
-    let mut chain = fallbacker
-        .for_config(Default::default())
-        .fallback_for((&id).into());
+    let mut chain = fallbacker.for_config(Default::default()).fallback_for(id);
     while !chain.get().is_unknown() {
-        if let Some(preferences) = find(&chain.get().to_string()) {
+        if let Some(preferences) = find(chain.get()) {
             return Ok(preferences);
         }
         chain.step();

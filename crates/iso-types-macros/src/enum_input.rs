@@ -20,7 +20,8 @@ pub(crate) fn facade() -> TokenStream {
     match crate_name("iso-types") {
         Ok(FoundCrate::Itself) => quote!(::iso_types),
         Ok(FoundCrate::Name(name)) => {
-            let ident = format_ident!("{name}");
+            // Cargo omits the raw prefix even for keywords in the caller's edition.
+            let ident = format_ident!("r#{name}");
             quote!(::#ident)
         }
         Err(_) => quote!(::iso_types),
