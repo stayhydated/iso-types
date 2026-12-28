@@ -34,6 +34,32 @@ class RangeTests(unittest.TestCase):
 
 
 class SelectionTests(unittest.TestCase):
+    def _data_with_current_file(self, name: str, content: bytes) -> Path:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        data = Path(temporary.name)
+        current = data / "current"
+        shutil.copytree(ROOT / "data/current", current)
+        (data / "iso").mkdir()
+        shutil.copyfile(ROOT / "data/iso/iso_639-3.json", data / "iso/iso_639-3.json")
+        (current / name).write_bytes(content)
+        provenance = current / "provenance.json"
+        metadata = json.loads(provenance.read_bytes())
+        metadata["files"][name]["sha256"] = hashlib.sha256(content).hexdigest()
+        provenance.write_text(json.dumps(metadata))
+        return data
+
+    def test_missing_validity_status_fails_before_filtering_regions(self):
+        data = self._data_with_current_file(
+            "region.xml",
+            b'<supplementalData><idValidity>'
+            b'<id type="region" idStatus="regular">DE US</id>'
+            b'<id type="region">001 150 419</id>'
+            b'</idValidity></supplementalData>',
+        )
+        with self.assertRaisesRegex(ValueError, "CLDR id .*attribute idStatus"):
+            CurrentData(data)
+
     def test_missing_parent_attribute_reports_the_element_and_attribute(self):
         with tempfile.TemporaryDirectory() as temporary:
             data = Path(temporary)
@@ -45,21 +71,9 @@ class SelectionTests(unittest.TestCase):
                 locale_parents(data)
 
     def test_modern_coverage_inherits_only_general_locale_parents(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            data = Path(temporary)
-            current = data / "current"
-            shutil.copytree(ROOT / "data/current", current)
-            (data / "iso").mkdir()
-            shutil.copyfile(ROOT / "data/iso/iso_639-3.json", data / "iso/iso_639-3.json")
-            levels = b"no ; modern\nzh_Hant ; modern\n"
-            (current / "coverageLevels.txt").write_bytes(levels)
-            provenance = current / "provenance.json"
-            metadata = json.loads(provenance.read_bytes())
-            metadata["files"]["coverageLevels.txt"]["sha256"] = hashlib.sha256(levels).hexdigest()
-            provenance.write_text(json.dumps(metadata))
-
-            # nb and nn inherit from no generally. yue inherits from zh_Hant only for collation.
-            self.assertEqual(CurrentData(data).languages, {"no", "nb", "nn", "zh"})
+        data = self._data_with_current_file("coverageLevels.txt", b"no ; modern\nzh_Hant ; modern\n")
+        # nb and nn inherit from no generally. yue inherits from zh_Hant only for collation.
+        self.assertEqual(CurrentData(data).languages, {"no", "nb", "nn", "zh"})
 
     def test_current_representations_and_excluded_components(self):
         policy = CurrentData(ROOT / "data")

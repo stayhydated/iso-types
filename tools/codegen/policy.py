@@ -148,7 +148,7 @@ class CurrentData:
 
     def validity(self, kind: str, statuses: set[str]) -> set[str]:
         return {code for row in ET.parse(self.path / f"{kind}.xml").findall(".//id")
-                if row.get("idStatus") in statuses
+                if _required(row, "idStatus") in statuses
                 for token in (row.text or "").split() for code in expand_range(token)}
 
     def language(self, code: str) -> str | None:
