@@ -121,7 +121,7 @@ checksum = "82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.11",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -299,7 +299,7 @@ dependencies = [
  "prettyplease",
  "proc-macro2",
  "quote",
- "syn 3.0.11",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -331,7 +331,7 @@ checksum = "6a1f896587b6f2c069c73d2f0913e2d590c3990285cd2f0b6aa02b786b4c679c"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.11",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -510,7 +510,7 @@ dependencies = [
  "heck",
  "proc-macro2",
  "quote",
- "syn 3.0.11",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -860,7 +860,7 @@ dependencies = [
  "proc-macro2",
  "quote",
  "strsim",
- "syn 3.0.11",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -893,7 +893,7 @@ checksum = "2ac7135c3ef02b2f7833bbeb1be5ba7f966dcde8a87c6b87f65a778d71a02785"
 dependencies = [
  "darling_core 0.24.1",
  "quote",
- "syn 3.0.11",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -1512,7 +1512,7 @@ checksum = "c6232dd377dcc64799954cbd3a9bb882e9cdc1308ccd87b1c098f1fb2eaf82a8"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.11",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -1616,9 +1616,9 @@ dependencies = [
 
 [[package]]
 name = "es-fluent"
-version = "0.23.0"
+version = "0.24.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "495529387d99629c5bba6dc69267f128db9a3e6c34e8389ed1ab6bfdc8b33d18"
+checksum = "152a041218d5d3ea5410a3ad4ce11c81ed3c4e065b0ae3c6e07f267bfb75a459"
 dependencies = [
  "es-fluent-derive",
  "es-fluent-manager-core",
@@ -1630,9 +1630,9 @@ dependencies = [
 
 [[package]]
 name = "es-fluent-build"
-version = "0.23.0"
+version = "0.24.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6256bbf8cafe75920b97466dad89b5aa4183bc29b0445f71a26446d0cba10550"
+checksum = "0dca04468055f90bc33fe57636dd76a308822e4774ffe8a99402a5699fc30478"
 dependencies = [
  "blake3",
  "es-fluent-shared",
@@ -1643,9 +1643,9 @@ dependencies = [
 
 [[package]]
 name = "es-fluent-derive"
-version = "0.23.0"
+version = "0.24.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "28d008b8b3338a042701b052dc59f66fb0f2371e1b9a29b9db69357a9279a959"
+checksum = "3eb5211cc2e649f8c768757c6be42c5772c026e5af7c682ce7a187798275426c"
 dependencies = [
  "darling 0.24.1",
  "es-fluent-derive-core",
@@ -1653,14 +1653,14 @@ dependencies = [
  "proc-macro2",
  "quote",
  "serde_json",
- "syn 3.0.11",
+ "syn 3.0.12",
 ]
 
 [[package]]
 name = "es-fluent-derive-core"
-version = "0.23.0"
+version = "0.24.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5fbf29e25217775f6a12a574a03bbe98c20c73a98638c4eff5f1d4cd7e4d1f1b"
+checksum = "a8feddaf6dc63a489be98206947a9aef0ecf8ea404904d1ff83355c0ff5ad555"
 dependencies = [
  "bon",
  "darling 0.24.1",
@@ -1673,16 +1673,16 @@ dependencies = [
  "proc-macro2",
  "quote",
  "strum 0.28.0",
- "syn 3.0.11",
+ "syn 3.0.12",
  "thiserror 2.0.21",
  "toml",
 ]
 
 [[package]]
 name = "es-fluent-manager-core"
-version = "0.23.0"
+version = "0.24.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3e1bafb9a3cab02a657683f93794c13b8e557e6c2d9b5ed25d8dca8bedbd6319"
+checksum = "1c98fe7ae41f182e9c7938b97326ff41a755f06520cec3005fbbdcc4b919a40e"
 dependencies = [
  "es-fluent-shared",
  "fluent-bundle",
@@ -1696,9 +1696,9 @@ dependencies = [
 
 [[package]]
 name = "es-fluent-manager-dioxus"
-version = "0.23.0"
+version = "0.24.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4ff6d2368556533788e51d054d9560fd401fa90619865088de9f638be75ca31d"
+checksum = "701a7ad75b80002dd5ab16090f092eac996f8103739e7a70192b004a0516c4ab"
 dependencies = [
  "dioxus",
  "dioxus-core",
@@ -1720,9 +1720,9 @@ dependencies = [
 
 [[package]]
 name = "es-fluent-manager-embedded"
-version = "0.23.0"
+version = "0.24.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a47292ad011e680c6b93dcc46ad3aecd44bf61570bd002b1617d081d05f2135b"
+checksum = "faeed1f30ac73d0ae99a414076aa75f710e149db2ce2637d289cd0099f576855"
 dependencies = [
  "es-fluent",
  "es-fluent-manager-core",
@@ -1733,9 +1733,9 @@ dependencies = [
 
 [[package]]
 name = "es-fluent-manager-macros"
-version = "0.23.0"
+version = "0.24.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f7a0757d93d6df97a31cb54ad0751a59172101f2c30fb3811ae09a3d4bbbfddb"
+checksum = "e2f16ac18477429d81a9fdf0bb302b8082870b11bc3a8aeb7d7d9fbde02caaa5"
 dependencies = [
  "es-fluent-derive-core",
  "es-fluent-shared",
@@ -1744,14 +1744,14 @@ dependencies = [
  "path-slash",
  "proc-macro2",
  "quote",
- "syn 3.0.11",
+ "syn 3.0.12",
 ]
 
 [[package]]
 name = "es-fluent-shared"
-version = "0.23.0"
+version = "0.24.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cfd8766bf5591af70a1ff8787930169e2c72ebf3680cbdaa607525794701a6e3"
+checksum = "323a7af710a2935d5c8157a8cb76883ada40b7b0aef37b043f86306bc3ba27f5"
 dependencies = [
  "anyhow",
  "camino",
@@ -1765,7 +1765,7 @@ dependencies = [
  "quote",
  "serde",
  "strum 0.28.0",
- "syn 3.0.11",
+ "syn 3.0.12",
  "thiserror 2.0.21",
  "toml",
  "unic-langid",
@@ -1773,9 +1773,9 @@ dependencies = [
 
 [[package]]
 name = "es-fluent-toml"
-version = "0.23.0"
+version = "0.24.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ba6b4d034c3a0af5620fb478c401d23e00d3af9ff5ff9a49090b624c44d0e18c"
+checksum = "f07ee6b15c3df36b3adfbde8b60c9039154de87bc826c579b23032495cb55920"
 dependencies = [
  "bon",
  "es-fluent-shared",
@@ -1883,9 +1883,9 @@ dependencies = [
 
 [[package]]
 name = "fs-err"
-version = "3.3.2"
+version = "3.3.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b5c95b673b8f6f7235229ae11c5642d81b04c2e64c1e2fb417bc0cf73ca45f29"
+checksum = "8facec013726209d526295c247544b8a279dc184aaa6e483c7d3903c20ee1f0f"
 dependencies = [
  "autocfg",
 ]
@@ -1946,7 +1946,7 @@ checksum = "9fb9654ba8355388abeb8dcb4fc62f511300867002afc858860463bdd9fe0c44"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.11",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -2039,9 +2039,9 @@ dependencies = [
 
 [[package]]
 name = "getset"
-version = "0.1.7"
+version = "0.1.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6cf442baaabe4213ce7d1239afc26c039180b6456da2cededa316ae2c8a77a77"
+checksum = "f44bc5025378c345a2ac9b9522255226fa256ddf005b2670cac0e4304ea4dda7"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2783,7 +2783,7 @@ checksum = "a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695"
 
 [[package]]
 name = "iso-types"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "csv",
  "es-fluent",
@@ -2834,14 +2834,14 @@ dependencies = [
 
 [[package]]
 name = "iso-types-locations"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "iso-types",
 ]
 
 [[package]]
 name = "iso-types-macros"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "es-fluent-derive-core",
  "es-fluent-shared",
@@ -2851,7 +2851,7 @@ dependencies = [
  "proc-macro2",
  "quote",
  "serde_json",
- "syn 3.0.11",
+ "syn 3.0.12",
  "writeable",
 ]
 
@@ -2900,7 +2900,7 @@ dependencies = [
  "jiff-core",
  "proc-macro2",
  "quote",
- "syn 3.0.11",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -3744,7 +3744,7 @@ dependencies = [
  "pest_meta",
  "proc-macro2",
  "quote",
- "syn 3.0.11",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -3856,7 +3856,7 @@ checksum = "358938fd6df944c1e44bb328b60fb275f13c804aac47ba26a1165d45a3f87756"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.11",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -3938,7 +3938,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2bfe0f4c752e450fc2faf62654f1c134747922825d5b04ca717b8874f41a40c0"
 dependencies = [
  "proc-macro2",
- "syn 3.0.11",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -4471,7 +4471,7 @@ checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.11",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -4687,8 +4687,8 @@ checksum = "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
 
 [[package]]
 name = "stayhydated-dioxus"
-version = "0.3.0"
-source = "git+https://github.com/stayhydated/shared?rev=c6c3a95e8e377d498b86c7a19211dd9fa2512a9d#c6c3a95e8e377d498b86c7a19211dd9fa2512a9d"
+version = "0.4.0"
+source = "git+https://github.com/stayhydated/shared?rev=57b5f675f5bea930e0583c14f6cb0c222d57c887#57b5f675f5bea930e0583c14f6cb0c222d57c887"
 dependencies = [
  "bon",
  "dioxus",
@@ -4704,8 +4704,8 @@ dependencies = [
 
 [[package]]
 name = "stayhydated-dioxus-core"
-version = "0.3.0"
-source = "git+https://github.com/stayhydated/shared?rev=c6c3a95e8e377d498b86c7a19211dd9fa2512a9d#c6c3a95e8e377d498b86c7a19211dd9fa2512a9d"
+version = "0.4.0"
+source = "git+https://github.com/stayhydated/shared?rev=57b5f675f5bea930e0583c14f6cb0c222d57c887#57b5f675f5bea930e0583c14f6cb0c222d57c887"
 dependencies = [
  "bytemuck",
  "derive_more",
@@ -4721,8 +4721,8 @@ dependencies = [
 
 [[package]]
 name = "stayhydated-site"
-version = "0.3.0"
-source = "git+https://github.com/stayhydated/shared?rev=c6c3a95e8e377d498b86c7a19211dd9fa2512a9d#c6c3a95e8e377d498b86c7a19211dd9fa2512a9d"
+version = "0.4.0"
+source = "git+https://github.com/stayhydated/shared?rev=57b5f675f5bea930e0583c14f6cb0c222d57c887#57b5f675f5bea930e0583c14f6cb0c222d57c887"
 dependencies = [
  "dioxus",
  "stayhydated-site-data",
@@ -4730,8 +4730,8 @@ dependencies = [
 
 [[package]]
 name = "stayhydated-site-data"
-version = "0.3.0"
-source = "git+https://github.com/stayhydated/shared?rev=c6c3a95e8e377d498b86c7a19211dd9fa2512a9d#c6c3a95e8e377d498b86c7a19211dd9fa2512a9d"
+version = "0.4.0"
+source = "git+https://github.com/stayhydated/shared?rev=57b5f675f5bea930e0583c14f6cb0c222d57c887#57b5f675f5bea930e0583c14f6cb0c222d57c887"
 dependencies = [
  "derive_more",
  "dioxus",
@@ -4740,8 +4740,8 @@ dependencies = [
 
 [[package]]
 name = "stayhydated-xtask"
-version = "0.3.0"
-source = "git+https://github.com/stayhydated/shared?rev=c6c3a95e8e377d498b86c7a19211dd9fa2512a9d#c6c3a95e8e377d498b86c7a19211dd9fa2512a9d"
+version = "0.4.0"
+source = "git+https://github.com/stayhydated/shared?rev=57b5f675f5bea930e0583c14f6cb0c222d57c887#57b5f675f5bea930e0583c14f6cb0c222d57c887"
 dependencies = [
  "anyhow",
  "bon",
@@ -4876,9 +4876,9 @@ dependencies = [
 
 [[package]]
 name = "syn"
-version = "3.0.11"
+version = "3.0.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5a94fe7f87ab77057b1672484e386eb8645b0b9b59db4ee8caca9ee41997aef2"
+checksum = "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -4902,7 +4902,7 @@ checksum = "901704edd0dfe137f1987838ee4f259e4e063c31371bdb423f7ae38ec6f77f02"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.11",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -4964,7 +4964,7 @@ checksum = "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.11",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -5169,9 +5169,9 @@ checksum = "8df9b6e13f2d32c91b9bd719c00d1958837bc7dec474d94952798cc8e69eeec3"
 
 [[package]]
 name = "tracing"
-version = "0.1.44"
+version = "0.1.45"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "63e71662fa4b2a2c3a26f570f037eb95bb1f85397f3cd8076caed2f026a6d100"
+checksum = "9261c4c33832b1ab2d4467efefbcb48b616461db0bc85dbbb398ef8058d71e77"
 dependencies = [
  "pin-project-lite",
  "tracing-attributes",
@@ -5186,7 +5186,7 @@ checksum = "a1bf18edb3c3149ac77584ae2b04ad490ff938f9acf35a61296cf105509fef64"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.11",
+ "syn 3.0.12",
 ]
 
 [[package]]
@@ -5525,7 +5525,7 @@ dependencies = [
  "bumpalo",
  "proc-macro2",
  "quote",
- "syn 3.0.11",
+ "syn 3.0.12",
  "wasm-bindgen-shared",
 ]
 
@@ -5565,7 +5565,7 @@ dependencies = [
 
 [[package]]
 name = "web"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "dioxus",
  "es-fluent",
@@ -6110,7 +6110,7 @@ checksum = "e450f9b2ed1dff33c94c12589a87338689467b9c4f5d8a5710bd09a847d2c8a7"
 
 [[package]]
 name = "xtask"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -6143,7 +6143,7 @@ checksum = "ec8ebde2db3681e8c9980cc27822030e68752690ddfa9473e739aeb4dbde6d71"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.11",
+ "syn 3.0.12",
  "synstructure",
 ]
 
@@ -6184,7 +6184,7 @@ checksum = "f75b4683f6c7f45248d4d64056a24298c6281e0993356d7d1b4a1a962ef10d4a"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.11",
+ "syn 3.0.12",
  "synstructure",
 ]
 
@@ -6226,7 +6226,7 @@ checksum = "c3743ddbf47738d929cd1ae2e199d40d0162979dfe31aef8ae646d2bf00bf97a"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.11",
+ "syn 3.0.12",
 ]
 
 [[package]]
