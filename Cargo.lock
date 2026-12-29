@@ -1616,9 +1616,9 @@ dependencies = [
 
 [[package]]
 name = "es-fluent"
-version = "0.24.0"
+version = "0.24.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "152a041218d5d3ea5410a3ad4ce11c81ed3c4e065b0ae3c6e07f267bfb75a459"
+checksum = "1c13965940f0e3281a218758f2028c03d2e617a1f906b3f3d3614e68fc07d33e"
 dependencies = [
  "es-fluent-derive",
  "es-fluent-manager-core",
@@ -1630,9 +1630,9 @@ dependencies = [
 
 [[package]]
 name = "es-fluent-build"
-version = "0.24.0"
+version = "0.24.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0dca04468055f90bc33fe57636dd76a308822e4774ffe8a99402a5699fc30478"
+checksum = "bf63dca159af8b662164b9f5fff9d79bbd59a45b144256dd5945d918bfb62121"
 dependencies = [
  "blake3",
  "es-fluent-shared",
@@ -1643,9 +1643,9 @@ dependencies = [
 
 [[package]]
 name = "es-fluent-derive"
-version = "0.24.0"
+version = "0.24.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3eb5211cc2e649f8c768757c6be42c5772c026e5af7c682ce7a187798275426c"
+checksum = "ced05bcda62f6c49ee52e3ca1585d45e98f27fb5e16c52ecaf7821fc312a5984"
 dependencies = [
  "darling 0.24.1",
  "es-fluent-derive-core",
@@ -1658,9 +1658,9 @@ dependencies = [
 
 [[package]]
 name = "es-fluent-derive-core"
-version = "0.24.0"
+version = "0.24.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a8feddaf6dc63a489be98206947a9aef0ecf8ea404904d1ff83355c0ff5ad555"
+checksum = "1b515f3e62ceca0a81da94324a115e63d11ee9f6641084d8b11f241682983d11"
 dependencies = [
  "bon",
  "darling 0.24.1",
@@ -1680,9 +1680,9 @@ dependencies = [
 
 [[package]]
 name = "es-fluent-manager-core"
-version = "0.24.0"
+version = "0.24.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1c98fe7ae41f182e9c7938b97326ff41a755f06520cec3005fbbdcc4b919a40e"
+checksum = "2ba8ce2adc53a6c4b101f7c1fae9fe3460a2ea275314a6082bede6d16e598f25"
 dependencies = [
  "es-fluent-shared",
  "fluent-bundle",
@@ -1696,9 +1696,9 @@ dependencies = [
 
 [[package]]
 name = "es-fluent-manager-dioxus"
-version = "0.24.0"
+version = "0.24.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "701a7ad75b80002dd5ab16090f092eac996f8103739e7a70192b004a0516c4ab"
+checksum = "49e1ca25ae53ca45234b90c6d897a81b60e7a3a48800ca96c484bd57ee2e6bcf"
 dependencies = [
  "dioxus",
  "dioxus-core",
@@ -1720,9 +1720,9 @@ dependencies = [
 
 [[package]]
 name = "es-fluent-manager-embedded"
-version = "0.24.0"
+version = "0.24.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "faeed1f30ac73d0ae99a414076aa75f710e149db2ce2637d289cd0099f576855"
+checksum = "dc53e79fad63a7ac5015c63109b69b810bb50ca52a4fdc599205839d63b5747c"
 dependencies = [
  "es-fluent",
  "es-fluent-manager-core",
@@ -1733,9 +1733,9 @@ dependencies = [
 
 [[package]]
 name = "es-fluent-manager-macros"
-version = "0.24.0"
+version = "0.24.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e2f16ac18477429d81a9fdf0bb302b8082870b11bc3a8aeb7d7d9fbde02caaa5"
+checksum = "3704fa2c7f347e1a689af62f0583e6b0d1ee4775227b63b06d1daf068a59560e"
 dependencies = [
  "es-fluent-derive-core",
  "es-fluent-shared",
@@ -1749,9 +1749,9 @@ dependencies = [
 
 [[package]]
 name = "es-fluent-shared"
-version = "0.24.0"
+version = "0.24.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "323a7af710a2935d5c8157a8cb76883ada40b7b0aef37b043f86306bc3ba27f5"
+checksum = "60e7d1678250c83ac651c9f7c5524c7de73b35b2d53a202f7a518398533430df"
 dependencies = [
  "anyhow",
  "camino",
@@ -1773,9 +1773,9 @@ dependencies = [
 
 [[package]]
 name = "es-fluent-toml"
-version = "0.24.0"
+version = "0.24.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f07ee6b15c3df36b3adfbde8b60c9039154de87bc826c579b23032495cb55920"
+checksum = "5b8daf4f3dccd47955c071e453d0165f2f8efc5b6c84ec4e0c5b2ec61f64dad5"
 dependencies = [
  "bon",
  "es-fluent-shared",
@@ -2783,7 +2783,7 @@ checksum = "a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695"
 
 [[package]]
 name = "iso-types"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "csv",
  "es-fluent",
@@ -2834,14 +2834,14 @@ dependencies = [
 
 [[package]]
 name = "iso-types-locations"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "iso-types",
 ]
 
 [[package]]
 name = "iso-types-macros"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "es-fluent-derive-core",
  "es-fluent-shared",
@@ -4688,7 +4688,7 @@ checksum = "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
 [[package]]
 name = "stayhydated-dioxus"
 version = "0.4.0"
-source = "git+https://github.com/stayhydated/shared?rev=57b5f675f5bea930e0583c14f6cb0c222d57c887#57b5f675f5bea930e0583c14f6cb0c222d57c887"
+source = "git+https://github.com/stayhydated/shared?rev=46cebf655dca7e61e386fecf266c5abe4a356efb#46cebf655dca7e61e386fecf266c5abe4a356efb"
 dependencies = [
  "bon",
  "dioxus",
@@ -4705,7 +4705,7 @@ dependencies = [
 [[package]]
 name = "stayhydated-dioxus-core"
 version = "0.4.0"
-source = "git+https://github.com/stayhydated/shared?rev=57b5f675f5bea930e0583c14f6cb0c222d57c887#57b5f675f5bea930e0583c14f6cb0c222d57c887"
+source = "git+https://github.com/stayhydated/shared?rev=46cebf655dca7e61e386fecf266c5abe4a356efb#46cebf655dca7e61e386fecf266c5abe4a356efb"
 dependencies = [
  "bytemuck",
  "derive_more",
@@ -4722,7 +4722,7 @@ dependencies = [
 [[package]]
 name = "stayhydated-site"
 version = "0.4.0"
-source = "git+https://github.com/stayhydated/shared?rev=57b5f675f5bea930e0583c14f6cb0c222d57c887#57b5f675f5bea930e0583c14f6cb0c222d57c887"
+source = "git+https://github.com/stayhydated/shared?rev=46cebf655dca7e61e386fecf266c5abe4a356efb#46cebf655dca7e61e386fecf266c5abe4a356efb"
 dependencies = [
  "dioxus",
  "stayhydated-site-data",
@@ -4731,7 +4731,7 @@ dependencies = [
 [[package]]
 name = "stayhydated-site-data"
 version = "0.4.0"
-source = "git+https://github.com/stayhydated/shared?rev=57b5f675f5bea930e0583c14f6cb0c222d57c887#57b5f675f5bea930e0583c14f6cb0c222d57c887"
+source = "git+https://github.com/stayhydated/shared?rev=46cebf655dca7e61e386fecf266c5abe4a356efb#46cebf655dca7e61e386fecf266c5abe4a356efb"
 dependencies = [
  "derive_more",
  "dioxus",
@@ -4741,7 +4741,7 @@ dependencies = [
 [[package]]
 name = "stayhydated-xtask"
 version = "0.4.0"
-source = "git+https://github.com/stayhydated/shared?rev=57b5f675f5bea930e0583c14f6cb0c222d57c887#57b5f675f5bea930e0583c14f6cb0c222d57c887"
+source = "git+https://github.com/stayhydated/shared?rev=46cebf655dca7e61e386fecf266c5abe4a356efb#46cebf655dca7e61e386fecf266c5abe4a356efb"
 dependencies = [
  "anyhow",
  "bon",
@@ -5565,7 +5565,7 @@ dependencies = [
 
 [[package]]
 name = "web"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "dioxus",
  "es-fluent",
@@ -6110,7 +6110,7 @@ checksum = "e450f9b2ed1dff33c94c12589a87338689467b9c4f5d8a5710bd09a847d2c8a7"
 
 [[package]]
 name = "xtask"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "anyhow",
  "clap",

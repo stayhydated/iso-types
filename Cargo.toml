@@ -11,7 +11,7 @@ members = [
 resolver = "3"
 
 [workspace.package]
-version = "0.4.0"
+version = "0.4.1"
 edition = "2024"
 rust-version = "1.101"
 # Original code; public crates declare the additional bundled-data licenses.
@@ -23,20 +23,20 @@ anyhow = "1.0.105"
 clap = { version = "4.6.10", features = ["derive"] }
 csv = "1.4.0"
 dioxus = { version = "0.7.10", default-features = false }
-es-fluent-build = "0.24.0"
-es-fluent-manager-dioxus = { version = "0.24.0", default-features = false }
-es-fluent-manager-embedded = "0.24.0"
-stayhydated-dioxus = { git = "https://github.com/stayhydated/shared", rev = "57b5f675f5bea930e0583c14f6cb0c222d57c887" }
-stayhydated-site = { git = "https://github.com/stayhydated/shared", rev = "57b5f675f5bea930e0583c14f6cb0c222d57c887" }
-stayhydated-xtask = { git = "https://github.com/stayhydated/shared", rev = "57b5f675f5bea930e0583c14f6cb0c222d57c887" }
+es-fluent-build = "0.24.1"
+es-fluent-manager-dioxus = { version = "0.24.1", default-features = false }
+es-fluent-manager-embedded = "0.24.1"
+stayhydated-dioxus = { git = "https://github.com/stayhydated/shared", rev = "46cebf655dca7e61e386fecf266c5abe4a356efb" }
+stayhydated-site = { git = "https://github.com/stayhydated/shared", rev = "46cebf655dca7e61e386fecf266c5abe4a356efb" }
+stayhydated-xtask = { git = "https://github.com/stayhydated/shared", rev = "46cebf655dca7e61e386fecf266c5abe4a356efb" }
 web = { path = "web" }
-iso-types = { path = "crates/iso-types", version = "0.4.0" }
-iso-types-locations = { path = "crates/iso-types-locations", version = "0.4.0" }
-iso-types-macros = { path = "crates/iso-types-macros", version = "0.4.0" }
-es-fluent = { version = "0.24.0", default-features = false }
-es-fluent-derive-core = { version = "0.24.0" }
-es-fluent-manager-core = { version = "0.24.0" }
-es-fluent-shared = "0.24.0"
+iso-types = { path = "crates/iso-types", version = "0.4.1" }
+iso-types-locations = { path = "crates/iso-types-locations", version = "0.4.1" }
+iso-types-macros = { path = "crates/iso-types-macros", version = "0.4.1" }
+es-fluent = { version = "0.24.1", default-features = false }
+es-fluent-derive-core = { version = "0.24.1" }
+es-fluent-manager-core = { version = "0.24.1" }
+es-fluent-shared = "0.24.1"
 fluent-bundle = "0.16.0"
 fluent-syntax = "0.12.0"
 heck = "0.5.0"
