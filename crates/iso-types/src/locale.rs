@@ -13,14 +13,19 @@ use writeable::TryWriteable;
 ///
 /// Returns an error when ICU4X rejects the syntax or the identifier falls outside the catalog scope.
 pub fn parse_language_identifier(input: &str) -> Result<LanguageIdentifier, LocaleConversionError> {
+    parse_icu_identifier(input).map(to_fluent_identifier)
+}
+
+pub(crate) fn parse_icu_identifier(
+    input: &str,
+) -> Result<IcuLanguageIdentifier, LocaleConversionError> {
     let id = input.parse::<IcuLanguageIdentifier>().map_err(|source| {
         LocaleConversionError::Invalid {
             input: input.to_owned(),
             source,
         }
     })?;
-    let id = current_identifier(id)?;
-    Ok(to_fluent_identifier(id))
+    current_identifier(id)
 }
 
 fn current_identifier(

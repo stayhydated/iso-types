@@ -1,20 +1,23 @@
 """Contracts for pinned selection metadata and deterministic regeneration."""
 
-from pathlib import Path
+import hashlib
+import json
+import shutil
 import tempfile
 import unittest
+from pathlib import Path
 
 from tools.codegen.catalog import Catalog, CatalogSpec, Entry, build_catalogs, read_json
+from tools.codegen.contacts import address_rows, format_fields, phone_rows
 from tools.codegen.localization import render_tables
 from tools.codegen.output import ROOT, OutputPlan
-from tools.codegen.policy import CurrentData, expand_range
-from tools.codegen.rust import literal
-from tools.codegen.relations import build_relations
-from tools.codegen.units import build_units
-from tools.codegen.contacts import address_rows, format_fields, phone_rows
+from tools.codegen.policy import CurrentData, expand_range, locale_parents
 from tools.codegen.preferences import regional_rows
-from tools.codegen.supplemental import region_records, zone_records, build_supplemental
+from tools.codegen.relations import build_relations
+from tools.codegen.rust import literal
+from tools.codegen.supplemental import build_supplemental, region_records, zone_records
 from tools.codegen.unit_preferences import groups, preference_rows
+from tools.codegen.units import build_units
 
 
 class RangeTests(unittest.TestCase):
@@ -31,6 +34,47 @@ class RangeTests(unittest.TestCase):
 
 
 class SelectionTests(unittest.TestCase):
+    def _data_with_current_file(self, name: str, content: bytes) -> Path:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        data = Path(temporary.name)
+        current = data / "current"
+        shutil.copytree(ROOT / "data/current", current)
+        (data / "iso").mkdir()
+        shutil.copyfile(ROOT / "data/iso/iso_639-3.json", data / "iso/iso_639-3.json")
+        (current / name).write_bytes(content)
+        provenance = current / "provenance.json"
+        metadata = json.loads(provenance.read_bytes())
+        metadata["files"][name]["sha256"] = hashlib.sha256(content).hexdigest()
+        provenance.write_text(json.dumps(metadata))
+        return data
+
+    def test_missing_validity_status_fails_before_filtering_regions(self):
+        data = self._data_with_current_file(
+            "region.xml",
+            b'<supplementalData><idValidity>'
+            b'<id type="region" idStatus="regular">DE US</id>'
+            b'<id type="region">001 150 419</id>'
+            b'</idValidity></supplementalData>',
+        )
+        with self.assertRaisesRegex(ValueError, "CLDR id .*attribute idStatus"):
+            CurrentData(data)
+
+    def test_missing_parent_attribute_reports_the_element_and_attribute(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            data = Path(temporary)
+            (data / "current").mkdir()
+            (data / "current/supplementalData.xml").write_text(
+                '<supplementalData><parentLocales><parentLocale locales="nn nb"/></parentLocales></supplementalData>'
+            )
+            with self.assertRaisesRegex(ValueError, "parentLocale.*attribute parent"):
+                locale_parents(data)
+
+    def test_modern_coverage_inherits_only_general_locale_parents(self):
+        data = self._data_with_current_file("coverageLevels.txt", b"no ; modern\nzh_Hant ; modern\n")
+        # nb and nn inherit from no generally. yue inherits from zh_Hant only for collation.
+        self.assertEqual(CurrentData(data).languages, {"no", "nb", "nn", "zh"})
+
     def test_current_representations_and_excluded_components(self):
         policy = CurrentData(ROOT / "data")
         self.assertEqual(policy.language("eng"), "en")

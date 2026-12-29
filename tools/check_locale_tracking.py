@@ -3,12 +3,12 @@
 import argparse
 import json
 import os
-from pathlib import Path
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HASH_ENV = "ES_FLUENT_BUILD_MANIFEST_HASH"
@@ -43,8 +43,12 @@ publish = false
 
 [workspace]
 
-[dependencies]
-iso-types = {{ path = {json.dumps(str(ROOT / 'crates/iso-types'))}, default-features = false, features = ["locales"] }}
+# Exercise generated paths through a dependency alias reserved in Rust 2024.
+[dependencies.gen]
+package = "iso-types"
+path = {json.dumps(str(ROOT / 'crates/iso-types'))}
+default-features = false
+features = ["locales"]
 
 [build-dependencies]
 es-fluent-build = {json.dumps("=" + build_version)}
@@ -54,9 +58,9 @@ es-fluent-build = {json.dumps("=" + build_version)}
         "fn main() { es_fluent_build::track_i18n_assets(); }\n"
     )
     (directory / "src").mkdir()
-    (directory / "src/lib.rs").write_text("""use iso_types::VariantArray as _;
+    (directory / "src/lib.rs").write_text("""use r#gen::VariantArray as _;
 
-#[iso_types::iso_locale]
+#[r#gen::iso_locale]
 pub enum Languages {}
 
 pub fn snapshot() -> String {
@@ -89,7 +93,7 @@ def check_snapshot(directory, env, expected, *, locked=True):
     args = [CARGO, "run", "--profile", "dev", "--quiet", "--offline"]
     if locked:
         args.append("--locked")
-    result = subprocess.run(args, cwd=directory, env=env, text=True, stdout=subprocess.PIPE)
+    result = subprocess.run(args, cwd=directory, env=env, text=True, stdout=subprocess.PIPE, check=False)
     if result.returncode:
         print(result.stdout, file=sys.stderr, end="")
         result.check_returncode()
