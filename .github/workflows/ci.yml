@@ -71,7 +71,7 @@ jobs:
         with:
           version: "v0.23.0"
       - name: Publish unpublished crate versions
-        uses: release-plz/action@v0.5.149
+        uses: release-plz/action@v0.5.150
         with:
           command: release
           version: 0.5.0
